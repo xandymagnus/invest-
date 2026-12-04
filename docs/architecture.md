@@ -2,115 +2,88 @@
 
 ## Overview
 
-Invest+ follows a lightweight MVC-inspired architecture using JavaScript ES Modules.
+Invest+ is a browser-only application organized with JavaScript ES Modules and a lightweight MVC-inspired structure. Source code is grouped by feature and shared infrastructure.
 
-The application separates its responsibilities into four main areas:
+## Runtime Layers
 
-- Models
-- Views
-- Controllers
-- Utils
+### Entry Point
 
-This organization helps maintain separation of concerns and makes the code easier to understand, maintain, and expand.
+`frontend/src/app/main.js` initializes the transaction controller.
 
-## Architecture Layers
+### Controllers
 
-### 1. Models
+The transaction controller coordinates DOM events, models, and views. Its responsibilities include:
 
-The Models layer handles application data and financial operations.
+- Handling income and expense form interactions.
+- Validating transaction values.
+- Creating and rendering transactions.
+- Updating the balance generator.
+- Opening the edit dialog.
+- Recalculating the balance after an amount change.
 
-**Files:**
-- `balanceModel.js`
-- `transactionModel.js`
+Feature controller directories for accounts, categories, dashboard, labels, reports, and search exist for planned or future implementations.
 
-Responsibilities:
+### Models
 
-- Validate transaction values.
-- Create transaction objects.
-- Calculate the accumulated financial balance.
+- `transactionModel.js` validates values and creates transaction objects.
+- `balanceModel.js` maintains the accumulated balance through a generator.
+- Additional feature model directories exist as implementation placeholders.
 
 Models do not directly manipulate the DOM.
 
-### 2. Views
+### Views
 
-The Views layer handles the application's visual representation and DOM manipulation.
+- `formView.js` controls form visibility and reads or clears input values.
+- `transactionView.js` creates and updates table rows.
+- `summaryView.js` renders the current balance.
 
-**Files:**
-- `formView.js`
-- `summaryView.js`
-- `transactionView.js`
+Views manipulate the DOM but do not coordinate the complete application workflow.
 
-Responsibilities:
+### Services
 
-- Control the visibility of transaction forms.
-- Retrieve and clear input values.
-- Display transactions in the HTML table.
-- Display the calculated balance.
+- `transactionService.js` is currently empty.
+- `apiService.js` is currently empty and reserved for HTTP communication.
+- `storageService.js` is currently empty and reserved for persistence.
 
-The Views layer is responsible for presenting information, not coordinating the application's overall workflow.
+These modules are scaffolding; no service currently accesses a network or browser storage.
 
-### 3. Controllers
+### Shared Utilities
 
-The Controllers layer coordinates user interactions and communication between Models and Views.
+- `date.js` returns the current date as `M/D/YYYY`.
+- `currency.js` is currently a placeholder.
+- `validation.js` is currently a placeholder.
 
-**File:**
-- `transactionController.js`
+### Shared Styles
 
-Responsibilities:
+`frontend/src/shared/styles/` contains:
 
-- Register event listeners.
-- Handle income and expense form interactions.
-- Request transaction validation.
-- Coordinate transaction creation and display.
-- Request balance updates.
-- Update the interface through the Views layer.
+- `reset.css` for browser-style normalization.
+- `variables.css` for theme colors, spacing, radii, and shadows.
+- `global.css` for the application layout and component styles.
 
-### 4. Utils
+## Transaction Flow
 
-The Utils layer contains reusable functions that do not belong exclusively to a specific MVC layer.
+1. The user opens the income or expense form.
+2. The controller reads one of the input values.
+3. `transactionModel` validates the amount.
+4. `createTransaction()` creates an object with type, date, and value.
+5. `transactionView` creates a `<tr>` with data attributes and action controls.
+6. `balanceModel` updates the accumulated balance.
+7. `summaryView` renders the total.
 
-**File:**
-- `date.js`
+## Transaction Editing Flow
 
-Responsibility:
-
-- Retrieve and format the current date.
-
-## Application Entry Point
-
-**File:** `main.js`
-
-The main file initializes the application by importing and executing the transaction controller.
-
-It acts as the entry point for the JavaScript application.
-
-## Application Flow
-
-The transaction registration process follows this sequence:
-
-1. The user selects whether to register income or an expense.
-2. The Controller handles the interaction.
-3. The Controller retrieves the input values through the Form View.
-4. The Model validates the transaction value.
-5. The Model creates the transaction object.
-6. The Transaction View creates a new table row and displays the transaction.
-7. The Balance Model calculates the updated balance.
-8. The Summary View displays the new balance.
+1. The user selects the edit action for a table row.
+2. The controller reads type, date, and value from `dataset`.
+3. A native `<dialog>` receives the current amount.
+4. The amount is validated before saving.
+5. The balance difference is applied according to whether the row is income or expense.
+6. The row and summary are updated.
 
 ## Module Communication
 
-The application uses ES Modules through `import` and `export` statements.
+Modules communicate with ES Module `import` and `export` statements. The browser loads `main.js` from `frontend/public/index.html`.
 
-Each module exports only the functions or references required by other modules, helping keep responsibilities separated.
+## State and Persistence
 
-## Architectural Principles
-
-- Separation of concerns.
-- Reusable functions.
-- Independent modules.
-- Centralized application initialization.
-- Separation between data processing and DOM manipulation.
-
-## Future Considerations
-
-As the application grows, additional modules may be introduced for transaction editing, deletion, data persistence, filtering, and financial reporting.
+All state is held in JavaScript memory. The balance generator retains the current total, and transaction rows are created directly in the DOM. Reloading the page recreates the initial state and clears all transactions.
