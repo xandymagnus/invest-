@@ -9,6 +9,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 ### Changed
 - Replaced the transaction list with a table-based layout.
 - Modernized the application interface and improved its visual presentation.
+- Reworked the main page into a responsive dashboard with Brazilian Portuguese labels and currency formatting.
 - Refactored transaction rendering to create individual table rows (`tr`) within the table body (`tbody`), allowing each transaction to be independently accessed and manipulated.
 - Centralized reusable CSS properties in `variables.css`.
 
