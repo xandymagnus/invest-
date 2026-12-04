@@ -566,6 +566,143 @@ input:focus-visible {
     color: var(--text-color);
 }
 
+.edit-dialog {
+    width: min(440px, calc(100vw - 32px));
+    max-width: 100%;
+    padding: 0;
+    border: var(--border);
+    border-radius: var(--large-radius);
+    background: var(--surface-color);
+    color: var(--text-color);
+    box-shadow: var(--card-shadow);
+}
+
+.edit-dialog::backdrop {
+    background: rgba(3, 8, 14, 0.74);
+    backdrop-filter: blur(4px);
+}
+
+.edit-dialog-form {
+    padding: 26px;
+}
+
+.dialog-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.dialog-heading .eyebrow {
+    margin-bottom: 5px;
+}
+
+.dialog-heading h2 {
+    font-size: 1.3rem;
+    font-weight: 680;
+    letter-spacing: -0.035em;
+}
+
+.dialog-close {
+    display: grid;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: var(--border);
+    border-radius: var(--small-radius);
+    background: var(--surface-raised-color);
+    color: var(--text-secondary-color);
+    cursor: pointer;
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+.dialog-close:hover {
+    background: var(--surface-hover-color);
+    color: var(--text-color);
+}
+
+.edit-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.edit-details > div {
+    min-width: 0;
+    padding: 12px;
+    border: var(--border);
+    border-radius: var(--small-radius);
+    background: var(--background-color);
+}
+
+.edit-details dt {
+    margin-bottom: 4px;
+    color: var(--text-muted-color);
+    font-size: 0.7rem;
+}
+
+.edit-details dd {
+    overflow: hidden;
+    color: var(--text-color);
+    font-size: 0.84rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.edit-amount-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-secondary-color);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.edit-amount-controls {
+    padding: 0 10px;
+    border: var(--border);
+    border-radius: var(--small-radius);
+    background: var(--background-color);
+}
+
+.edit-amount-controls input {
+    border: 0;
+    background: transparent;
+}
+
+.edit-error {
+    margin-top: 8px;
+    color: var(--expense-color);
+    font-size: 0.78rem;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.secondary-button {
+    min-height: 42px;
+    padding: 0 15px;
+    border: var(--border);
+    border-radius: var(--small-radius);
+    background: var(--surface-raised-color);
+    color: var(--text-secondary-color);
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.secondary-button:hover {
+    background: var(--surface-hover-color);
+    color: var(--text-color);
+}
+
 .hidden {
     display: none !important;
 }
@@ -722,6 +859,10 @@ input:focus-visible {
 
     .send-value {
         width: 100%;
+    }
+
+    .dialog-actions .primary-button {
+        width: auto;
     }
 
     .section-heading {
