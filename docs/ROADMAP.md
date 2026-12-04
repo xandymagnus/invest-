@@ -59,7 +59,7 @@ This document tracks the development progress and planned improvements for Inves
 - [ ] Implement automated tests.
 - [ ] Improve error handling.
 - [ ] Review application accessibility.
-- [ ] Improve responsive behavior.
+- [x] Improve responsive behavior for the main dashboard.
 
 ## Development Status
 
