@@ -252,20 +252,16 @@ input:focus-visible {
     background: var(--primary-hover-color);
 }
 
-.button-plus {
+#choose::before {
     display: grid;
     width: 21px;
     height: 21px;
     place-items: center;
     border-radius: 50%;
     background: rgba(4, 36, 24, 0.15);
+    content: "+";
     font-size: 1.15rem;
     line-height: 1;
-}
-
-.button-chevron {
-    margin-left: 4px;
-    font-size: 1rem;
 }
 
 .add-menu {
@@ -540,6 +536,10 @@ input:focus-visible {
     text-align: center;
 }
 
+#transaction-body:not(:empty) ~ .empty-state {
+    display: none;
+}
+
 .empty-state td > span {
     display: block;
 }
@@ -682,7 +682,7 @@ input:focus-visible {
         justify-content: space-between;
     }
 
-    .button-plus {
+    #choose::before {
         margin-right: auto;
     }
 
