@@ -13,7 +13,7 @@ The goal is to maintain consistency, readability, and maintainability throughout
 - Variables and functions use `camelCase`.
 - File names use `camelCase`.
 - Constants representing DOM elements follow descriptive `camelCase` names.
-- CSS classes and HTML IDs use descriptive names, generally following kebab-case.
+- CSS classes and HTML IDs use descriptive names, generally following `kebab-case`.
 
 Examples:
 
@@ -38,6 +38,9 @@ The project uses JavaScript ES Modules.
 - Use `export` to expose functions.
 - Use `import` to access functionality from other modules.
 - Include the `.js` extension in browser module imports.
+- Keep feature code under `frontend/src/features/<feature>/`.
+- Keep reusable browser infrastructure under `frontend/src/services/`.
+- Keep framework-independent helpers under `frontend/src/shared/utils/`.
 
 ### Formatting
 
@@ -61,6 +64,7 @@ The project uses JavaScript ES Modules.
 - Use CSS variables for reusable values.
 - Keep layout, spacing, and visual styles organized.
 - Use the `.hidden` class to control element visibility through JavaScript.
+- Styles are under `frontend/src/shared/styles/`.
 
 ### CSS Variables
 
@@ -77,7 +81,7 @@ These include:
 
 ## Comments
 
-Comments should explain relevant implementation details, especially when the purpose of an operation may not be immediately clear.
+Comments should explain implementation details that are not immediately clear. Avoid comments that repeat function or variable names.
 
 ## Documentation
 
