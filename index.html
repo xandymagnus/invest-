@@ -143,6 +143,41 @@
         </div>
     </div>
 
+    <dialog id="edit-transaction-dialog" class="edit-dialog" aria-labelledby="edit-dialog-title">
+        <form id="edit-transaction-form" class="edit-dialog-form">
+            <div class="dialog-heading">
+                <div>
+                    <p class="eyebrow">TRANSACTION DETAILS</p>
+                    <h2 id="edit-dialog-title">Edit transaction</h2>
+                </div>
+                <button id="close-edit-dialog" class="dialog-close" type="button" aria-label="Close dialog">&times;</button>
+            </div>
+
+            <dl class="edit-details">
+                <div>
+                    <dt>Type</dt>
+                    <dd id="edit-transaction-type"></dd>
+                </div>
+                <div>
+                    <dt>Date</dt>
+                    <dd id="edit-transaction-date"></dd>
+                </div>
+            </dl>
+
+            <label class="edit-amount-label" for="edit-transaction-value">Amount</label>
+            <div class="entry-controls edit-amount-controls">
+                <span aria-hidden="true">R$</span>
+                <input id="edit-transaction-value" type="number" step="any" inputmode="decimal" aria-describedby="edit-amount-error" autofocus>
+            </div>
+            <p id="edit-amount-error" class="edit-error hidden" role="alert"></p>
+
+            <div class="dialog-actions">
+                <button id="cancel-edit" class="secondary-button" type="button">Cancel</button>
+                <button class="primary-button" type="submit">Save changes</button>
+            </div>
+        </form>
+    </dialog>
+
     <script type="module" src="src/js/main.js"></script>
 </body>
 </html>
