@@ -1,88 +1,151 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invest+</title>
+    <meta name="theme-color" content="#0b111a">
+    <title>Invest+ | Visão geral</title>
 
-    <!-- Link CSS -->
     <link rel="stylesheet" href="src/css/reset.css">
     <link rel="stylesheet" href="src/css/variables.css">
     <link rel="stylesheet" href="src/css/style.css">
 </head>
 <body>
-    <header>
-        <a href="src/html/expensesByCategory.html"><p>Expenses by category</p></a>
-        <a href="src/html/management.html"><p>Management</p></a>
-        <!-- Here is search area -->
-        <!-- Here is profile area (with details: sing out and account info) -->
-    </header>
-    <div class="layout">
-        <!-- Nav bar to show informations account and transactions informations -->
-        <nav>
-            <section>
-                <h2>Categories</h2>
-            </section>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Navegação principal">
+            <a class="brand" href="#overview" aria-label="Invest+, página inicial">
+                Invest<span>+</span>
+            </a>
 
-            <section>
-                <h2>Accounts</h2>
-            </section>
+            <nav class="sidebar-nav">
+                <p class="nav-heading">Menu</p>
+                <a class="nav-link nav-link-active" href="#overview" aria-current="page">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Visão geral
+                </a>
+                <a class="nav-link" href="src/html/expensesByCategory.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Gastos por categoria
+                </a>
+                <a class="nav-link" href="src/html/management.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Gerenciamento
+                </a>
+            </nav>
 
-            <section>
-                <h2>Labels</h2>
-            </section>
-        </nav>
-
-        <main>
-            <div class="choose-div">
-                <!-- Display options  -->
-                <button id="choose">Add ˅</button>
-        
-                <div id="add-div" class="hidden">
-                    <button id="income-btn">Income</button>
-                    <button id="expense-btn">Expense</button>
-                </div> 
+            <div class="sidebar-footer">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Seu espaço financeiro</span>
             </div>
-    
-            <form id="form">
-                <!-- Incomes values -->
-                <div class="add-income hidden">
-                    <p>Income:</p>
-                    <input type="number" class="input-income">
-                    <button class="send-value">Send</button>
-                </div>
-            
-                <!-- Expense values -->
-                <div class="add-expense hidden">
-                    <p>Expense:</p>
-                    <input type="number" class="input-expense">
-                    <button class="send-value">Send</button>
-                </div>
-            </form>
-                
-            <!-- Used to create a table of incomes and expenses -->
-            <!-- Create a financial table -->
-            <table id="transaction-table">
-                <thead> 
-                    <!-- Header infos for a transaction (blueprint**) -->
-                    <tr>
-                        <th class="header-cell">Type</th>
-                        <th class="header-cell">Value</th>
-                        <th class="header-cell">Date</th>
-                        <th></th> <!-- Used to fill the style for button fixing the structure --> 
-                    </tr>
-                </thead>
-                
-                    <!-- Body for transictions infos -->
-                <tbody id="transaction-body">
-                    
-                </tbody>
-            </table>
-            <!-- Print the result calculated by incomes - expenses -->
-            <p id="result"></p>
-        </main>
+        </aside>
+
+        <div class="app-content">
+            <header class="topbar">
+                <p class="topbar-label">Finanças pessoais</p>
+                <span class="topbar-badge">Invest+</span>
+            </header>
+
+            <main id="overview" class="dashboard">
+                <section class="page-heading" aria-labelledby="page-title">
+                    <div>
+                        <p class="eyebrow">PAINEL FINANCEIRO</p>
+                        <h1 id="page-title">Suas finanças, com mais clareza</h1>
+                        <p class="page-description">
+                            Acompanhe suas receitas e despesas em um só lugar.
+                        </p>
+                    </div>
+
+                    <div class="choose-div">
+                        <button id="choose" class="primary-button" type="button" aria-expanded="false" aria-controls="add-div">
+                            <span class="button-plus" aria-hidden="true">+</span>
+                            Adicionar
+                            <span class="button-chevron" aria-hidden="true">⌄</span>
+                        </button>
+                        <div id="add-div" class="add-menu hidden">
+                            <button id="income-btn" type="button">Nova receita</button>
+                            <button id="expense-btn" type="button">Nova despesa</button>
+                        </div>
+                    </div>
+                </section>
+
+                <form id="form" class="transaction-form" aria-label="Adicionar transação">
+                    <div class="add-income transaction-entry hidden">
+                        <label for="income-value">Valor da receita</label>
+                        <div class="entry-controls">
+                            <span aria-hidden="true">R$</span>
+                            <input id="income-value" type="number" class="input-income" min="0.01" max="1000000000" step="0.01" inputmode="decimal" placeholder="0,00">
+                            <button class="send-value" type="submit">Adicionar receita</button>
+                        </div>
+                    </div>
+
+                    <div class="add-expense transaction-entry hidden">
+                        <label for="expense-value">Valor da despesa</label>
+                        <div class="entry-controls">
+                            <span aria-hidden="true">R$</span>
+                            <input id="expense-value" type="number" class="input-expense" min="0.01" max="1000000000" step="0.01" inputmode="decimal" placeholder="0,00">
+                            <button class="send-value" type="submit">Adicionar despesa</button>
+                        </div>
+                    </div>
+                </form>
+
+                <section class="summary-grid" aria-label="Resumo financeiro">
+                    <article class="balance-card">
+                        <div class="balance-card-copy">
+                            <p class="card-label">Saldo atual</p>
+                            <p id="result" class="balance-value" aria-live="polite">R$ 0,00</p>
+                            <p class="balance-caption">Atualizado com os lançamentos desta sessão</p>
+                        </div>
+                        <div class="balance-decoration" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </article>
+
+                    <article class="welcome-card">
+                        <span class="welcome-icon" aria-hidden="true">+</span>
+                        <div>
+                            <p class="card-label">Um passo de cada vez</p>
+                            <h2>Organize sua vida financeira</h2>
+                            <p>Registre uma receita ou despesa para começar a acompanhar seu saldo.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="transactions-section" aria-labelledby="transactions-title">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">MOVIMENTAÇÕES</p>
+                            <h2 id="transactions-title">Últimos lançamentos</h2>
+                        </div>
+                        <span class="session-label">Sessão atual</span>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="transaction-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Tipo</th>
+                                    <th scope="col">Valor</th>
+                                    <th scope="col">Data</th>
+                                    <th scope="col"><span class="visually-hidden">Ações</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="transaction-body">
+                                <tr class="empty-state">
+                                    <td colspan="4">
+                                        <span class="empty-state-icon" aria-hidden="true">↗</span>
+                                        <span>Nenhum lançamento por enquanto. Adicione uma receita ou despesa para começar.</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
     </div>
-    
+
     <script type="module" src="src/js/main.js"></script>
 </body>
 </html>
