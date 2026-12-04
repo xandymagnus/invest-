@@ -29,7 +29,7 @@ import {
 import { displayBalance } from "../views/summaryView.js";
 
 // Utils
-import { getCurrentDate } from "../utils/date.js";
+import { getCurrentDate } from "../../../js/utils/date.js";
 
 export function initializeTransactionController() {
 
