@@ -48,10 +48,10 @@ value > 0 && value <= 1e+9
 
 The `getCurrentDate()` function retrieves the current date using JavaScript's `Date` object.
 
-The returned format uses the Brazilian locale:
+The returned format is:
 
 ```text
-DD/MM/YYYY
+MM/DD/YYYY
 ```
 
 ## Balance Calculation
