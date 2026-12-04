@@ -3,6 +3,10 @@ export const transactionTable = document.getElementById("transaction-body"); // 
 // Create a new transition card using a <table>
 export function displayTransaction(transaction) {
     const row = document.createElement("tr") // Create a row
+    row.dataset.type = transaction.type;
+    row.dataset.date = transaction.date;
+    row.dataset.value = transaction.value;
+
     const typeCell  = document.createElement("td"); // Create a transaction type
     typeCell.classList.add(transaction.type);
 
@@ -10,7 +14,7 @@ export function displayTransaction(transaction) {
         `${transaction.type === "income" ? "Income" : "Expense"}`; // Implement the type of transiction
 
     const valueCell = document.createElement("td"); // Value of transaction
-    valueCell.classList.add(transaction.type)
+    valueCell.classList.add(transaction.type, "transaction-value")
     valueCell.textContent = `R$${transaction.value}`
 
     const dateCell = document.createElement("td"); // Date of transaction
@@ -32,4 +36,10 @@ export function displayTransaction(transaction) {
     row.append(typeCell, valueCell, dateCell, actionCell); // Append <td> informations to <tr>
 
     transactionTable.appendChild(row); // Append the transition to <tbody>
+}
+
+export function updateTransactionValue(row, value) {
+    const valueCell = row.querySelector(".transaction-value");
+    valueCell.textContent = `R$${value}`;
+    row.dataset.value = value;
 }
