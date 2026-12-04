@@ -1,42 +1,35 @@
 :root {
-    /* Colors */
-    --background-color: #0f141d;
-    --surface-color: #171f2b;
-    --border-color: rgb(39, 51, 69);
-    --buttom-color: #00008b;
-    --buttom-secundary-color: #0000cd;
-    --primary-color: #10b981;
-    --income-color: #10b981;
-    --expend-color: #f87171;
-    --text-color: #e2e8f0;
-    --text-color-secondary: #94a3b8;
-    --box-shadow-color: rgba(0,120,255,.1);
-    --box-shadow-color-secundary: rgba(0,120,255,.05);
+    color-scheme: dark;
 
-    /* Fonts */
-    --title-font: 2rem;
-    --paragraph-font: 0.8rem;
-    --head-table-font: 0.5rem;
-    --body-table-font: 0.5rem;
-    --button-font: 0.3rem;
+    --background-color: #0b111a;
+    --surface-color: #111a26;
+    --surface-raised-color: #172231;
+    --surface-hover-color: #1d2a3a;
+    --border-color: #263345;
+    --primary-color: #19c98b;
+    --primary-hover-color: #13b77c;
+    --income-color: #20d99a;
+    --expense-color: #ff5f79;
+    --text-color: #f1f5f9;
+    --text-secondary-color: #9aabc0;
+    --text-muted-color: #718198;
+    --shadow-color: rgba(0, 0, 0, 0.22);
 
-    /* Spacing */
+    --font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
     --space-1: 4px;
     --space-2: 8px;
     --space-3: 12px;
     --space-4: 16px;
+    --space-5: 20px;
     --space-6: 24px;
     --space-8: 32px;
-    
-    /* Borders */
-    --small-radius: 6px;
-    --medium-radius: 10px;
-    --large-radius: 16px;
+    --space-10: 40px;
 
-    /* Box */
-    --shadow-table: 0 0 10px var(--box-shadow-color),
-    0 0 30px var(--box-shadow-color-secundary);
+    --small-radius: 8px;
+    --medium-radius: 14px;
+    --large-radius: 20px;
 
-    /* Table */
-    --border-table: 1px solid var(--border-color);
+    --card-shadow: 0 16px 40px var(--shadow-color);
+    --border: 1px solid var(--border-color);
 }
