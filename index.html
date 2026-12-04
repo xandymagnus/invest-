@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en-US">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b111a">
-    <title>Invest+ | Visão geral</title>
+    <title>Invest+ | Overview</title>
 
     <link rel="stylesheet" href="src/css/reset.css">
     <link rel="stylesheet" href="src/css/variables.css">
@@ -12,8 +12,8 @@
 </head>
 <body>
     <div class="app-shell">
-        <aside class="sidebar" aria-label="Navegação principal">
-            <a class="brand" href="#overview" aria-label="Invest+, página inicial">
+        <aside class="sidebar" aria-label="Main navigation">
+            <a class="brand" href="#overview" aria-label="Invest+ home">
                 Invest<span>+</span>
             </a>
 
@@ -21,75 +21,75 @@
                 <p class="nav-heading">Menu</p>
                 <a class="nav-link nav-link-active" href="#overview" aria-current="page">
                     <span class="nav-marker" aria-hidden="true"></span>
-                    Visão geral
+                    Overview
                 </a>
                 <a class="nav-link" href="src/html/expensesByCategory.html">
                     <span class="nav-marker" aria-hidden="true"></span>
-                    Gastos por categoria
+                    Expenses by category
                 </a>
                 <a class="nav-link" href="src/html/management.html">
                     <span class="nav-marker" aria-hidden="true"></span>
-                    Gerenciamento
+                    Management
                 </a>
             </nav>
 
             <div class="sidebar-footer">
                 <span class="status-dot" aria-hidden="true"></span>
-                <span>Seu espaço financeiro</span>
+                <span>Your finance hub</span>
             </div>
         </aside>
 
         <div class="app-content">
             <header class="topbar">
-                <p class="topbar-label">Finanças pessoais</p>
+                <p class="topbar-label">Personal finance</p>
                 <span class="topbar-badge">Invest+</span>
             </header>
 
             <main id="overview" class="dashboard">
                 <section class="page-heading" aria-labelledby="page-title">
                     <div>
-                        <p class="eyebrow">PAINEL FINANCEIRO</p>
-                        <h1 id="page-title">Suas finanças, com mais clareza</h1>
+                        <p class="eyebrow">FINANCIAL DASHBOARD</p>
+                        <h1 id="page-title">Your finances, made clearer</h1>
                         <p class="page-description">
-                            Acompanhe suas receitas e despesas em um só lugar.
+                            Track your income and expenses in one place.
                         </p>
                     </div>
 
                     <div class="choose-div">
                         <button id="choose" class="primary-button" type="button" aria-controls="add-div">Add ˅</button>
                         <div id="add-div" class="add-menu hidden">
-                            <button id="income-btn" type="button">Nova receita</button>
-                            <button id="expense-btn" type="button">Nova despesa</button>
+                            <button id="income-btn" type="button">New income</button>
+                            <button id="expense-btn" type="button">New expense</button>
                         </div>
                     </div>
                 </section>
 
-                <form id="form" class="transaction-form" aria-label="Adicionar transação">
+                <form id="form" class="transaction-form" aria-label="Add transaction">
                     <div class="add-income transaction-entry hidden">
-                        <label for="income-value">Valor da receita</label>
+                        <label for="income-value">Income amount</label>
                         <div class="entry-controls">
                             <span aria-hidden="true">R$</span>
-                            <input id="income-value" type="number" class="input-income" inputmode="decimal" placeholder="0,00">
-                            <button class="send-value" type="submit">Adicionar receita</button>
+                            <input id="income-value" type="number" class="input-income" inputmode="decimal" placeholder="0.00">
+                            <button class="send-value" type="submit">Add income</button>
                         </div>
                     </div>
 
                     <div class="add-expense transaction-entry hidden">
-                        <label for="expense-value">Valor da despesa</label>
+                        <label for="expense-value">Expense amount</label>
                         <div class="entry-controls">
                             <span aria-hidden="true">R$</span>
-                            <input id="expense-value" type="number" class="input-expense" inputmode="decimal" placeholder="0,00">
-                            <button class="send-value" type="submit">Adicionar despesa</button>
+                            <input id="expense-value" type="number" class="input-expense" inputmode="decimal" placeholder="0.00">
+                            <button class="send-value" type="submit">Add expense</button>
                         </div>
                     </div>
                 </form>
 
-                <section class="summary-grid" aria-label="Resumo financeiro">
+                <section class="summary-grid" aria-label="Financial summary">
                     <article class="balance-card">
                         <div class="balance-card-copy">
-                            <p class="card-label">Saldo atual</p>
+                            <p class="card-label">Current balance</p>
                             <p id="result" class="balance-value" aria-live="polite">Total: 0.00</p>
-                            <p class="balance-caption">Atualizado com os lançamentos desta sessão</p>
+                            <p class="balance-caption">Updated with transactions from this session</p>
                         </div>
                         <div class="balance-decoration" aria-hidden="true">
                             <span></span>
@@ -101,9 +101,9 @@
                     <article class="welcome-card">
                         <span class="welcome-icon" aria-hidden="true">+</span>
                         <div>
-                            <p class="card-label">Um passo de cada vez</p>
-                            <h2>Organize sua vida financeira</h2>
-                            <p>Registre uma receita ou despesa para começar a acompanhar seu saldo.</p>
+                            <p class="card-label">One step at a time</p>
+                            <h2>Organize your finances</h2>
+                            <p>Add income or an expense to start tracking your balance.</p>
                         </div>
                     </article>
                 </section>
@@ -111,20 +111,20 @@
                 <section class="transactions-section" aria-labelledby="transactions-title">
                     <div class="section-heading">
                         <div>
-                            <p class="eyebrow">MOVIMENTAÇÕES</p>
-                            <h2 id="transactions-title">Últimos lançamentos</h2>
+                            <p class="eyebrow">TRANSACTIONS</p>
+                            <h2 id="transactions-title">Recent transactions</h2>
                         </div>
-                        <span class="session-label">Sessão atual</span>
+                        <span class="session-label">Current session</span>
                     </div>
 
                     <div class="table-container">
                         <table id="transaction-table">
                             <thead>
                                 <tr>
-                                    <th scope="col">Tipo</th>
-                                    <th scope="col">Valor</th>
-                                    <th scope="col">Data</th>
-                                    <th scope="col"><span class="visually-hidden">Ações</span></th>
+                                    <th scope="col">Type</th>
+                                    <th scope="col">Amount</th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col"><span class="visually-hidden">Actions</span></th>
                                 </tr>
                             </thead>
                             <tbody id="transaction-body"></tbody>
@@ -132,7 +132,7 @@
                                 <tr>
                                     <td colspan="4">
                                         <span class="empty-state-icon" aria-hidden="true">↗</span>
-                                        <span>Nenhum lançamento por enquanto. Adicione uma receita ou despesa para começar.</span>
+                                        <span>No transactions yet. Add income or an expense to get started.</span>
                                     </td>
                                 </tr>
                             </tfoot>
