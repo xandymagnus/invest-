@@ -2,34 +2,37 @@
 
 This document tracks the development progress and planned improvements for Invest+.
 
-## Phase 1 — Initial Application
+## Phase 1 — Core Transactions
 
 - [x] Create the main HTML structure.
-- [x] Implement the initial application layout.
+- [x] Implement the responsive dashboard layout.
 - [x] Create income and expense forms.
 - [x] Implement transaction value validation.
 - [x] Implement transaction object creation.
 - [x] Calculate the accumulated balance.
 - [x] Display the current balance.
 - [x] Display the current transaction date.
+- [x] Render transactions as individual table rows.
 
-## Phase 2 — Code Organization and Interface
+## Phase 2 — Code Organization
 
 - [x] Organize JavaScript using ES Modules.
 - [x] Implement a lightweight MVC-inspired architecture.
-- [x] Separate Models, Views, Controllers, and Utils.
-- [x] Replace the transaction list with a table-based layout.
-- [x] Dynamically create individual transaction rows.
+- [x] Separate models, views, controllers, services, and utilities.
+- [x] Add feature-oriented source folders.
 - [x] Centralize CSS variables.
-- [x] Modernize the application interface.
+- [x] Move public assets and source styles under `frontend/`.
+- [ ] Implement routing through `app/router.js`.
+- [ ] Implement application initialization through `appInitializer.js`.
 
 ## Phase 3 — Transaction Management
 
 - [x] Implement transaction value editing.
 - [ ] Implement transaction deletion.
 - [ ] Add transaction identifiers.
-- [ ] Improve transaction form validation.
+- [ ] Improve form validation and error feedback.
 - [ ] Add transaction descriptions.
+- [ ] Persist transactions.
 
 ## Phase 4 — Financial Organization
 
@@ -38,6 +41,7 @@ This document tracks the development progress and planned improvements for Inves
 - [ ] Implement label management.
 - [ ] Add transaction filtering.
 - [ ] Add transaction search.
+- [ ] Connect the planned feature modules.
 
 ## Phase 5 — Financial Overview
 
@@ -45,17 +49,21 @@ This document tracks the development progress and planned improvements for Inves
 - [ ] Develop the monthly management page.
 - [ ] Add monthly financial summaries.
 - [ ] Compare planned and actual expenses.
+- [ ] Implement report and dashboard models and views.
 
 ## Phase 6 — Data Persistence
 
-- [ ] Define a persistent data storage solution.
+- [ ] Define a persistence strategy.
+- [ ] Implement `storageService.js`.
+- [ ] Implement `apiService.js` and backend integration.
 - [ ] Implement transaction persistence.
 - [ ] Load previously saved transactions.
 - [ ] Preserve financial balance between sessions.
 
 ## Phase 7 — Quality and Testing
 
-- [ ] Define a testing strategy.
+- [ ] Configure a frontend test runner.
+- [ ] Add package scripts for tests.
 - [ ] Implement automated tests.
 - [ ] Improve error handling.
 - [ ] Review application accessibility.
@@ -63,6 +71,6 @@ This document tracks the development progress and planned improvements for Inves
 
 ## Development Status
 
-Invest+ is currently focused on its initial transaction management functionality and the organization of its application architecture.
+Invest+ is currently a browser-only transaction dashboard. Its implemented scope is income and expense entry, table display, balance calculation, and amount editing.
 
-Future phases will expand the application into a more complete personal finance management tool.
+The backend, database, API, persistence, search, category, account, label, report, and monthly-management features are not implemented yet.
