@@ -1,64 +1,65 @@
 # Invest+
 
-Invest+ is a personal finance management application designed to help users organize and monitor their income and expenses through a simple and intuitive interface.
+Invest+ is a personal finance dashboard for recording income and expenses in the browser. The current implementation provides transaction entry, balance calculation, table rendering, and transaction amount editing.
 
-## Features
+## Implemented Features
 
-### Currently Implemented
-- Register income transactions.
-- Register expense transactions.
-- Validate transaction values.
-- Display transactions in a structured table.
-- Display transaction type, value, and date.
-- Calculate and display the current balance.
-- Dynamically create individual table rows for each transaction.
+- Add income and expense transactions.
+- Validate amounts above zero and up to `1,000,000,000`.
+- Display transactions in a responsive table.
+- Show each transaction's type, amount, date, and edit action.
+- Calculate the accumulated balance in memory.
+- Edit a transaction amount and recalculate the balance.
+- Use a dark, responsive dashboard interface.
+- Centralize theme and spacing values in CSS variables.
 
-### Planned Features
-- Edit and delete transactions.
-- Expense visualization by category.
-- Monthly financial management.
-- Category, account, and label management.
-- Transaction search and filtering.
-- Data persistence.
-
-## Technologies
+## Technology Stack
 
 - HTML5
 - CSS3
-- JavaScript (ES Modules)
+- JavaScript ES Modules
+- Browser DOM APIs
 
-## Project Architecture
+The project currently has no running backend or database. It is a client-side application in the browser and does not persist data after a page reload.
 
-The application follows a lightweight MVC-inspired architecture, separating responsibilities into:
+## Project Layout
 
-- **Models:** Data structures, validation, and financial calculations.
-- **Views:** DOM manipulation and visual presentation.
-- **Controllers:** Event handling and coordination between application components.
-- **Utils:** Reusable utility functions.
+- `frontend/public/` contains the HTML entry page and public assets.
+- `frontend/src/app/` contains application startup and routing code.
+- `frontend/src/features/` contains feature-oriented MVC modules.
+- `frontend/src/services/` contains API and storage service placeholders.
+- `frontend/src/shared/` contains shared styles and utilities.
+- `tests/frontend/` contains frontend test files.
+- `docs/` contains technical and contribution documentation.
 
 ## Getting Started
 
 1. Clone the repository.
-2. Open the project in your preferred code editor.
-3. Run the application using a local development server, such as the VS Code Live Server extension.
-4. Open `index.html` through the local server.
+2. Open the repository in Visual Studio Code.
+3. Start a local static server for `frontend/public/`.
+4. Open `frontend/public/index.html` through that server.
 
-A local server is required for proper ES Module loading in the browser.
+For example, with the VS Code Live Server extension, open `frontend/public/index.html` and select **Open with Live Server**. A local HTTP server is required because the application loads JavaScript with ES Modules.
 
-## Project Documentation
+## Current Limitations
 
-Additional technical documentation is available in the `docs/` directory:
+- Transactions exist only in memory.
+- No API or database integration is active.
+- No transaction deletion or category/account/label persistence exists yet.
+- The application has no package scripts or build step.
+- Several feature and service files are scaffolding placeholders and do not contain implementation.
 
-- `ARCHITECTURE.md`
-- `PROJECT_STRUCTURE.md`
-- `CODE_STYLE.md`
-- `DATA_MODEL.md`
-- `ROADMAP.md`
+## Documentation
 
-## Development Status
-
-Invest+ is currently under development. Its initial functionality focuses on transaction registration, balance calculation, and dynamic transaction rendering.
+- [Architecture](docs/ARCHITECTURE.md)
+- [Project structure](docs/PROJECT_STRUCTURE.md)
+- [API](docs/API.md)
+- [Data model](docs/DATA_MODEL.md)
+- [Database](docs/DATABASE.md)
+- [Code style](docs/CODE_STYLE.md)
+- [Contributing](docs/CONTRIBUTING.md)
+- [Roadmap](docs/ROADMAP.md)
 
 ## License
 
-See the `LICENSE` file for information about usage, distribution, and modification permissions.
+See [LICENSE](LICENSE) for usage, distribution, and modification permissions.
