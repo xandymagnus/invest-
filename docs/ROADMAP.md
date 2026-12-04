@@ -25,7 +25,7 @@ This document tracks the development progress and planned improvements for Inves
 
 ## Phase 3 — Transaction Management
 
-- [ ] Implement transaction editing.
+- [x] Implement transaction value editing.
 - [ ] Implement transaction deletion.
 - [ ] Add transaction identifiers.
 - [ ] Improve transaction form validation.
