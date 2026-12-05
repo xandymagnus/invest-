@@ -1,26 +1,22 @@
 # Database
 
-## Current Status
+## Status
 
-Invest+ does not use a database.
+No database engine, schema, migration, or connection is currently configured. `backend/app/database/database.py` and `session.py` exist but are empty; no database package or connection settings are declared.
 
-The current balance and transaction rows exist only in JavaScript memory and the browser DOM. Browser reloads clear them.
+Backend files named `repositories/account_repository.py` and `transaction_repository.py` are also empty and do not access storage.
 
-## Existing Persistence Files
+On the frontend, transaction rows exist only in the DOM and the calculated balance exists only in memory. Reloading the page clears the current data.
 
-`frontend/src/services/storageService.js` is currently empty. It is reserved for future local persistence, but no browser storage operations are implemented.
+## Configuration Placeholders
 
-The repository also contains no backend source code or database configuration.
+- Root `.env.example` is empty.
+- `backend/tests/.env.example` is empty.
+- `backend/app/core/config.py` is empty.
+- `frontend/src/services/storageService.js` is empty.
 
-## Future Storage Requirements
+These files do not currently define environment variables, secrets, persistence settings, or local storage behavior.
 
-When persistence is implemented, it should define and document:
+## Before Database Implementation
 
-- Transaction identifiers.
-- Transaction type, amount, date, category, account, and description.
-- Balance recalculation and consistency rules.
-- A migration strategy.
-- Storage format and environment variables.
-- Import/export and deletion behavior.
-
-No schema is currently authoritative.
+Define and document the selected engine, schema, migrations, connection configuration, transaction lifecycle, and data consistency rules before describing the database as available.
