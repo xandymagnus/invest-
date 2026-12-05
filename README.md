@@ -1,61 +1,45 @@
 # Invest+
 
-Invest+ is a personal finance dashboard for recording income and expenses in the browser. The current implementation provides transaction entry, balance calculation, table rendering, and transaction amount editing.
+Invest+ is a personal-finance project with a browser-based dashboard and an emerging backend structure. The currently executable functionality is limited to recording income and expenses in the frontend, calculating a session balance, displaying transactions, and editing transaction amounts.
 
-## Implemented Features
+## Current Functionality
 
-- Add income and expense transactions.
-- Validate amounts above zero and up to `1,000,000,000`.
-- Display transactions in a responsive table.
-- Show each transaction's type, amount, date, and edit action.
-- Calculate the accumulated balance in memory.
-- Edit a transaction amount and recalculate the balance.
-- Use a dark, responsive dashboard interface.
-- Centralize theme and spacing values in CSS variables.
+- Add income and expense entries from the dashboard.
+- Reject amounts outside the range `(0, 1,000,000,000]`.
+- Show transaction type, amount, date, and an edit action in a table.
+- Calculate and update the balance when transactions are added or edited.
+- Use a responsive dark interface with shared CSS variables.
 
-## Technology Stack
+Transactions and the calculated balance exist only for the current page session. Reloading the page clears them.
 
-- HTML5
-- CSS3
-- JavaScript ES Modules
-- Browser DOM APIs
+## Technology and Repository Status
 
-The project currently has no running backend or database. It is a client-side application in the browser and does not persist data after a page reload.
+- Frontend: HTML, CSS, browser JavaScript ES Modules.
+- Backend: Python directory and module scaffolding only; the tracked backend source files are currently empty.
+- Persistence: no database is configured or connected.
+- Dependencies and scripts: `frontend/package.json`, `backend/tests/requirements.txt`, and the environment example files are empty. No install, build, server, or test command is configured by the project.
 
-## Project Layout
+The backend filenames outline planned areas such as configuration, security, database access, models, repositories, routers, and services. They do not yet provide working backend functionality or a defined API contract.
 
-- `frontend/public/` contains the HTML entry page and public assets.
-- `frontend/src/app/` contains application startup and routing code.
-- `frontend/src/features/` contains feature-oriented MVC modules.
-- `frontend/src/services/` contains API and storage service placeholders.
-- `frontend/src/shared/` contains shared styles and utilities.
-- `tests/frontend/` contains frontend test files.
-- `docs/` contains technical and contribution documentation.
+## Run the Current Frontend
 
-## Getting Started
+1. Clone the repository and open it in your editor.
+2. Serve `frontend/public/` with a local static HTTP server.
+3. Open `frontend/public/index.html` through that server.
 
-1. Clone the repository.
-2. Open the repository in Visual Studio Code.
-3. Start a local static server for `frontend/public/`.
-4. Open `frontend/public/index.html` through that server.
+For example, use the VS Code Live Server extension on `frontend/public/index.html`. An HTTP server is needed for browser ES Module loading. No backend server command is currently available.
 
-For example, with the VS Code Live Server extension, open `frontend/public/index.html` and select **Open with Live Server**. A local HTTP server is required because the application loads JavaScript with ES Modules.
+## Tests
 
-## Current Limitations
-
-- Transactions exist only in memory.
-- No API or database integration is active.
-- No transaction deletion or category/account/label persistence exists yet.
-- The application has no package scripts or build step.
-- Several feature and service files are scaffolding placeholders and do not contain implementation.
+Test paths are present under `tests/frontend/` and `backend/tests/`, but the checked-in test files and backend requirements file are empty. There is no configured test runner or project test command at this time.
 
 ## Documentation
 
-- [Architecture](docs/ARCHITECTURE.md)
+- [Architecture](docs/architecture.md)
 - [Project structure](docs/PROJECT_STRUCTURE.md)
-- [API](docs/API.md)
+- [API status](docs/API.md)
 - [Data model](docs/DATA_MODEL.md)
-- [Database](docs/DATABASE.md)
+- [Database status](docs/DATABASE.md)
 - [Code style](docs/CODE_STYLE.md)
 - [Contributing](docs/CONTRIBUTING.md)
 - [Roadmap](docs/ROADMAP.md)
