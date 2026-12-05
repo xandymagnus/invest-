@@ -2,88 +2,56 @@
 
 ## Overview
 
-Invest+ is a browser-only application organized with JavaScript ES Modules and a lightweight MVC-inspired structure. Source code is grouped by feature and shared infrastructure.
+The repository is arranged as a frontend application plus a planned backend. Only the transaction dashboard currently has executable application logic. Backend modules and most feature modules are empty scaffolding; there is no active frontend-to-backend integration.
 
-## Runtime Layers
+## Frontend
 
-### Entry Point
+### Startup
 
-`frontend/src/app/main.js` initializes the transaction controller.
+`frontend/public/index.html` loads shared CSS and `frontend/src/app/main.js` as a browser module. `main.js` calls `initializeTransactionController()` directly. The separate `appInitializer.js` and `router.js` files are empty.
 
-### Controllers
+### Implemented Transaction Feature
 
-The transaction controller coordinates DOM events, models, and views. Its responsibilities include:
+- **Controller:** `transactionController.js` wires add-income/add-expense form actions, validation, transaction creation, balance updates, and the edit dialog.
+- **Models:** `transactionModel.js` validates an amount and constructs `{ type, date, value }`; `balanceModel.js` accumulates income minus expenses.
+- **Views:** `formView.js` reads and clears form inputs; `transactionView.js` creates and updates table rows; `summaryView.js` displays the balance.
+- **Date utility:** `shared/utils/date.js` formats the browser's local date as `M/D/YYYY`.
 
-- Handling income and expense form interactions.
-- Validating transaction values.
-- Creating and rendering transactions.
-- Updating the balance generator.
-- Opening the edit dialog.
-- Recalculating the balance after an amount change.
+The controller is coupled to DOM elements in the dashboard page. Transaction rows are stored only in the DOM, and the running balance is held by a generator in memory.
 
-Feature controller directories for accounts, categories, dashboard, labels, reports, and search exist for planned or future implementations.
+### Frontend Scaffolding
 
-### Models
+Feature directories exist for accounts, categories, dashboard, labels, reports, and search, but their modules are empty. Transaction service, API service, storage service, currency and validation utilities are also empty. They do not currently add service, search, persistence, or reporting behavior.
 
-- `transactionModel.js` validates values and creates transaction objects.
-- `balanceModel.js` maintains the accumulated balance through a generator.
-- Additional feature model directories exist as implementation placeholders.
+### Styles
 
-Models do not directly manipulate the DOM.
+- `reset.css`: browser normalization.
+- `variables.css`: colors, spacing, radii, and shadows.
+- `global.css`: dashboard layout and components.
 
-### Views
+## Backend Scaffold
 
-- `formView.js` controls form visibility and reads or clears input values.
-- `transactionView.js` creates and updates table rows.
-- `summaryView.js` renders the current balance.
+The `backend/app/` tree names the intended layers:
 
-Views manipulate the DOM but do not coordinate the complete application workflow.
+- `main.py`: application entry point.
+- `core/`: configuration and security.
+- `database/`: database setup and session.
+- `models/`: account, category, label, and transaction models.
+- `repositories/`: account and transaction data access.
+- `routers/`: account, category, label, report, and transaction routes.
+- `services/`: report and transaction operations.
 
-### Services
+All these Python files are empty. Consequently, no web framework, route, authentication behavior, database connection, model schema, or backend service is currently implemented. This directory layout describes intended separation only.
 
-- `transactionService.js` is currently empty.
-- `apiService.js` is currently empty and reserved for HTTP communication.
-- `storageService.js` is currently empty and reserved for persistence.
+## Current Data Flow
 
-These modules are scaffolding; no service currently accesses a network or browser storage.
+1. The user chooses income or expense and submits a value.
+2. The controller converts the input to a number and calls the transaction value validator.
+3. It creates a transaction with the type, current date, and amount.
+4. The view creates a table row and stores these fields in its `dataset`.
+5. The balance generator updates the total; the summary view renders it.
+6. Editing a row applies the amount difference to the running balance and updates the row.
 
-### Shared Utilities
+## Persistence and Boundaries
 
-- `date.js` returns the current date as `M/D/YYYY`.
-- `currency.js` is currently a placeholder.
-- `validation.js` is currently a placeholder.
-
-### Shared Styles
-
-`frontend/src/shared/styles/` contains:
-
-- `reset.css` for browser-style normalization.
-- `variables.css` for theme colors, spacing, radii, and shadows.
-- `global.css` for the application layout and component styles.
-
-## Transaction Flow
-
-1. The user opens the income or expense form.
-2. The controller reads one of the input values.
-3. `transactionModel` validates the amount.
-4. `createTransaction()` creates an object with type, date, and value.
-5. `transactionView` creates a `<tr>` with data attributes and action controls.
-6. `balanceModel` updates the accumulated balance.
-7. `summaryView` renders the total.
-
-## Transaction Editing Flow
-
-1. The user selects the edit action for a table row.
-2. The controller reads type, date, and value from `dataset`.
-3. A native `<dialog>` receives the current amount.
-4. The amount is validated before saving.
-5. The balance difference is applied according to whether the row is income or expense.
-6. The row and summary are updated.
-
-## Module Communication
-
-Modules communicate with ES Module `import` and `export` statements. The browser loads `main.js` from `frontend/public/index.html`.
-
-## State and Persistence
-
-All state is held in JavaScript memory. The balance generator retains the current total, and transaction rows are created directly in the DOM. Reloading the page recreates the initial state and clears all transactions.
+No browser storage, API request, or database operation is active. Reloading the page clears the transaction rows and balance. The backend scaffold is not started by the frontend and has no documented API contract.
