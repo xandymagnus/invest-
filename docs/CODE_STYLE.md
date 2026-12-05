@@ -79,6 +79,10 @@ These include:
 - Shadows.
 - Table borders.
 
+## Python
+
+Python module files currently exist only as empty backend scaffolding under `backend/app/`. No implemented Python style beyond the package-oriented directory layout, nor any formatter or linter configuration, is present yet.
+
 ## Comments
 
 Comments should explain implementation details that are not immediately clear. Avoid comments that repeat function or variable names.
