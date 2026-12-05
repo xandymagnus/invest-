@@ -4,88 +4,77 @@
 
 ```text
 invest-/
+├── .env.example                         # Empty environment template
+├── .vscode/                             # Editor launch/settings
+├── backend/
+│   ├── app/
+│   │   ├── core/{config.py,security.py}
+│   │   ├── database/{database.py,session.py}
+│   │   ├── models/{account.py,category.py,label.py,transaction.py}
+│   │   ├── repositories/{account_repository.py,transaction_repository.py}
+│   │   ├── routers/{accounts.py,categories.py,labels.py,reports.py,transaction.py}
+│   │   ├── services/{report_service.py,transaction_service.py}
+│   │   └── main.py
+│   └── tests/{.env.example,requirements.txt}
 ├── frontend/
 │   ├── public/
-│   │   ├── assets/
-│   │   │   ├── icons/
-│   │   │   └── images/
-│   │   ├── pages/
-│   │   │   ├── expensesByCategory.html
-│   │   │   └── management.html
+│   │   ├── assets/images/template.png
+│   │   ├── pages/{expensesByCategory.html,management.html}
+│   │   ├── favicon.ico
 │   │   └── index.html
 │   ├── src/
-│   │   ├── app/
-│   │   │   ├── appInitializer.js
-│   │   │   ├── main.js
-│   │   │   └── router.js
+│   │   ├── app/{appInitializer.js,main.js,router.js}
 │   │   ├── features/
-│   │   │   ├── accounts/
-│   │   │   ├── categories/
-│   │   │   ├── dashboard/
-│   │   │   ├── labels/
-│   │   │   ├── reports/
-│   │   │   ├── search/
-│   │   │   └── transactions/
-│   │   ├── services/
-│   │   │   ├── apiService.js
-│   │   │   └── storageService.js
+│   │   │   ├── accounts/{controllers,models,services,views}/
+│   │   │   ├── categories/{controllers,models,services,views}/
+│   │   │   ├── dashboard/{controllers,views}/
+│   │   │   ├── labels/{controllers,models,views}/
+│   │   │   ├── reports/{controllers,models,views}/
+│   │   │   ├── search/{controllers,views}/
+│   │   │   └── transactions/{controllers,models,services,views}/
+│   │   ├── services/{apiService.js,storageService.js}
 │   │   └── shared/
-│   │       ├── styles/
-│   │       └── utils/
+│   │       ├── styles/{global.css,reset.css,variables.css}
+│   │       └── utils/{currency.js,date.js,validation.js}
 │   └── package.json
 ├── tests/frontend/
-│   ├── models/
-│   ├── utils/
-│   └── views/
+│   ├── models/{balanceModel.test.js,transactionModel.test.js}
+│   ├── utils/date.test.js
+│   └── views/{formView.test.js,summaryView.test.js,transactionView.test.js}
 ├── docs/
-├── backend/
 ├── CHANGELOG.md
-├── README.md
-└── LICENSE
+├── LICENSE
+└── README.md
 ```
 
-## Root Directories
+The brace notation groups files or directories with the same parent. A listed path does not imply that it contains an implementation; several files in this tree are empty.
 
-- `frontend/`: Browser application and public assets.
-- `tests/`: JavaScript frontend tests.
-- `docs/`: Architecture and process documentation.
-- `backend/`: Reserved for future server implementation; it currently has no source files.
-- `.vscode/`: Visual Studio Code workspace settings and launch configuration.
+## Root
 
-## Frontend Entry and Application
+- `README.md`, `CHANGELOG.md`, `LICENSE`: project overview, change history, and license.
+- `.env.example`: empty environment-variable template.
+- `.vscode/`: editor settings and launch configuration.
+- `frontend/`: browser application and public assets.
+- `backend/`: Python backend layer scaffolding.
+- `tests/`: frontend test-file placeholders.
+- `docs/`: project documentation.
 
-- `frontend/public/index.html` is the main dashboard page.
-- `frontend/src/app/main.js` imports and executes the transaction controller.
-- `appInitializer.js` is currently a placeholder.
-- `router.js` is currently a placeholder.
+## Frontend
 
-## Feature Modules
+- `frontend/public/index.html`: dashboard page and JavaScript entry reference.
+- `frontend/public/pages/`: empty expense-by-category and management page placeholders.
+- `frontend/public/assets/`: favicon and image assets.
+- `frontend/src/app/main.js`: active entry module; it initializes the transaction controller.
+- `appInitializer.js` and `router.js`: empty placeholders.
 
-The active transaction feature is under `frontend/src/features/transactions/`:
+The transactions feature contains the currently implemented controller, models, and views. Its `services/transactionService.js` file is empty. The other features (accounts, categories, dashboard, labels, reports, and search) contain empty module placeholders.
 
-- `controllers/transactionController.js`
-- `models/balanceModel.js`
-- `models/transactionModel.js`
-- `services/transactionService.js`
-- `views/formView.js`
-- `views/summaryView.js`
-- `views/transactionView.js`
+Shared CSS files are implemented under `frontend/src/shared/styles/`. `shared/utils/date.js` is implemented; `currency.js` and `validation.js` are empty. The global API and storage services are also empty.
 
-Accounts, categories, dashboard, labels, reports, and search contain feature folders and scaffolding files. Most of those files are empty.
+## Backend
 
-## Shared Code
+The `backend/app/` package paths correspond to planned application startup, core configuration/security, database access, models, repositories, routers, and services. All Python source files are currently empty. The backend test requirements and environment template files are empty too, so no backend dependency or runtime setup is defined.
 
-- `frontend/src/shared/styles/reset.css`: CSS normalization.
-- `frontend/src/shared/styles/variables.css`: Theme variables.
-- `frontend/src/shared/styles/global.css`: Layout and component styles.
-- `frontend/src/shared/utils/date.js`: Current date formatting.
-- `currency.js` and `validation.js`: Currently empty utility placeholders.
+## Tests and Package Manifests
 
-## Public Assets
-
-- `frontend/public/assets/icons/`
-- `frontend/public/assets/images/template.png`
-- `frontend/public/pages/expensesByCategory.html`
-- `frontend/public/pages/management.html`
-
-The two page files are currently empty.
+The six files under `tests/frontend/` are empty. `frontend/package.json` is empty, so no frontend dependencies, scripts, or test runner are declared. There is no configured project test command.
