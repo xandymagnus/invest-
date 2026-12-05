@@ -7,11 +7,10 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 ## [Unreleased]
 
 ### Added
-- Created shared currency and validation utility modules.
-- Added an API service module placeholder for future HTTP integration.
-- Added a storage service module placeholder for future browser persistence.
-- Added feature-oriented directories for accounts, categories, labels, reports, and search.
-- Added application initializer and router placeholders.
+- Added empty Python backend scaffolding for application startup, configuration, security, database access, domain models, repositories, routers, and services.
+- Added backend test/dependency and environment-example placeholders.
+- Added frontend feature scaffolding for accounts, categories, dashboard, labels, reports, search, and transactions.
+- Added empty frontend API, storage, routing, initializer, and shared utility placeholders.
 - Added a transaction editing dialog with amount validation and balance recalculation.
 
 ### Changed
@@ -22,6 +21,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 - Refactored transaction rendering to create individual table rows (`tr`) within the table body (`tbody`), allowing each transaction to be independently accessed and manipulated.
 - Centralized reusable CSS properties in `variables.css`.
 - Updated stylesheet paths to point to `frontend/src/shared/styles/`.
+- Moved the current date utility to `frontend/src/shared/utils/date.js`.
+- Updated project documentation to describe the added backend structure as scaffolding, not functioning features.
 
 ### Documentation
 - Updated README and technical documentation to match the current frontend structure.
