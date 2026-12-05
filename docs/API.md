@@ -1,36 +1,34 @@
 # API
 
-## Current Status
+## Status
 
-Invest+ has no active backend API. The application performs all transaction operations directly in the browser.
+There is no running backend API or frontend network integration at present. The files under `backend/app/routers/` and the frontend API services are empty. No route paths, HTTP methods, request schemas, response schemas, authentication requirements, or status codes have been established.
 
-## Frontend Service Placeholders
+## Planned Route Areas
 
-`frontend/src/services/apiService.js` exists but is empty. It is reserved for future HTTP communication and should not be assumed to expose endpoints or request functions.
+The backend directory names the following intended route groups:
 
-`frontend/src/features/transactions/services/transactionService.js` also exists but is empty. At present, transaction logic is coordinated by `transactionController.js` and the transaction models.
+- `accounts.py`
+- `categories.py`
+- `labels.py`
+- `reports.py`
+- `transaction.py`
 
-## Local Module Interfaces
+These filenames are not an API specification and do not imply that endpoints exist.
 
-The implemented transaction interface is internal JavaScript, not an HTTP API:
+## Frontend Files
 
-```javascript
-isValidTransactionValue(value)
-createTransaction(type, date, value)
-calculate()
-initializeTransactionController()
-```
+- `frontend/src/services/apiService.js` is empty.
+- `frontend/src/features/transactions/services/transactionService.js` is empty.
 
-The data shape passed between transaction modules is:
+The active transaction flow uses local JavaScript modules directly; it does not make HTTP requests. The current in-memory transaction object is:
 
 ```javascript
 {
     type: "income",
-    date: "12/4/2026",
+    date: "12/5/2026",
     value: 150
 }
 ```
 
-## Planned API Integration
-
-Future backend integration may require endpoints for transactions, categories, accounts, labels, reports, and authentication. Those endpoints are not implemented and should not be documented as available.
+This object is an internal frontend shape, not a documented API request or response.
