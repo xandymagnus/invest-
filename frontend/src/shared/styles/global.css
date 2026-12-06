@@ -550,7 +550,12 @@ input:focus-visible {
     font-size: 1.2rem;
 }
 
-.button-edit {
+.transaction-actions {
+    position: relative;
+    text-align: right;
+}
+
+.button-options {
     padding: 2px 8px;
     border: 0;
     border-radius: 6px;
@@ -561,9 +566,42 @@ input:focus-visible {
     line-height: 1;
 }
 
-.button-edit:hover {
+.button-options:hover {
     background: var(--surface-hover-color);
     color: var(--text-color);
+}
+
+.transaction-options-menu {
+    display: grid;
+    width: max-content;
+    min-width: 120px;
+    margin: 4px 0 0 auto;
+    padding: 5px;
+    border: var(--border);
+    border-radius: var(--small-radius);
+    background: var(--surface-raised-color);
+    box-shadow: var(--card-shadow);
+    text-align: left;
+}
+
+.transaction-options-menu button {
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text-secondary-color);
+    cursor: pointer;
+    font-size: 0.8rem;
+    text-align: left;
+}
+
+.transaction-options-menu button:hover {
+    background: var(--surface-hover-color);
+    color: var(--text-color);
+}
+
+.transaction-options-menu .transaction-action-delete {
+    color: var(--expense-color);
 }
 
 .edit-dialog {
