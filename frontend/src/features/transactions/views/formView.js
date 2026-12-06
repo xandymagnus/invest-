@@ -13,6 +13,7 @@ const divExpense = document.querySelector(".add-expense");
 const inputIncome = document.querySelector(".input-income");
 const inputExpense = document.querySelector(".input-expense");
 const categorySelects = document.querySelectorAll(".transaction-category-select");
+const accountSelects = document.querySelectorAll(".transaction-account-select");
 
 // Display options
 export function toggleAddOptions() {
@@ -61,6 +62,12 @@ export function getTransactionCategoryId(button) {
     return categorySelect.value || null;
 }
 
+export function getTransactionAccountId(button) {
+    const transactionEntry = button.closest(".transaction-entry");
+    const accountSelect = transactionEntry.querySelector(".transaction-account-select");
+    return accountSelect.value || null;
+}
+
 export function updateTransactionCategoryOptions(categories) {
     categorySelects.forEach(select => {
         const selectedCategoryId = select.value;
@@ -78,6 +85,26 @@ export function updateTransactionCategoryOptions(categories) {
         select.replaceChildren(uncategorizedOption, ...categoryOptions);
         select.value = categories.some(category => category.id === selectedCategoryId)
             ? selectedCategoryId
+            : "";
+    });
+}
+
+export function updateTransactionAccountOptions(accounts) {
+    accountSelects.forEach(select => {
+        const selectedAccountId = select.value;
+        const accountOptions = accounts.map(account => {
+            const option = document.createElement("option");
+            option.value = account.id;
+            option.textContent = account.name;
+            return option;
+        });
+        const unassignedOption = document.createElement("option");
+        unassignedOption.value = "";
+        unassignedOption.textContent = "No account";
+
+        select.replaceChildren(unassignedOption, ...accountOptions);
+        select.value = accounts.some(account => account.id === selectedAccountId)
+            ? selectedAccountId
             : "";
     });
 }
