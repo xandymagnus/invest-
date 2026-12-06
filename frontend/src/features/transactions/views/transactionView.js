@@ -1,4 +1,13 @@
-export const transactionTable = document.getElementById("transaction-body"); // Export transaction table to manipulate button-edit for reference
+export const transactionTable = document.getElementById("transaction-body"); // Export transaction table for controller event delegation
+export const editDialog = document.getElementById("edit-transaction-dialog");
+export const editForm = document.getElementById("edit-transaction-form");
+export const cancelEditButton = document.getElementById("cancel-edit");
+export const closeEditButton = document.getElementById("close-edit-dialog");
+
+export const editValueInput = document.getElementById("edit-transaction-value");
+const editType = document.getElementById("edit-transaction-type");
+const editDate = document.getElementById("edit-transaction-date");
+const editError = document.getElementById("edit-amount-error");
 
 // Create a new transition card using a <table>
 export function displayTransaction(transaction) {
@@ -25,13 +34,34 @@ export function displayTransaction(transaction) {
         transaction.type
     );
 
-    const actionCell = document.createElement("td"); // Create a td to envelop the button
-    const buttonCell = document.createElement("button"); // Create a button to edit transaction
-    buttonCell.ariaLabel = "Transaction options"; // Add label to buttonCell
-    buttonCell.classList.add("button-edit");
-    buttonCell.textContent = "...";
+    const actionCell = document.createElement("td");
+    actionCell.classList.add("transaction-actions");
 
-    actionCell.appendChild(buttonCell); // Put the button in a td to append in a row
+    const optionsButton = document.createElement("button");
+    optionsButton.type = "button";
+    optionsButton.setAttribute("aria-label", "Transaction options");
+    optionsButton.setAttribute("aria-expanded", "false");
+    optionsButton.classList.add("button-options");
+    optionsButton.textContent = "...";
+
+    const optionsMenu = document.createElement("div");
+    optionsMenu.id = `transaction-menu-${transaction.id}`;
+    optionsMenu.classList.add("transaction-options-menu", "hidden");
+    optionsMenu.setAttribute("aria-label", "Transaction actions");
+    optionsButton.setAttribute("aria-controls", optionsMenu.id);
+
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.classList.add("transaction-action-edit");
+    editButton.textContent = "Edit";
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.classList.add("transaction-action-delete");
+    deleteButton.textContent = "Delete";
+
+    optionsMenu.append(editButton, deleteButton);
+    actionCell.append(optionsButton, optionsMenu);
     
 
     row.append(typeCell, valueCell, dateCell, actionCell); // Append <td> informations to <tr>
@@ -39,8 +69,81 @@ export function displayTransaction(transaction) {
     transactionTable.appendChild(row); // Append the transition to <tbody>
 }
 
-export function updateTransactionValue(row, value) {
+export function showTransactionEditor(transaction) {
+    editType.textContent = transaction.type === "income" ? "Income" : "Expense";
+    editDate.textContent = transaction.date;
+    editValueInput.value = String(transaction.value);
+    clearTransactionEditError();
+    editDialog.showModal();
+}
+
+export function getTransactionEditValue() {
+    return Number(editValueInput.value);
+}
+
+export function updateTransactionRow(transaction) {
+    const row = Array.from(transactionTable.querySelectorAll("tr"))
+        .find(item => item.dataset.id === transaction.id);
+    if (!row) {
+        console.error("Transaction row was not found for the updated transaction.");
+        return;
+    }
+
     const valueCell = row.querySelector(".transaction-value");
-    valueCell.textContent = `R$${value}`;
-    row.dataset.value = value;
+    valueCell.textContent = `R$${transaction.value}`;
+    row.dataset.value = transaction.value;
+}
+
+export function showTransactionEditError(message) {
+    editError.textContent = message;
+    editError.classList.remove("hidden");
+}
+
+export function clearTransactionEditError() {
+    editError.textContent = "";
+    editError.classList.add("hidden");
+}
+
+export function focusTransactionEditValue() {
+    editValueInput.focus();
+}
+
+export function toggleTransactionOptions(button) {
+    const menu = document.getElementById(button.getAttribute("aria-controls"));
+    if (!menu) {
+        console.error("Transaction options menu was not found.");
+        return;
+    }
+
+    const shouldOpen = menu.classList.contains("hidden");
+    closeTransactionOptions();
+    if (shouldOpen) {
+        menu.classList.remove("hidden");
+        button.setAttribute("aria-expanded", "true");
+    }
+}
+
+export function closeTransactionOptions() {
+    transactionTable.querySelectorAll(".transaction-options-menu").forEach(menu => {
+        menu.classList.add("hidden");
+    });
+    transactionTable.querySelectorAll(".button-options").forEach(button => {
+        button.setAttribute("aria-expanded", "false");
+    });
+}
+
+export function confirmTransactionDeletion(transaction) {
+    const type = transaction.type === "income" ? "income" : "expense";
+    return window.confirm(`Delete this ${type} of R$${transaction.value}?`);
+}
+
+export function removeTransactionRow(id) {
+    const row = Array.from(transactionTable.querySelectorAll("tr"))
+        .find(item => item.dataset.id === id);
+    if (!row) {
+        console.error("Transaction row was not found for the deleted transaction.");
+        return;
+    }
+
+    row.remove();
 }
