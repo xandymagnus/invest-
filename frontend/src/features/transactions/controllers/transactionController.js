@@ -24,7 +24,9 @@ import {
     getTransactionCategoryId,
     updateTransactionCategoryOptions,
     getTransactionAccountId,
-    updateTransactionAccountOptions
+    updateTransactionAccountOptions,
+    getTransactionLabelIds,
+    updateTransactionLabelOptions
 } from "../views/formView.js";
 
 import {
@@ -39,6 +41,8 @@ import {
     getTransactionEditValue,
     getTransactionEditCategoryId,
     getTransactionEditAccountId,
+    getTransactionEditLabelIds,
+    updateTransactionEditLabelOptions,
     updateTransactionRow,
     showTransactionEditError,
     clearTransactionEditError,
@@ -56,6 +60,7 @@ import {
     loadTransactions,
     loadCategories,
     loadAccounts,
+    loadLabels,
     saveTransactions
 } from "../../../services/storageService.js";
 
@@ -65,6 +70,9 @@ export function initializeTransactionController() {
     updateTransactionCategoryOptions(categories);
     const accounts = loadAccounts();
     updateTransactionAccountOptions(accounts);
+    const labels = loadLabels();
+    updateTransactionLabelOptions(labels);
+    updateTransactionEditLabelOptions(labels);
     const transactions = loadTransactions();
     let updatedAssociations = false;
     transactions.forEach(transaction => {
@@ -82,13 +90,20 @@ export function initializeTransactionController() {
             transaction.accountId = null;
             updatedAssociations = true;
         }
+        const validLabelIds = transaction.labelIds.filter(labelId =>
+            labels.some(label => label.id === labelId)
+        );
+        if (validLabelIds.length !== transaction.labelIds.length) {
+            transaction.labelIds = validLabelIds;
+            updatedAssociations = true;
+        }
     });
     if (updatedAssociations) {
-        console.warn("Transactions linked to unavailable categories or accounts were unassigned.");
+        console.warn("Transactions linked to unavailable categories, accounts, or labels were unassigned.");
         saveTransactions(transactions);
     }
 
-    transactions.forEach(transaction => displayTransaction(transaction, accounts));
+    transactions.forEach(transaction => displayTransaction(transaction, accounts, labels));
     displayBalance(calculate(transactions));
     let activeTransactionId = null;
 
@@ -138,12 +153,13 @@ export function initializeTransactionController() {
                 getCurrentDate(),
                 value,
                 getTransactionCategoryId(button),
-                getTransactionAccountId(button)
+                getTransactionAccountId(button),
+                getTransactionLabelIds(button)
             );
 
             transactions.push(transaction);
             saveTransactions(transactions);
-            displayTransaction(transaction, accounts);
+            displayTransaction(transaction, accounts, labels);
 
             if (transactionType === "income") {
                 clearIncomeInput();
@@ -206,7 +222,7 @@ export function initializeTransactionController() {
         }
 
         activeTransactionId = transaction.id;
-        showTransactionEditor(transaction, accounts);
+        showTransactionEditor(transaction, accounts, labels);
     });
 
     document.addEventListener("click", event => {
@@ -226,6 +242,7 @@ export function initializeTransactionController() {
         const newValue = getTransactionEditValue();
         const categoryId = getTransactionEditCategoryId();
         const accountId = getTransactionEditAccountId();
+        const labelIds = getTransactionEditLabelIds();
         if (
             categoryId
             && !categories.some(category => category.id === categoryId)
@@ -240,13 +257,18 @@ export function initializeTransactionController() {
             showTransactionEditError("The selected account could not be found.");
             return;
         }
+        if (labelIds.some(labelId => !labels.some(label => label.id === labelId))) {
+            showTransactionEditError("One or more selected labels could not be found.");
+            return;
+        }
 
         const transaction = updateTransaction(
             transactions,
             activeTransactionId,
             newValue,
             categoryId,
-            accountId
+            accountId,
+            labelIds
         );
         if (!transaction) {
             if (!isValidTransactionValue(newValue)) {
@@ -261,7 +283,7 @@ export function initializeTransactionController() {
             return;
         }
 
-        updateTransactionRow(transaction, accounts);
+        updateTransactionRow(transaction, accounts, labels);
         saveTransactions(transactions);
         displayBalance(calculate(transactions));
         editDialog.close();
