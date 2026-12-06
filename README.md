@@ -1,6 +1,6 @@
 # Invest+
 
-Invest+ is a personal-finance project with a browser-based dashboard and an emerging backend structure. The frontend supports recording, editing, and deleting income and expenses, with transactions persisted in the browser and the balance calculated from the current transaction list.
+Invest+ is a personal-finance project with a browser-based dashboard and an emerging backend structure. The frontend supports recording, editing, and deleting income and expenses, organizing them by category and financial account, and persisting data in the browser.
 
 ## Current Functionality
 
@@ -10,12 +10,15 @@ Invest+ is a personal-finance project with a browser-based dashboard and an emer
 - Edit or delete individual transactions.
 - Create, edit, and delete transaction categories.
 - Assign categories to transactions and change them while editing.
+- Create, edit, and delete accounts, each with its own initial and calculated balance.
+- Assign accounts to transactions and change them while editing.
+- Preserve transactions when deleting an account by clearing their account association after confirmation.
 - Persist transactions in browser `localStorage` and restore them on reload.
-- Persist categories in browser `localStorage`; categories in use cannot be deleted.
-- Calculate and update the balance from the current transaction list.
+- Persist categories and accounts in browser `localStorage`.
+- Calculate the global balance from transactions and each account balance from its initial balance and linked transactions.
 - Use a responsive dark interface with shared CSS variables.
 
-Transactions and categories are stored in the current browser's `localStorage`; the balance is recalculated from transactions when the application loads.
+Transactions, categories, and accounts are stored in the current browser's `localStorage`; balances are recalculated when the application loads. The global balance does not include account initial balances.
 
 ## Technology and Repository Status
 
