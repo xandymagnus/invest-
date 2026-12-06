@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b111a">
+    <title>Invest+ | Labels</title>
+
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../../src/shared/styles/reset.css">
+    <link rel="stylesheet" href="../../src/shared/styles/variables.css">
+    <link rel="stylesheet" href="../../src/shared/styles/global.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Main navigation">
+            <a class="brand" href="../index.html" aria-label="Invest+ home">
+                Invest<span>+</span>
+            </a>
+
+            <nav class="sidebar-nav">
+                <p class="nav-heading">Menu</p>
+                <a class="nav-link" href="../index.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Overview
+                </a>
+                <a class="nav-link" href="./accounts.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Accounts
+                </a>
+                <a class="nav-link" href="./categories.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Categories
+                </a>
+                <a class="nav-link nav-link-active" href="./labels.html" aria-current="page">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Labels
+                </a>
+                <a class="nav-link" href="./expensesByCategory.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Expenses by category
+                </a>
+                <a class="nav-link" href="./management.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Management
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Your finance hub</span>
+            </div>
+        </aside>
+
+        <div class="app-content">
+            <header class="topbar">
+                <p class="topbar-label">Personal finance</p>
+                <span class="topbar-badge">Invest+</span>
+            </header>
+
+            <main class="dashboard">
+                <section class="page-heading" aria-labelledby="page-title">
+                    <div>
+                        <p class="eyebrow">ORGANIZE YOUR FINANCES</p>
+                        <h1 id="page-title">Labels</h1>
+                        <p class="page-description">
+                            Add optional tags to organize your transactions.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="category-manager" aria-label="Label management">
+                    <form id="label-form" class="category-form">
+                        <div>
+                            <label for="label-name">Label name</label>
+                            <input id="label-name" name="name" type="text" maxlength="60" required>
+                        </div>
+                        <div>
+                            <label for="label-color">Color</label>
+                            <input id="label-color" name="color" type="color" value="#3b82f6" required>
+                        </div>
+                        <div class="category-form-actions">
+                            <button id="label-submit" class="primary-button" type="submit">Create label</button>
+                            <button id="cancel-label-edit" class="secondary-button hidden" type="button">Cancel</button>
+                        </div>
+                        <p id="label-feedback" class="category-feedback hidden" role="status" aria-live="polite"></p>
+                    </form>
+
+                    <section class="category-list-section" aria-labelledby="label-list-title">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">YOUR SETUP</p>
+                                <h2 id="label-list-title">Saved labels</h2>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table class="category-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Color</th>
+                                        <th scope="col"><span class="visually-hidden">Actions</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="label-list"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="../../src/features/labels/controllers/labelController.js"></script>
+</body>
+</html>
