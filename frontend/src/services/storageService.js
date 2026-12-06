@@ -3,9 +3,16 @@ import {
     isValidCategoryColor,
     isValidCategoryName
 } from "../features/categories/models/categoryModel.js";
+import {
+    isValidAccountBalance,
+    isValidAccountColor,
+    isValidAccountName,
+    isValidAccountType
+} from "../features/accounts/models/accountModel.js";
 
 const TRANSACTIONS_STORAGE_KEY = "investPlus.transactions.v1";
 const CATEGORIES_STORAGE_KEY = "investPlus.categories.v1";
+const ACCOUNTS_STORAGE_KEY = "investPlus.accounts.v1";
 
 export function loadTransactions() {
     let serializedTransactions;
@@ -43,6 +50,9 @@ export function loadTransactions() {
         const categoryId = transaction && transaction.categoryId !== undefined
             ? transaction.categoryId
             : null;
+        const accountId = transaction && transaction.accountId !== undefined
+            ? transaction.accountId
+            : null;
         if (
             !transaction
             || typeof transaction !== "object"
@@ -59,6 +69,10 @@ export function loadTransactions() {
                 categoryId !== null
                 && (typeof categoryId !== "string" || !categoryId.trim())
             )
+            || (
+                accountId !== null
+                && (typeof accountId !== "string" || !accountId.trim())
+            )
             || transactionIds.has(transaction.id)
         ) {
             invalidTransactionCount += 1;
@@ -71,7 +85,8 @@ export function loadTransactions() {
             type: transaction.type,
             date: transaction.date,
             value: transaction.value,
-            categoryId
+            categoryId,
+            accountId
         });
     });
 
@@ -177,6 +192,91 @@ export function saveCategories(categories) {
         return true;
     } catch (error) {
         console.error("Unable to save categories to local storage.", error);
+        return false;
+    }
+}
+
+export function loadAccounts() {
+    let serializedAccounts;
+    try {
+        serializedAccounts = globalThis.localStorage.getItem(
+            ACCOUNTS_STORAGE_KEY
+        );
+    } catch (error) {
+        console.error("Unable to read accounts from local storage.", error);
+        return [];
+    }
+
+    if (serializedAccounts === null) {
+        return [];
+    }
+
+    let storedAccounts;
+    try {
+        storedAccounts = JSON.parse(serializedAccounts);
+    } catch (error) {
+        console.warn("Saved accounts are invalid JSON; starting with an empty list.", error);
+        return [];
+    }
+
+    if (!Array.isArray(storedAccounts)) {
+        console.warn("Saved accounts are not a list; starting with an empty list.");
+        return [];
+    }
+
+    const accounts = [];
+    const accountIds = new Set();
+    const accountNames = new Set();
+    let invalidAccountCount = 0;
+
+    storedAccounts.forEach(account => {
+        const normalizedName = account && typeof account.name === "string"
+            ? account.name.trim().toLocaleLowerCase()
+            : "";
+        if (
+            !account
+            || typeof account !== "object"
+            || Array.isArray(account)
+            || typeof account.id !== "string"
+            || !account.id.trim()
+            || !isValidAccountName(account.name)
+            || !isValidAccountType(account.type)
+            || !isValidAccountBalance(account.initialBalance)
+            || !isValidAccountColor(account.color)
+            || accountIds.has(account.id)
+            || accountNames.has(normalizedName)
+        ) {
+            invalidAccountCount += 1;
+            return;
+        }
+
+        accountIds.add(account.id);
+        accountNames.add(normalizedName);
+        accounts.push({
+            id: account.id,
+            name: account.name.trim(),
+            type: account.type,
+            initialBalance: account.initialBalance,
+            color: account.color
+        });
+    });
+
+    if (invalidAccountCount > 0) {
+        console.warn(`Ignored ${invalidAccountCount} invalid saved account(s).`);
+    }
+
+    return accounts;
+}
+
+export function saveAccounts(accounts) {
+    try {
+        globalThis.localStorage.setItem(
+            ACCOUNTS_STORAGE_KEY,
+            JSON.stringify(accounts)
+        );
+        return true;
+    } catch (error) {
+        console.error("Unable to save accounts to local storage.", error);
         return false;
     }
 }
