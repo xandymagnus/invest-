@@ -1,0 +1,80 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+    createTransaction,
+    isValidTransactionValue,
+    removeTransaction,
+    updateTransaction
+} from "../../../frontend/src/features/transactions/models/transactionModel.js";
+
+test("creates a transaction with an ID and the expected fields", () => {
+    const transaction = createTransaction("income", "12/5/2026", 150);
+
+    assert.equal(typeof transaction.id, "string");
+    assert.notEqual(transaction.id, "");
+    assert.deepEqual(
+        Object.keys(transaction),
+        ["id", "type", "date", "value"]
+    );
+    assert.equal(transaction.type, "income");
+    assert.equal(transaction.date, "12/5/2026");
+    assert.equal(transaction.value, 150);
+});
+
+test("generates a different ID for each transaction", () => {
+    const first = createTransaction("income", "12/5/2026", 10);
+    const second = createTransaction("expense", "12/5/2026", 10);
+
+    assert.notEqual(first.id, second.id);
+});
+
+test("accepts only finite numeric values in the allowed range", () => {
+    assert.equal(isValidTransactionValue(Number.MIN_VALUE), true);
+    assert.equal(isValidTransactionValue(1e9), true);
+
+    for (const value of [0, -1, 1e9 + 1, NaN, Infinity, "100"]) {
+        assert.equal(isValidTransactionValue(value), false);
+    }
+});
+
+test("updates only the transaction matching the ID", () => {
+    const transactions = [
+        { id: "income-1", type: "income", date: "12/5/2026", value: 100 },
+        { id: "expense-1", type: "expense", date: "12/5/2026", value: 25 }
+    ];
+
+    const updated = updateTransaction(transactions, "income-1", 125);
+
+    assert.equal(updated, transactions[0]);
+    assert.deepEqual(transactions, [
+        { id: "income-1", type: "income", date: "12/5/2026", value: 125 },
+        { id: "expense-1", type: "expense", date: "12/5/2026", value: 25 }
+    ]);
+});
+
+test("rejects invalid updates without changing the collection", () => {
+    const transactions = [
+        { id: "income-1", type: "income", date: "12/5/2026", value: 100 }
+    ];
+
+    assert.equal(updateTransaction(transactions, "income-1", 0), null);
+    assert.equal(updateTransaction(transactions, "missing", 50), null);
+    assert.equal(transactions[0].value, 100);
+});
+
+test("removes only the transaction matching the ID", () => {
+    const transactions = [
+        { id: "income-1", type: "income", date: "12/5/2026", value: 100 },
+        { id: "expense-1", type: "expense", date: "12/5/2026", value: 25 },
+        { id: "income-2", type: "income", date: "12/5/2026", value: 50 }
+    ];
+
+    const removed = removeTransaction(transactions, "expense-1");
+
+    assert.equal(removed.id, "expense-1");
+    assert.deepEqual(transactions.map(transaction => transaction.id), [
+        "income-1",
+        "income-2"
+    ]);
+    assert.equal(removeTransaction(transactions, "missing"), null);
+});
