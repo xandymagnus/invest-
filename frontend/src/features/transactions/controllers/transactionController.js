@@ -2,7 +2,9 @@
 import { calculate } from "../models/balanceModel.js";
 import {
     isValidTransactionValue,
-    createTransaction
+    createTransaction,
+    updateTransaction,
+    removeTransaction
 } from "../models/transactionModel.js";
 
 // Views
@@ -22,9 +24,23 @@ import {
 } from "../views/formView.js";
 
 import {
+    editDialog,
+    editForm,
+    editValueInput,
+    cancelEditButton,
+    closeEditButton,
     displayTransaction,
-    updateTransactionValue,
-    transactionTable
+    transactionTable,
+    showTransactionEditor,
+    getTransactionEditValue,
+    updateTransactionRow,
+    showTransactionEditError,
+    clearTransactionEditError,
+    focusTransactionEditValue,
+    toggleTransactionOptions,
+    closeTransactionOptions,
+    confirmTransactionDeletion,
+    removeTransactionRow
 } from "../views/transactionView.js";
 import { displayBalance } from "../views/summaryView.js";
 
@@ -34,13 +50,7 @@ import { getCurrentDate } from "../../../shared/utils/date.js";
 export function initializeTransactionController() {
 
     const transactions = [];
-    const editDialog = document.getElementById("edit-transaction-dialog");
-    const editForm = document.getElementById("edit-transaction-form");
-    const editValueInput = document.getElementById("edit-transaction-value");
-    const editType = document.getElementById("edit-transaction-type");
-    const editDate = document.getElementById("edit-transaction-date");
-    const editError = document.getElementById("edit-amount-error");
-    let activeTransactionRow = null;
+    let activeTransactionId = null;
 
     // Show income and expense options
     buttonAdd.addEventListener("click", event => {
@@ -103,79 +113,109 @@ export function initializeTransactionController() {
         }));
 
     transactionTable.addEventListener("click", (event) => {
-        const optionsButton = event.target.closest(".button-edit");
-        if (!optionsButton) {
+        const optionsButton = event.target.closest(".button-options");
+        if (optionsButton) {
+            toggleTransactionOptions(optionsButton);
             return;
         }
 
-        const transactionRow = optionsButton.closest("tr");
-        if (!transactionRow) {
-            console.error("Transaction options button is not inside a transaction row.");
+        const editButton = event.target.closest(".transaction-action-edit");
+        const deleteButton = event.target.closest(".transaction-action-delete");
+        if (!editButton && !deleteButton) {
             return;
         }
 
-        const { type, date, value } = transactionRow.dataset;
-        const currentValue = Number(value);
-        if (
-            (type !== "income" && type !== "expense")
-            || !date
-            || !isValidTransactionValue(currentValue)
-        ) {
-            console.error("Transaction row is missing data required for editing.");
+        const actionButton = editButton || deleteButton;
+        const transactionRow = actionButton.closest("tr");
+        if (!transactionRow || !transactionRow.dataset.id) {
+            console.error("Transaction action is not inside a transaction row.");
             return;
         }
 
-        activeTransactionRow = transactionRow;
-        editType.textContent = type === "income" ? "Income" : "Expense";
-        editDate.textContent = date;
-        editValueInput.value = String(currentValue);
-        editError.textContent = "";
-        editError.classList.add("hidden");
-        editDialog.showModal();
+        const transaction = transactions.find(item =>
+            item.id === transactionRow.dataset.id
+        );
+        if (!transaction) {
+            console.error("Transaction was not found for the selected row.");
+            return;
+        }
+
+        closeTransactionOptions();
+
+        if (deleteButton) {
+            if (!confirmTransactionDeletion(transaction)) {
+                return;
+            }
+
+            const deletedTransaction = removeTransaction(
+                transactions,
+                transaction.id
+            );
+            if (!deletedTransaction) {
+                console.error("Transaction was not found while deleting it.");
+                return;
+            }
+
+            removeTransactionRow(deletedTransaction.id);
+            displayBalance(calculate(transactions));
+            return;
+        }
+
+        activeTransactionId = transaction.id;
+        showTransactionEditor(transaction);
+    });
+
+    document.addEventListener("click", event => {
+        if (!event.target.closest(".transaction-actions")) {
+            closeTransactionOptions();
+        }
     });
 
     editForm.addEventListener("submit", event => {
         event.preventDefault();
 
-        if (!activeTransactionRow) {
-            editError.textContent = "Select a transaction before saving.";
-            editError.classList.remove("hidden");
+        if (!activeTransactionId) {
+            showTransactionEditError("Select a transaction before saving.");
             return;
         }
 
-        const newValue = Number(editValueInput.value);
-        if (!isValidTransactionValue(newValue)) {
-            editError.textContent = "Enter an amount greater than 0 and no more than 1,000,000,000.";
-            editError.classList.remove("hidden");
-            editValueInput.focus();
-            return;
-        }
-
-        updateTransactionValue(activeTransactionRow, newValue);
-        const transaction = transactions.find(item =>
-            item.id === activeTransactionRow.dataset.id
+        const newValue = getTransactionEditValue();
+        const transaction = updateTransaction(
+            transactions,
+            activeTransactionId,
+            newValue
         );
-        if (transaction) {
-            transaction.value = newValue;
+        if (!transaction) {
+            if (!isValidTransactionValue(newValue)) {
+                showTransactionEditError(
+                    "Enter an amount greater than 0 and no more than 1,000,000,000."
+                );
+                focusTransactionEditValue();
+            } else {
+                console.error("Transaction was not found while saving its updated value.");
+                showTransactionEditError("The selected transaction could not be found.");
+            }
+            return;
         }
+
+        updateTransactionRow(transaction);
         displayBalance(calculate(transactions));
         editDialog.close();
     });
 
     editValueInput.addEventListener("input", () => {
-        editError.textContent = "";
-        editError.classList.add("hidden");
+        clearTransactionEditError();
     });
 
-    document.getElementById("cancel-edit").addEventListener("click", () => {
+    cancelEditButton.addEventListener("click", () => {
         editDialog.close();
     });
 
-    document.getElementById("close-edit-dialog").addEventListener("click", () => {
+    closeEditButton.addEventListener("click", () => {
         editDialog.close();
     });
 
     editDialog.addEventListener("close", () => {
-        activeTransactionRow = null;
+        activeTransactionId = null;
     });
 }
