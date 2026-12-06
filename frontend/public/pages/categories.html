@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b111a">
+    <title>Invest+ | Categories</title>
+
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../../src/shared/styles/reset.css">
+    <link rel="stylesheet" href="../../src/shared/styles/variables.css">
+    <link rel="stylesheet" href="../../src/shared/styles/global.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Main navigation">
+            <a class="brand" href="../index.html" aria-label="Invest+ home">
+                Invest<span>+</span>
+            </a>
+
+            <nav class="sidebar-nav">
+                <p class="nav-heading">Menu</p>
+                <a class="nav-link" href="../index.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Overview
+                </a>
+                <a class="nav-link nav-link-active" href="./categories.html" aria-current="page">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Categories
+                </a>
+                <a class="nav-link" href="./expensesByCategory.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Expenses by category
+                </a>
+                <a class="nav-link" href="./management.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Management
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Your finance hub</span>
+            </div>
+        </aside>
+
+        <div class="app-content">
+            <header class="topbar">
+                <p class="topbar-label">Personal finance</p>
+                <span class="topbar-badge">Invest+</span>
+            </header>
+
+            <main class="dashboard">
+                <section class="page-heading" aria-labelledby="page-title">
+                    <div>
+                        <p class="eyebrow">ORGANIZE YOUR FINANCES</p>
+                        <h1 id="page-title">Categories</h1>
+                        <p class="page-description">
+                            Create and manage categories for your transactions.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="category-manager" aria-label="Category management">
+                    <form id="category-form" class="category-form">
+                        <div>
+                            <label for="category-name">Category name</label>
+                            <input id="category-name" name="name" type="text" maxlength="60" required>
+                        </div>
+                        <div>
+                            <label for="category-color">Color</label>
+                            <input id="category-color" name="color" type="color" value="#19c98b" required>
+                        </div>
+                        <div class="category-form-actions">
+                            <button id="category-submit" class="primary-button" type="submit">Create category</button>
+                            <button id="cancel-category-edit" class="secondary-button hidden" type="button">Cancel</button>
+                        </div>
+                        <p id="category-feedback" class="category-feedback hidden" role="status" aria-live="polite"></p>
+                    </form>
+
+                    <section class="category-list-section" aria-labelledby="category-list-title">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">YOUR SETUP</p>
+                                <h2 id="category-list-title">Saved categories</h2>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table class="category-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Color</th>
+                                        <th scope="col"><span class="visually-hidden">Actions</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="category-list"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="../../src/features/categories/controllers/categoryController.js"></script>
+</body>
+</html>
