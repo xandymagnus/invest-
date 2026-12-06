@@ -12,16 +12,17 @@ The repository is arranged as a frontend application plus a planned backend. Onl
 
 ### Implemented Transaction Feature
 
-- **Controller:** `transactionController.js` wires add-income/add-expense form actions, validation, transaction creation, balance updates, and the edit dialog.
-- **Models:** `transactionModel.js` validates an amount and constructs `{ type, date, value }`; `balanceModel.js` accumulates income minus expenses.
-- **Views:** `formView.js` reads and clears form inputs; `transactionView.js` creates and updates table rows; `summaryView.js` displays the balance.
+- **Controller:** `transactionController.js` coordinates transaction registration, ID-based editing and deletion, collection changes, and balance updates.
+- **Models:** `transactionModel.js` validates, creates, updates, and removes `{ id, type, date, value }` transactions; `balanceModel.js` calculates income minus expenses from the collection.
+- **Views:** `formView.js` reads and clears form inputs; `transactionView.js` renders rows and manages transaction actions and the edit dialog; `summaryView.js` displays the balance.
+- **Storage service:** `storageService.js` loads and saves the transaction collection in browser `localStorage`.
 - **Date utility:** `shared/utils/date.js` formats the browser's local date as `M/D/YYYY`.
 
-The controller is coupled to DOM elements in the dashboard page. Transaction rows are stored only in the DOM, and the running balance is held by a generator in memory.
+The controller is coupled to DOM elements in the dashboard page. The in-memory transaction collection is the source of truth during execution; the table and balance are rendered from that collection.
 
 ### Frontend Scaffolding
 
-Feature directories exist for accounts, categories, dashboard, labels, reports, and search, but their modules are empty. Transaction service, API service, storage service, currency and validation utilities are also empty. They do not currently add service, search, persistence, or reporting behavior.
+Feature directories exist for accounts, categories, dashboard, labels, reports, and search, but their modules are empty. Transaction service, API service, currency and validation utilities are also empty.
 
 ### Styles
 
@@ -48,10 +49,10 @@ All these Python files are empty. Consequently, no web framework, route, authent
 1. The user chooses income or expense and submits a value.
 2. The controller converts the input to a number and calls the transaction value validator.
 3. It creates a transaction with the type, current date, and amount.
-4. The view creates a table row and stores these fields in its `dataset`.
-5. The balance generator updates the total; the summary view renders it.
-6. Editing a row applies the amount difference to the running balance and updates the row.
+4. The controller adds the transaction to its collection and saves the collection through the storage service.
+5. The view creates a table row; the balance is calculated from the collection and rendered by the summary view.
+6. Editing or deleting identifies a transaction by ID, updates the collection, saves it, and refreshes the row and balance.
 
 ## Persistence and Boundaries
 
-No browser storage, API request, or database operation is active. Reloading the page clears the transaction rows and balance. The backend scaffold is not started by the frontend and has no documented API contract.
+Transactions are stored under the `investPlus.transactions.v1` `localStorage` key. The balance is not stored; it is recalculated from loaded transactions. Invalid saved JSON is reported and treated as an empty collection. No API request or database operation is active. The backend scaffold is not started by the frontend and has no documented API contract.
