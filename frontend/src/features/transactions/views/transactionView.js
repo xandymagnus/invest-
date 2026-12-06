@@ -3,6 +3,7 @@ export const transactionTable = document.getElementById("transaction-body"); // 
 // Create a new transition card using a <table>
 export function displayTransaction(transaction) {
     const row = document.createElement("tr") // Create a row
+    row.dataset.id = transaction.id;
     row.dataset.type = transaction.type;
     row.dataset.date = transaction.date;
     row.dataset.value = transaction.value;
