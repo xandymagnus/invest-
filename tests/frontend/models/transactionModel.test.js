@@ -14,13 +14,14 @@ test("creates a transaction with an ID and the expected fields", () => {
     assert.notEqual(transaction.id, "");
     assert.deepEqual(
         Object.keys(transaction),
-        ["id", "type", "date", "value", "categoryId", "accountId"]
+        ["id", "type", "date", "value", "categoryId", "accountId", "labelIds"]
     );
     assert.equal(transaction.type, "income");
     assert.equal(transaction.date, "12/5/2026");
     assert.equal(transaction.value, 150);
     assert.equal(transaction.categoryId, null);
     assert.equal(transaction.accountId, null);
+    assert.deepEqual(transaction.labelIds, []);
 });
 
 test("generates a different ID for each transaction", () => {
@@ -142,6 +143,36 @@ test("updates an account association while preserving it when omitted", () => {
 
     updateTransaction(transactions, "expense-1", 30, null, null);
     assert.equal(transactions[0].accountId, null);
+});
+
+test("creates and updates multiple label associations without replacing omitted labels", () => {
+    const transaction = createTransaction(
+        "expense",
+        "12/5/2026",
+        25,
+        null,
+        null,
+        ["monthly", "family"]
+    );
+    const transactions = [transaction];
+
+    updateTransaction(transactions, transaction.id, 30);
+    assert.deepEqual(transaction.labelIds, ["monthly", "family"]);
+
+    updateTransaction(transactions, transaction.id, 30, null, null, ["essential"]);
+    assert.deepEqual(transaction.labelIds, ["essential"]);
+    assert.equal(
+        updateTransaction(
+            transactions,
+            transaction.id,
+            30,
+            null,
+            null,
+            ["essential", "essential"]
+        ),
+        null
+    );
+    assert.deepEqual(transaction.labelIds, ["essential"]);
 });
 
 test("removes only the transaction matching the ID", () => {
