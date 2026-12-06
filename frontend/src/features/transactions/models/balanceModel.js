@@ -1,10 +1,13 @@
-export function* calculate() {
-    // Initialize the total accumulated balance
-    let total =  0;
-    
-    while (true) {
-        // Save data state and use the objects to calculate
-        const data = yield total;
-        total = total + data.income - data.expense;
-    };
-};
+export function calculate(transactions = []) {
+    return transactions.reduce((balance, transaction) => {
+        if (transaction.type === "income") {
+            return balance + transaction.value;
+        }
+
+        if (transaction.type === "expense") {
+            return balance - transaction.value;
+        }
+
+        return balance;
+    }, 0);
+}
