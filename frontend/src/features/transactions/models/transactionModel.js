@@ -21,17 +21,26 @@ function createTransactionId() {
 }
 
 // Create a base transaction with necessary params
-export function createTransaction(type, date, value) {
+export function createTransaction(type, date, value, categoryId = null) {
     return {
         id: createTransactionId(),
         type,
         date,
-        value
+        value,
+        categoryId
     };
 }
 
-export function updateTransaction(transactions, id, value) {
+export function updateTransaction(transactions, id, value, categoryId) {
     if (!isValidTransactionValue(value)) {
+        return null;
+    }
+
+    if (
+        categoryId !== undefined
+        && categoryId !== null
+        && (typeof categoryId !== "string" || !categoryId.trim())
+    ) {
         return null;
     }
 
@@ -41,6 +50,9 @@ export function updateTransaction(transactions, id, value) {
     }
 
     transaction.value = value;
+    if (categoryId !== undefined) {
+        transaction.categoryId = categoryId;
+    }
     return transaction;
 }
 
