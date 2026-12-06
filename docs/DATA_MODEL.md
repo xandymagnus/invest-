@@ -6,6 +6,7 @@ The only implemented domain object is a transaction created in `frontend/src/fea
 
 ```javascript
 {
+    id: "unique-identifier",
     type: "income",
     date: "12/5/2026",
     value: 150
@@ -14,21 +15,22 @@ The only implemented domain object is a transaction created in `frontend/src/fea
 
 | Property | Type | Meaning |
 |---|---|---|
+| `id` | `string` | Unique transaction identifier. |
 | `type` | `"income"` or `"expense"` | Transaction classification. |
 | `date` | `string` | Local date, formatted as `M/D/YYYY`. |
 | `value` | `number` | Amount greater than zero and at most `1,000,000,000`. |
 
-No identifier, description, category, account, label, or persistence metadata is currently attached to this object. The view copies `type`, `date`, and `value` onto HTML table-row `dataset` fields for editing.
+No description, category, account, or label is currently attached to this object. The view copies the ID and transaction fields onto HTML table-row `dataset` fields for editing and deletion.
 
 ## Balance
 
-The `calculate()` generator starts from zero and updates using:
+The `calculate(transactions)` function calculates the current balance from the transaction collection:
 
 ```text
 new balance = previous balance + income - expense
 ```
 
-The controller sends income and expense values into the generator when creating transactions. When editing, it computes the signed difference based on the row's type and applies that difference to the generator.
+Income values are added and expense values subtracted. The balance is recalculated after each registration, edit, deletion, and application load.
 
 ## Validation and Date
 
@@ -41,4 +43,4 @@ The backend has empty files named `account.py`, `category.py`, `label.py`, and `
 
 ## Runtime and Persistence
 
-Frontend transaction rows live in the DOM, and balance lives in the generator's memory. Reloading clears both. No API payload, database schema, or browser storage format is currently implemented.
+The controller's in-memory transaction collection is the runtime source of truth. It is serialized to browser `localStorage` using the `investPlus.transactions.v1` key and restored on load. The balance is derived and is not stored. Invalid entries are ignored; malformed JSON is reported and loaded as an empty collection. No API payload or database schema is implemented.
