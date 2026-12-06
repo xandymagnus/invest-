@@ -20,7 +20,9 @@ import {
     getIncomeValue,
     getExpenseValue,
     clearIncomeInput,
-    clearExpenseInput
+    clearExpenseInput,
+    getTransactionCategoryId,
+    updateTransactionCategoryOptions
 } from "../views/formView.js";
 
 import {
@@ -33,6 +35,7 @@ import {
     transactionTable,
     showTransactionEditor,
     getTransactionEditValue,
+    getTransactionEditCategoryId,
     updateTransactionRow,
     showTransactionEditError,
     clearTransactionEditError,
@@ -48,12 +51,30 @@ import { displayBalance } from "../views/summaryView.js";
 import { getCurrentDate } from "../../../shared/utils/date.js";
 import {
     loadTransactions,
+    loadCategories,
     saveTransactions
 } from "../../../services/storageService.js";
 
 export function initializeTransactionController() {
 
+    const categories = loadCategories();
+    updateTransactionCategoryOptions(categories);
     const transactions = loadTransactions();
+    let updatedCategoryAssociations = false;
+    transactions.forEach(transaction => {
+        if (
+            transaction.categoryId
+            && !categories.some(category => category.id === transaction.categoryId)
+        ) {
+            transaction.categoryId = null;
+            updatedCategoryAssociations = true;
+        }
+    });
+    if (updatedCategoryAssociations) {
+        console.warn("Transactions linked to unavailable categories were uncategorized.");
+        saveTransactions(transactions);
+    }
+
     transactions.forEach(displayTransaction);
     displayBalance(calculate(transactions));
     let activeTransactionId = null;
@@ -102,7 +123,8 @@ export function initializeTransactionController() {
             const transaction = createTransaction(
                 transactionType,
                 getCurrentDate(),
-                value
+                value,
+                getTransactionCategoryId(button)
             );
 
             transactions.push(transaction);
@@ -188,10 +210,20 @@ export function initializeTransactionController() {
         }
 
         const newValue = getTransactionEditValue();
+        const categoryId = getTransactionEditCategoryId();
+        if (
+            categoryId
+            && !categories.some(category => category.id === categoryId)
+        ) {
+            showTransactionEditError("The selected category could not be found.");
+            return;
+        }
+
         const transaction = updateTransaction(
             transactions,
             activeTransactionId,
-            newValue
+            newValue,
+            categoryId
         );
         if (!transaction) {
             if (!isValidTransactionValue(newValue)) {
