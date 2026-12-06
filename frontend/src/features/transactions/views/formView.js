@@ -14,6 +14,7 @@ const inputIncome = document.querySelector(".input-income");
 const inputExpense = document.querySelector(".input-expense");
 const categorySelects = document.querySelectorAll(".transaction-category-select");
 const accountSelects = document.querySelectorAll(".transaction-account-select");
+const labelOptionLists = document.querySelectorAll(".transaction-label-options");
 
 // Display options
 export function toggleAddOptions() {
@@ -68,6 +69,14 @@ export function getTransactionAccountId(button) {
     return accountSelect.value || null;
 }
 
+export function getTransactionLabelIds(button) {
+    const transactionEntry = button.closest(".transaction-entry");
+    return Array.from(
+        transactionEntry.querySelectorAll(".transaction-label-options input:checked"),
+        input => input.value
+    );
+}
+
 export function updateTransactionCategoryOptions(categories) {
     categorySelects.forEach(select => {
         const selectedCategoryId = select.value;
@@ -106,6 +115,43 @@ export function updateTransactionAccountOptions(accounts) {
         select.value = accounts.some(account => account.id === selectedAccountId)
             ? selectedAccountId
             : "";
+    });
+}
+
+export function updateTransactionLabelOptions(labels) {
+    labelOptionLists.forEach(optionList => {
+        const selectedLabelIds = new Set(
+            Array.from(
+                optionList.querySelectorAll("input:checked"),
+                input => input.value
+            )
+        );
+        optionList.replaceChildren();
+
+        if (labels.length === 0) {
+            const emptyMessage = document.createElement("span");
+            emptyMessage.classList.add("transaction-label-empty");
+            emptyMessage.textContent = "No labels available.";
+            optionList.appendChild(emptyMessage);
+            return;
+        }
+
+        labels.forEach(label => {
+            const option = document.createElement("label");
+            option.classList.add("transaction-label-option");
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.value = label.id;
+            checkbox.checked = selectedLabelIds.has(label.id);
+
+            const name = document.createElement("span");
+            name.textContent = label.name;
+            name.style.setProperty("--label-color", label.color);
+
+            option.append(checkbox, name);
+            optionList.appendChild(option);
+        });
     });
 }
 
