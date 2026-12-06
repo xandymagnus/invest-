@@ -10,11 +10,13 @@ Invest+ is a personal-finance project with a browser-based dashboard and an emer
 - Edit or delete individual transactions.
 - Create, edit, and delete transaction categories.
 - Assign categories to transactions and change them while editing.
+- Create, edit, and delete labels, and assign multiple labels to each transaction.
 - Create, edit, and delete accounts, each with its own initial and calculated balance.
 - Assign accounts to transactions and change them while editing.
 - Preserve transactions when deleting an account by clearing their account association after confirmation.
 - Persist transactions in browser `localStorage` and restore them on reload.
 - Persist categories and accounts in browser `localStorage`.
+- Persist labels and transaction label associations in browser `localStorage`.
 - Calculate the global balance from transactions and each account balance from its initial balance and linked transactions.
 - Use a responsive dark interface with shared CSS variables.
 
