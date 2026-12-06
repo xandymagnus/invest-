@@ -38,7 +38,7 @@ invest-/
 │   │       └── utils/{currency.js,date.js,validation.js}
 │   └── package.json
 ├── tests/frontend/
-│   ├── models/{balanceModel.test.js,transactionModel.test.js}
+│   ├── models/{accountModel.test.js,balanceModel.test.js,transactionModel.test.js}
 │   ├── utils/date.test.js
 │   └── views/{formView.test.js,summaryView.test.js,transactionView.test.js}
 ├── docs/
@@ -62,14 +62,14 @@ The brace notation groups files or directories with the same parent. A listed pa
 ## Frontend
 
 - `frontend/public/index.html`: dashboard page and JavaScript entry reference.
-- `frontend/public/pages/categories.html`: category manager page; the expense-by-category and management pages remain placeholders.
+- `frontend/public/pages/accounts.html` and `categories.html`: account and category manager pages; the expense-by-category and management pages remain placeholders.
 - `frontend/public/assets/`: favicon and image assets.
 - `frontend/src/app/main.js`: active entry module; it initializes the transaction controller.
 - `appInitializer.js` and `router.js`: empty placeholders.
 
-The transactions feature contains the implemented controller, models, and views. The categories feature contains its implemented controller, model, and view. Transaction service and the other features (accounts, dashboard, labels, reports, and search) remain scaffolding.
+The transactions feature contains the implemented controller, models, and views. The accounts and categories features contain implemented controllers, models, and views. Dashboard, labels, reports, and search remain scaffolding.
 
-Shared CSS files are implemented under `frontend/src/shared/styles/`. `shared/utils/date.js` is implemented; `currency.js` and `validation.js` are empty. `apiService.js` is empty; `storageService.js` persists transactions and categories in browser `localStorage`.
+Shared CSS files are implemented under `frontend/src/shared/styles/`. `shared/utils/date.js` is implemented; `currency.js` and `validation.js` are empty. `apiService.js` is empty; `storageService.js` persists transactions, categories, and accounts in browser `localStorage`.
 
 ## Backend
 
@@ -77,4 +77,4 @@ The `backend/app/` package paths correspond to planned application startup, core
 
 ## Tests and Package Manifests
 
-The root `package.json` configures `npm test` with Node's built-in test runner and no third-party test dependency. `frontend/package.json` declares ES Module mode. Transaction, category, balance, and storage tests are under `tests/frontend/models/` and `tests/frontend/services/`; existing view and utility test placeholders are empty.
+The root `package.json` configures `npm test` with Node's built-in test runner and no third-party test dependency. `frontend/package.json` declares ES Module mode. Account, transaction, category, balance, and storage tests are under `tests/frontend/models/` and `tests/frontend/services/`; existing view and utility test placeholders are empty.
