@@ -1,8 +1,15 @@
-import { isValidTransactionValue } from "../features/transactions/models/transactionModel.js";
+import {
+    isValidLabelIds,
+    isValidTransactionValue
+} from "../features/transactions/models/transactionModel.js";
 import {
     isValidCategoryColor,
     isValidCategoryName
 } from "../features/categories/models/categoryModel.js";
+import {
+    isValidLabelColor,
+    isValidLabelName
+} from "../features/labels/models/labelModel.js";
 import {
     isValidAccountBalance,
     isValidAccountColor,
@@ -13,6 +20,7 @@ import {
 const TRANSACTIONS_STORAGE_KEY = "investPlus.transactions.v1";
 const CATEGORIES_STORAGE_KEY = "investPlus.categories.v1";
 const ACCOUNTS_STORAGE_KEY = "investPlus.accounts.v1";
+const LABELS_STORAGE_KEY = "investPlus.labels.v1";
 
 export function loadTransactions() {
     let serializedTransactions;
@@ -45,6 +53,7 @@ export function loadTransactions() {
     const transactions = [];
     const transactionIds = new Set();
     let invalidTransactionCount = 0;
+    let invalidLabelAssociationCount = 0;
 
     storedTransactions.forEach(transaction => {
         const categoryId = transaction && transaction.categoryId !== undefined
@@ -53,6 +62,14 @@ export function loadTransactions() {
         const accountId = transaction && transaction.accountId !== undefined
             ? transaction.accountId
             : null;
+        const storedLabelIds = transaction && transaction.labelIds !== undefined
+            ? transaction.labelIds
+            : [];
+        const labelIds = Array.isArray(storedLabelIds)
+            ? Array.from(new Set(storedLabelIds.filter(
+                id => typeof id === "string" && id.trim()
+            )))
+            : [];
         if (
             !transaction
             || typeof transaction !== "object"
@@ -80,19 +97,31 @@ export function loadTransactions() {
         }
 
         transactionIds.add(transaction.id);
+        if (
+            transaction.labelIds !== undefined
+            && !isValidLabelIds(storedLabelIds)
+        ) {
+            invalidLabelAssociationCount += 1;
+        }
         transactions.push({
             id: transaction.id,
             type: transaction.type,
             date: transaction.date,
             value: transaction.value,
             categoryId,
-            accountId
+            accountId,
+            labelIds: [...labelIds]
         });
     });
 
     if (invalidTransactionCount > 0) {
         console.warn(
             `Ignored ${invalidTransactionCount} invalid saved transaction(s).`
+        );
+    }
+    if (invalidLabelAssociationCount > 0) {
+        console.warn(
+            `Ignored invalid label associations in ${invalidLabelAssociationCount} saved transaction(s).`
         );
     }
 
@@ -192,6 +221,85 @@ export function saveCategories(categories) {
         return true;
     } catch (error) {
         console.error("Unable to save categories to local storage.", error);
+        return false;
+    }
+}
+
+export function loadLabels() {
+    let serializedLabels;
+    try {
+        serializedLabels = globalThis.localStorage.getItem(LABELS_STORAGE_KEY);
+    } catch (error) {
+        console.error("Unable to read labels from local storage.", error);
+        return [];
+    }
+
+    if (serializedLabels === null) {
+        return [];
+    }
+
+    let storedLabels;
+    try {
+        storedLabels = JSON.parse(serializedLabels);
+    } catch (error) {
+        console.warn("Saved labels are invalid JSON; starting with an empty list.", error);
+        return [];
+    }
+
+    if (!Array.isArray(storedLabels)) {
+        console.warn("Saved labels are not a list; starting with an empty list.");
+        return [];
+    }
+
+    const labels = [];
+    const labelIds = new Set();
+    const labelNames = new Set();
+    let invalidLabelCount = 0;
+
+    storedLabels.forEach(label => {
+        const normalizedName = label && typeof label.name === "string"
+            ? label.name.trim().toLocaleLowerCase()
+            : "";
+        if (
+            !label
+            || typeof label !== "object"
+            || Array.isArray(label)
+            || typeof label.id !== "string"
+            || !label.id.trim()
+            || !isValidLabelName(label.name)
+            || !isValidLabelColor(label.color)
+            || labelIds.has(label.id)
+            || labelNames.has(normalizedName)
+        ) {
+            invalidLabelCount += 1;
+            return;
+        }
+
+        labelIds.add(label.id);
+        labelNames.add(normalizedName);
+        labels.push({
+            id: label.id,
+            name: label.name.trim(),
+            color: label.color
+        });
+    });
+
+    if (invalidLabelCount > 0) {
+        console.warn(`Ignored ${invalidLabelCount} invalid saved label(s).`);
+    }
+
+    return labels;
+}
+
+export function saveLabels(labels) {
+    try {
+        globalThis.localStorage.setItem(
+            LABELS_STORAGE_KEY,
+            JSON.stringify(labels)
+        );
+        return true;
+    } catch (error) {
+        console.error("Unable to save labels to local storage.", error);
         return false;
     }
 }
