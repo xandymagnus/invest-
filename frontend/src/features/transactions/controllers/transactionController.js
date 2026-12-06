@@ -103,7 +103,9 @@ export function initializeTransactionController() {
         saveTransactions(transactions);
     }
 
-    transactions.forEach(transaction => displayTransaction(transaction, accounts, labels));
+    transactions.forEach(transaction =>
+        displayTransaction(transaction, accounts, labels, categories)
+    );
     displayBalance(calculate(transactions));
     let activeTransactionId = null;
 
@@ -159,7 +161,7 @@ export function initializeTransactionController() {
 
             transactions.push(transaction);
             saveTransactions(transactions);
-            displayTransaction(transaction, accounts, labels);
+            displayTransaction(transaction, accounts, labels, categories);
 
             if (transactionType === "income") {
                 clearIncomeInput();
@@ -283,7 +285,7 @@ export function initializeTransactionController() {
             return;
         }
 
-        updateTransactionRow(transaction, accounts, labels);
+        updateTransactionRow(transaction, accounts, labels, categories);
         saveTransactions(transactions);
         displayBalance(calculate(transactions));
         editDialog.close();
