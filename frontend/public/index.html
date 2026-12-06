@@ -32,6 +32,10 @@
                     <span class="nav-marker" aria-hidden="true"></span>
                     Categories
                 </a>
+                <a class="nav-link" href="./pages/labels.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Labels
+                </a>
                 <a class="nav-link" href="./pages/expensesByCategory.html">
                     <span class="nav-marker" aria-hidden="true"></span>
                     Expenses by category
@@ -88,6 +92,10 @@
                                 <option value="">No account</option>
                             </select>
                         </div>
+                        <fieldset class="transaction-label-field">
+                            <legend>Labels</legend>
+                            <div class="transaction-label-options"></div>
+                        </fieldset>
                         <div class="entry-controls">
                             <span aria-hidden="true">R$</span>
                             <input id="income-value" type="number" class="input-income" inputmode="decimal" placeholder="0.00">
@@ -109,6 +117,10 @@
                                 <option value="">No account</option>
                             </select>
                         </div>
+                        <fieldset class="transaction-label-field">
+                            <legend>Labels</legend>
+                            <div class="transaction-label-options"></div>
+                        </fieldset>
                         <div class="entry-controls">
                             <span aria-hidden="true">R$</span>
                             <input id="expense-value" type="number" class="input-expense" inputmode="decimal" placeholder="0.00">
@@ -158,13 +170,14 @@
                                     <th scope="col">Amount</th>
                                     <th scope="col">Date</th>
                                     <th scope="col">Account</th>
+                                    <th scope="col">Labels</th>
                                     <th scope="col"><span class="visually-hidden">Actions</span></th>
                                 </tr>
                             </thead>
                             <tbody id="transaction-body"></tbody>
                             <tfoot class="empty-state">
                                 <tr>
-                                    <td colspan="5">
+                                    <td colspan="6">
                                         <span class="empty-state-icon" aria-hidden="true">↗</span>
                                         <span>No transactions yet. Add income or an expense to get started.</span>
                                     </td>
@@ -207,6 +220,11 @@
             <select id="edit-transaction-account" class="transaction-account-select edit-category-select">
                 <option value="">No account</option>
             </select>
+
+            <fieldset class="transaction-label-field edit-label-field">
+                <legend>Labels</legend>
+                <div id="edit-transaction-labels" class="transaction-label-options"></div>
+            </fieldset>
 
             <label class="edit-amount-label" for="edit-transaction-value">Amount</label>
             <div class="entry-controls edit-amount-controls">
