@@ -7,12 +7,13 @@ export const closeEditButton = document.getElementById("close-edit-dialog");
 export const editValueInput = document.getElementById("edit-transaction-value");
 const editCategorySelect = document.getElementById("edit-transaction-category");
 const editAccountSelect = document.getElementById("edit-transaction-account");
+const editLabelOptions = document.getElementById("edit-transaction-labels");
 const editType = document.getElementById("edit-transaction-type");
 const editDate = document.getElementById("edit-transaction-date");
 const editError = document.getElementById("edit-amount-error");
 
 // Create a new transition card using a <table>
-export function displayTransaction(transaction, accounts = []) {
+export function displayTransaction(transaction, accounts = [], labels = []) {
     const row = document.createElement("tr") // Create a row
     row.dataset.id = transaction.id;
     row.dataset.type = transaction.type;
@@ -39,6 +40,24 @@ export function displayTransaction(transaction, accounts = []) {
     const accountCell = document.createElement("td");
     const account = accounts.find(item => item.id === transaction.accountId);
     accountCell.textContent = account ? account.name : "No account";
+
+    const labelsCell = document.createElement("td");
+    labelsCell.classList.add("transaction-label-cell");
+    transaction.labelIds.forEach(labelId => {
+        const label = labels.find(item => item.id === labelId);
+        if (!label) {
+            return;
+        }
+
+        const labelChip = document.createElement("span");
+        labelChip.classList.add("transaction-label-chip");
+        labelChip.style.setProperty("--label-color", label.color);
+        labelChip.textContent = label.name;
+        labelsCell.appendChild(labelChip);
+    });
+    if (labelsCell.childElementCount === 0) {
+        labelsCell.textContent = "No labels";
+    }
 
     const actionCell = document.createElement("td");
     actionCell.classList.add("transaction-actions");
@@ -70,12 +89,12 @@ export function displayTransaction(transaction, accounts = []) {
     actionCell.append(optionsButton, optionsMenu);
     
 
-    row.append(typeCell, valueCell, dateCell, accountCell, actionCell);
+    row.append(typeCell, valueCell, dateCell, accountCell, labelsCell, actionCell);
 
     transactionTable.appendChild(row); // Append the transition to <tbody>
 }
 
-export function showTransactionEditor(transaction, accounts) {
+export function showTransactionEditor(transaction, accounts, labels = []) {
     editType.textContent = transaction.type === "income" ? "Income" : "Expense";
     editDate.textContent = transaction.date;
     editValueInput.value = String(transaction.value);
@@ -92,8 +111,39 @@ export function showTransactionEditor(transaction, accounts) {
         editAccountSelect.appendChild(option);
     });
     editAccountSelect.value = transaction.accountId || "";
+    updateTransactionEditLabelOptions(labels, transaction.labelIds);
     clearTransactionEditError();
     editDialog.showModal();
+}
+
+export function updateTransactionEditLabelOptions(labels, selectedLabelIds = []) {
+    const selectedIds = new Set(selectedLabelIds);
+    editLabelOptions.replaceChildren();
+
+    if (labels.length === 0) {
+        const emptyMessage = document.createElement("span");
+        emptyMessage.classList.add("transaction-label-empty");
+        emptyMessage.textContent = "No labels available.";
+        editLabelOptions.appendChild(emptyMessage);
+        return;
+    }
+
+    labels.forEach(label => {
+        const option = document.createElement("label");
+        option.classList.add("transaction-label-option");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = label.id;
+        checkbox.checked = selectedIds.has(label.id);
+
+        const name = document.createElement("span");
+        name.textContent = label.name;
+        name.style.setProperty("--label-color", label.color);
+
+        option.append(checkbox, name);
+        editLabelOptions.appendChild(option);
+    });
 }
 
 export function getTransactionEditValue() {
@@ -108,7 +158,14 @@ export function getTransactionEditAccountId() {
     return editAccountSelect.value || null;
 }
 
-export function updateTransactionRow(transaction, accounts) {
+export function getTransactionEditLabelIds() {
+    return Array.from(
+        editLabelOptions.querySelectorAll("input:checked"),
+        input => input.value
+    );
+}
+
+export function updateTransactionRow(transaction, accounts, labels = []) {
     const row = Array.from(transactionTable.querySelectorAll("tr"))
         .find(item => item.dataset.id === transaction.id);
     if (!row) {
@@ -122,6 +179,24 @@ export function updateTransactionRow(transaction, accounts) {
     const accountCell = row.children[3];
     const account = accounts.find(item => item.id === transaction.accountId);
     accountCell.textContent = account ? account.name : "No account";
+
+    const labelsCell = row.children[4];
+    labelsCell.replaceChildren();
+    transaction.labelIds.forEach(labelId => {
+        const label = labels.find(item => item.id === labelId);
+        if (!label) {
+            return;
+        }
+
+        const labelChip = document.createElement("span");
+        labelChip.classList.add("transaction-label-chip");
+        labelChip.style.setProperty("--label-color", label.color);
+        labelChip.textContent = label.name;
+        labelsCell.appendChild(labelChip);
+    });
+    if (labelsCell.childElementCount === 0) {
+        labelsCell.textContent = "No labels";
+    }
 }
 
 export function showTransactionEditError(message) {
