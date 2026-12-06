@@ -6,6 +6,12 @@ export function isValidTransactionValue(value) {
         && value <= 1e+9;
 }
 
+export function isValidLabelIds(labelIds) {
+    return Array.isArray(labelIds)
+        && labelIds.every(id => typeof id === "string" && id.trim().length > 0)
+        && new Set(labelIds).size === labelIds.length;
+}
+
 let fallbackTransactionId = 0;
 
 function createTransactionId() {
@@ -26,7 +32,8 @@ export function createTransaction(
     date,
     value,
     categoryId = null,
-    accountId = null
+    accountId = null,
+    labelIds = []
 ) {
     return {
         id: createTransactionId(),
@@ -34,7 +41,8 @@ export function createTransaction(
         date,
         value,
         categoryId,
-        accountId
+        accountId,
+        labelIds: [...labelIds]
     };
 }
 
@@ -43,7 +51,8 @@ export function updateTransaction(
     id,
     value,
     categoryId,
-    accountId
+    accountId,
+    labelIds
 ) {
     if (!isValidTransactionValue(value)) {
         return null;
@@ -63,6 +72,9 @@ export function updateTransaction(
     ) {
         return null;
     }
+    if (labelIds !== undefined && !isValidLabelIds(labelIds)) {
+        return null;
+    }
 
     const transaction = transactions.find(item => item.id === id);
     if (!transaction) {
@@ -75,6 +87,9 @@ export function updateTransaction(
     }
     if (accountId !== undefined) {
         transaction.accountId = accountId;
+    }
+    if (labelIds !== undefined) {
+        transaction.labelIds = [...labelIds];
     }
     return transaction;
 }
