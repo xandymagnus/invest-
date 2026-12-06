@@ -11,7 +11,8 @@ The frontend transaction object is created in `frontend/src/features/transaction
     date: "12/5/2026",
     value: 150,
     categoryId: null,
-    accountId: null
+    accountId: null,
+    labelIds: []
 }
 ```
 
@@ -23,6 +24,7 @@ The frontend transaction object is created in `frontend/src/features/transaction
 | `value` | `number` | Amount greater than zero and at most `1,000,000,000`. |
 | `categoryId` | `string` or `null` | ID of the associated category, or `null` when uncategorized. |
 | `accountId` | `string` or `null` | ID of the associated account, or `null` when unassigned. |
+| `labelIds` | `string[]` | IDs of the associated labels; multiple labels are allowed. |
 
 Financial accounts are stored separately and referenced by transaction ID:
 
@@ -50,7 +52,19 @@ Category names and colors are stored once in category objects and referenced by 
 
 Category names must be non-empty and unique (case-insensitive). Colors use six-digit hex notation. A category cannot be deleted while a transaction references its ID; transactions can be reassigned or set to uncategorized through the edit dialog. Deleting an account requires confirmation; linked transactions are preserved with `accountId: null`.
 
-No description or label is currently attached to transactions. The view copies transaction IDs and fields onto HTML table-row `dataset` fields for editing and deletion.
+Labels are stored separately and referenced by ID:
+
+```javascript
+{
+    id: "unique-label-id",
+    name: "Monthly",
+    color: "#3b82f6"
+}
+```
+
+Label names must be non-empty and unique (case-insensitive); colors use six-digit hex notation. A transaction can have multiple labels. Deleting a label preserves linked transactions and removes only that label's ID from their `labelIds`.
+
+The view copies transaction IDs and fields onto HTML table-row `dataset` fields for editing and deletion.
 
 ## Balance
 
@@ -73,4 +87,4 @@ The backend has empty files named `account.py`, `category.py`, `label.py`, and `
 
 ## Runtime and Persistence
 
-The browser application's transaction, category, and account collections are serialized to `localStorage` using the `investPlus.transactions.v1`, `investPlus.categories.v1`, and `investPlus.accounts.v1` keys and restored on load. Balances are derived and are not stored. Legacy transactions without `accountId` are loaded as unassigned; references to unavailable accounts are cleared. Invalid entries are ignored; malformed JSON is reported and loaded as an empty collection. No API payload or database schema is implemented.
+The browser application's transaction, category, account, and label collections are serialized to `localStorage` using the `investPlus.transactions.v1`, `investPlus.categories.v1`, `investPlus.accounts.v1`, and `investPlus.labels.v1` keys and restored on load. Balances are derived and are not stored. Legacy transactions without `accountId` or `labelIds` are loaded as unassigned and unlabeled; references to unavailable accounts and labels are cleared. Invalid entries are ignored; malformed JSON is reported and loaded as an empty collection. No API payload or database schema is implemented.
