@@ -14,11 +14,12 @@ test("creates a transaction with an ID and the expected fields", () => {
     assert.notEqual(transaction.id, "");
     assert.deepEqual(
         Object.keys(transaction),
-        ["id", "type", "date", "value"]
+        ["id", "type", "date", "value", "categoryId"]
     );
     assert.equal(transaction.type, "income");
     assert.equal(transaction.date, "12/5/2026");
     assert.equal(transaction.value, 150);
+    assert.equal(transaction.categoryId, null);
 });
 
 test("generates a different ID for each transaction", () => {
@@ -39,27 +40,79 @@ test("accepts only finite numeric values in the allowed range", () => {
 
 test("updates only the transaction matching the ID", () => {
     const transactions = [
-        { id: "income-1", type: "income", date: "12/5/2026", value: 100 },
-        { id: "expense-1", type: "expense", date: "12/5/2026", value: 25 }
+        {
+            id: "income-1",
+            type: "income",
+            date: "12/5/2026",
+            value: 100,
+            categoryId: "food"
+        },
+        {
+            id: "expense-1",
+            type: "expense",
+            date: "12/5/2026",
+            value: 25,
+            categoryId: null
+        }
     ];
 
     const updated = updateTransaction(transactions, "income-1", 125);
 
     assert.equal(updated, transactions[0]);
     assert.deepEqual(transactions, [
-        { id: "income-1", type: "income", date: "12/5/2026", value: 125 },
-        { id: "expense-1", type: "expense", date: "12/5/2026", value: 25 }
+        {
+            id: "income-1",
+            type: "income",
+            date: "12/5/2026",
+            value: 125,
+            categoryId: "food"
+        },
+        {
+            id: "expense-1",
+            type: "expense",
+            date: "12/5/2026",
+            value: 25,
+            categoryId: null
+        }
     ]);
 });
 
 test("rejects invalid updates without changing the collection", () => {
     const transactions = [
-        { id: "income-1", type: "income", date: "12/5/2026", value: 100 }
+        {
+            id: "income-1",
+            type: "income",
+            date: "12/5/2026",
+            value: 100,
+            categoryId: null
+        }
     ];
 
     assert.equal(updateTransaction(transactions, "income-1", 0), null);
     assert.equal(updateTransaction(transactions, "missing", 50), null);
     assert.equal(transactions[0].value, 100);
+});
+
+test("updates a transaction category without changing its other fields", () => {
+    const transactions = [
+        {
+            id: "expense-1",
+            type: "expense",
+            date: "12/5/2026",
+            value: 25,
+            categoryId: "old-category"
+        }
+    ];
+
+    updateTransaction(transactions, "expense-1", 30, "new-category");
+
+    assert.deepEqual(transactions[0], {
+        id: "expense-1",
+        type: "expense",
+        date: "12/5/2026",
+        value: 30,
+        categoryId: "new-category"
+    });
 });
 
 test("removes only the transaction matching the ID", () => {
