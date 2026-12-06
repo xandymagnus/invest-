@@ -26,3 +26,26 @@ export function createTransaction(type, date, value) {
         value
     };
 }
+
+export function updateTransaction(transactions, id, value) {
+    if (!isValidTransactionValue(value)) {
+        return null;
+    }
+
+    const transaction = transactions.find(item => item.id === id);
+    if (!transaction) {
+        return null;
+    }
+
+    transaction.value = value;
+    return transaction;
+}
+
+export function removeTransaction(transactions, id) {
+    const transactionIndex = transactions.findIndex(item => item.id === id);
+    if (transactionIndex === -1) {
+        return null;
+    }
+
+    return transactions.splice(transactionIndex, 1)[0];
+}
