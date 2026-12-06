@@ -10,7 +10,8 @@ The frontend transaction object is created in `frontend/src/features/transaction
     type: "income",
     date: "12/5/2026",
     value: 150,
-    categoryId: null
+    categoryId: null,
+    accountId: null
 }
 ```
 
@@ -21,6 +22,21 @@ The frontend transaction object is created in `frontend/src/features/transaction
 | `date` | `string` | Local date, formatted as `M/D/YYYY`. |
 | `value` | `number` | Amount greater than zero and at most `1,000,000,000`. |
 | `categoryId` | `string` or `null` | ID of the associated category, or `null` when uncategorized. |
+| `accountId` | `string` or `null` | ID of the associated account, or `null` when unassigned. |
+
+Financial accounts are stored separately and referenced by transaction ID:
+
+```javascript
+{
+    id: "unique-account-id",
+    name: "Checking",
+    type: "checking",
+    initialBalance: 500,
+    color: "#8a05be"
+}
+```
+
+Account types are `checking`, `savings`, `cash`, `wallet`, and `other`. Account names are non-empty and unique (case-insensitive); initial balances must be finite and non-negative. Each account balance is calculated as `initialBalance + linked income - linked expenses`. The global balance remains the net total of transactions and does not include initial account balances.
 
 Category names and colors are stored once in category objects and referenced by transaction ID:
 
@@ -32,9 +48,9 @@ Category names and colors are stored once in category objects and referenced by 
 }
 ```
 
-Category names must be non-empty and unique (case-insensitive). Colors use six-digit hex notation. A category cannot be deleted while a transaction references its ID; transactions can be reassigned or set to uncategorized through the edit dialog.
+Category names must be non-empty and unique (case-insensitive). Colors use six-digit hex notation. A category cannot be deleted while a transaction references its ID; transactions can be reassigned or set to uncategorized through the edit dialog. Deleting an account requires confirmation; linked transactions are preserved with `accountId: null`.
 
-No description, account, or label is currently attached to transactions. The view copies transaction IDs and fields onto HTML table-row `dataset` fields for editing and deletion.
+No description or label is currently attached to transactions. The view copies transaction IDs and fields onto HTML table-row `dataset` fields for editing and deletion.
 
 ## Balance
 
@@ -57,4 +73,4 @@ The backend has empty files named `account.py`, `category.py`, `label.py`, and `
 
 ## Runtime and Persistence
 
-The controller's in-memory transaction collection and category collection are the runtime sources of truth. They are serialized to browser `localStorage` using the `investPlus.transactions.v1` and `investPlus.categories.v1` keys and restored on load. The balance is derived and is not stored. Invalid entries are ignored; malformed JSON is reported and loaded as an empty collection. No API payload or database schema is implemented.
+The browser application's transaction, category, and account collections are serialized to `localStorage` using the `investPlus.transactions.v1`, `investPlus.categories.v1`, and `investPlus.accounts.v1` keys and restored on load. Balances are derived and are not stored. Legacy transactions without `accountId` are loaded as unassigned; references to unavailable accounts are cleared. Invalid entries are ignored; malformed JSON is reported and loaded as an empty collection. No API payload or database schema is implemented.
