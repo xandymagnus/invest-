@@ -1,22 +1,24 @@
 # Invest+
 
-Invest+ is a personal-finance project with a browser-based dashboard and an emerging backend structure. The currently executable functionality is limited to recording income and expenses in the frontend, calculating a session balance, displaying transactions, and editing transaction amounts.
+Invest+ is a personal-finance project with a browser-based dashboard and an emerging backend structure. The frontend supports recording, editing, and deleting income and expenses, with transactions persisted in the browser and the balance calculated from the current transaction list.
 
 ## Current Functionality
 
 - Add income and expense entries from the dashboard.
 - Reject amounts outside the range `(0, 1,000,000,000]`.
-- Show transaction type, amount, date, and an edit action in a table.
-- Calculate and update the balance when transactions are added or edited.
+- Show transaction type, amount, date, and transaction actions in a table.
+- Edit or delete individual transactions.
+- Persist transactions in browser `localStorage` and restore them on reload.
+- Calculate and update the balance from the current transaction list.
 - Use a responsive dark interface with shared CSS variables.
 
-Transactions and the calculated balance exist only for the current page session. Reloading the page clears them.
+Transactions are stored in the current browser's `localStorage`; the balance is recalculated from those transactions when the application loads.
 
 ## Technology and Repository Status
 
 - Frontend: HTML, CSS, browser JavaScript ES Modules.
 - Backend: Python directory and module scaffolding only; the tracked backend source files are currently empty.
-- Persistence: no database is configured or connected.
+- Persistence: browser `localStorage` only; no database is configured or connected.
 - Dependencies and scripts: `frontend/package.json`, `backend/tests/requirements.txt`, and the environment example files are empty. No install, build, server, or test command is configured by the project.
 
 The backend filenames outline planned areas such as configuration, security, database access, models, repositories, routers, and services. They do not yet provide working backend functionality or a defined API contract.
