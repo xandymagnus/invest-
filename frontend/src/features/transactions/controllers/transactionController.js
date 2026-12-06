@@ -46,10 +46,16 @@ import { displayBalance } from "../views/summaryView.js";
 
 // Utils
 import { getCurrentDate } from "../../../shared/utils/date.js";
+import {
+    loadTransactions,
+    saveTransactions
+} from "../../../services/storageService.js";
 
 export function initializeTransactionController() {
 
-    const transactions = [];
+    const transactions = loadTransactions();
+    transactions.forEach(displayTransaction);
+    displayBalance(calculate(transactions));
     let activeTransactionId = null;
 
     // Show income and expense options
@@ -100,6 +106,7 @@ export function initializeTransactionController() {
             );
 
             transactions.push(transaction);
+            saveTransactions(transactions);
             displayTransaction(transaction);
 
             if (transactionType === "income") {
@@ -157,6 +164,7 @@ export function initializeTransactionController() {
             }
 
             removeTransactionRow(deletedTransaction.id);
+            saveTransactions(transactions);
             displayBalance(calculate(transactions));
             return;
         }
@@ -199,6 +207,7 @@ export function initializeTransactionController() {
         }
 
         updateTransactionRow(transaction);
+        saveTransactions(transactions);
         displayBalance(calculate(transactions));
         editDialog.close();
     });
