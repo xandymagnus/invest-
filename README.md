@@ -19,7 +19,7 @@ Transactions are stored in the current browser's `localStorage`; the balance is 
 - Frontend: HTML, CSS, browser JavaScript ES Modules.
 - Backend: Python directory and module scaffolding only; the tracked backend source files are currently empty.
 - Persistence: browser `localStorage` only; no database is configured or connected.
-- Dependencies and scripts: `frontend/package.json`, `backend/tests/requirements.txt`, and the environment example files are empty. No install, build, server, or test command is configured by the project.
+- Testing: Node's built-in test runner is configured through the root `package.json`; no third-party test dependency is required. `frontend/package.json` marks frontend modules as ES Modules.
 
 The backend filenames outline planned areas such as configuration, security, database access, models, repositories, routers, and services. They do not yet provide working backend functionality or a defined API contract.
 
@@ -34,7 +34,14 @@ An HTTP server is needed for browser ES Module loading. No backend server comman
 
 ## Tests
 
-Test paths are present under `tests/frontend/` and `backend/tests/`, but the checked-in test files and backend requirements file are empty. There is no configured test runner or project test command at this time.
+Run the frontend business-rule and storage tests from the repository root:
+
+```sh
+npm test
+```
+
+The suite uses Node's built-in `node:test` runner and does not require installing test dependencies. Tests use an in-memory localStorage mock and do not modify browser data.
+On Windows PowerShell with script execution restricted, use `npm.cmd test`.
 
 ## Documentation
 
