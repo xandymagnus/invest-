@@ -1,6 +1,9 @@
 // Validate Transaction
 export function isValidTransactionValue(value) {
-    return value > 0 && value <= 1e+9;
+    return typeof value === "number"
+        && Number.isFinite(value)
+        && value > 0
+        && value <= 1e+9;
 }
 
 let fallbackTransactionId = 0;
