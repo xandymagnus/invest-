@@ -1,0 +1,8 @@
+{
+  "name": "invest-plus",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/frontend/models tests/frontend/services"
+  }
+}
