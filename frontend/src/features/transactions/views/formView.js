@@ -12,6 +12,7 @@ const divExpense = document.querySelector(".add-expense");
 // Inputs
 const inputIncome = document.querySelector(".input-income");
 const inputExpense = document.querySelector(".input-expense");
+const categorySelects = document.querySelectorAll(".transaction-category-select");
 
 // Display options
 export function toggleAddOptions() {
@@ -52,6 +53,33 @@ export function getIncomeValue() {
 
 export function getExpenseValue() {
     return Number(inputExpense.value) || 0;
+}
+
+export function getTransactionCategoryId(button) {
+    const transactionEntry = button.closest(".transaction-entry");
+    const categorySelect = transactionEntry.querySelector(".transaction-category-select");
+    return categorySelect.value || null;
+}
+
+export function updateTransactionCategoryOptions(categories) {
+    categorySelects.forEach(select => {
+        const selectedCategoryId = select.value;
+        const uncategorizedOption = document.createElement("option");
+        uncategorizedOption.value = "";
+        uncategorizedOption.textContent = "Uncategorized";
+
+        const categoryOptions = categories.map(category => {
+            const option = document.createElement("option");
+            option.value = category.id;
+            option.textContent = category.name;
+            return option;
+        });
+
+        select.replaceChildren(uncategorizedOption, ...categoryOptions);
+        select.value = categories.some(category => category.id === selectedCategoryId)
+            ? selectedCategoryId
+            : "";
+    });
 }
 
 // Clear inputs
