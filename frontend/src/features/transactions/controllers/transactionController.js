@@ -33,9 +33,7 @@ import { getCurrentDate } from "../../../shared/utils/date.js";
 
 export function initializeTransactionController() {
 
-    // Initialize balance generator
-    const totalGenerator = calculate();
-    totalGenerator.next();
+    const transactions = [];
     const editDialog = document.getElementById("edit-transaction-dialog");
     const editForm = document.getElementById("edit-transaction-form");
     const editValueInput = document.getElementById("edit-transaction-value");
@@ -67,49 +65,41 @@ export function initializeTransactionController() {
         button.addEventListener("click", event => {
             event.preventDefault();
 
-            const incomeValue = getIncomeValue();
-            const expenseValue = getExpenseValue();
+            const transactionType = button.closest(".add-income")
+                ? "income"
+                : button.closest(".add-expense")
+                    ? "expense"
+                    : null;
 
-            let validate = false;
+            if (!transactionType) {
+                return;
+            }
 
-            // Validate income
-            if (isValidTransactionValue(incomeValue)) {
-                const income = createTransaction(
-                    "income",
-                    getCurrentDate(),
-                    incomeValue,
-                );
+            const value = transactionType === "income"
+                ? getIncomeValue()
+                : getExpenseValue();
 
-                displayTransaction(income);
+            if (!isValidTransactionValue(value)) {
+                return;
+            }
+
+            const transaction = createTransaction(
+                transactionType,
+                getCurrentDate(),
+                value
+            );
+
+            transactions.push(transaction);
+            displayTransaction(transaction);
+
+            if (transactionType === "income") {
                 clearIncomeInput();
-
-                validate = true;
-            }
-
-            // Validate expense
-            if (isValidTransactionValue(expenseValue)) {
-                const expense = createTransaction(
-                    "expense",
-                    getCurrentDate(),
-                    expenseValue,
-                );
-
-                displayTransaction(expense);
+            } else {
                 clearExpenseInput();
-
-                validate = true;
             }
 
-            // Update balance
-            if (validate) {
-                const nextTotal = totalGenerator.next({
-                    income: incomeValue,
-                    expense: expenseValue
-                }).value;
-
-                displayBalance(nextTotal);
-                returnToAddButton();
-            }
+            displayBalance(calculate(transactions));
+            returnToAddButton();
         }));
 
     transactionTable.addEventListener("click", (event) => {
@@ -161,18 +151,14 @@ export function initializeTransactionController() {
             return;
         }
 
-        const previousValue = Number(activeTransactionRow.dataset.value);
-        const difference = newValue - previousValue;
-        const balanceDifference = activeTransactionRow.dataset.type === "income"
-            ? difference
-            : -difference;
-        const nextTotal = totalGenerator.next({
-            income: Math.max(balanceDifference, 0),
-            expense: Math.max(-balanceDifference, 0)
-        }).value;
-
         updateTransactionValue(activeTransactionRow, newValue);
-        displayBalance(nextTotal);
+        const transaction = transactions.find(item =>
+            item.id === activeTransactionRow.dataset.id
+        );
+        if (transaction) {
+            transaction.value = newValue;
+        }
+        displayBalance(calculate(transactions));
         editDialog.close();
     });
 
