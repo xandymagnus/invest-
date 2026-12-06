@@ -5,6 +5,7 @@ export const cancelEditButton = document.getElementById("cancel-edit");
 export const closeEditButton = document.getElementById("close-edit-dialog");
 
 export const editValueInput = document.getElementById("edit-transaction-value");
+const editCategorySelect = document.getElementById("edit-transaction-category");
 const editType = document.getElementById("edit-transaction-type");
 const editDate = document.getElementById("edit-transaction-date");
 const editError = document.getElementById("edit-amount-error");
@@ -73,12 +74,17 @@ export function showTransactionEditor(transaction) {
     editType.textContent = transaction.type === "income" ? "Income" : "Expense";
     editDate.textContent = transaction.date;
     editValueInput.value = String(transaction.value);
+    editCategorySelect.value = transaction.categoryId || "";
     clearTransactionEditError();
     editDialog.showModal();
 }
 
 export function getTransactionEditValue() {
     return Number(editValueInput.value);
+}
+
+export function getTransactionEditCategoryId() {
+    return editCategorySelect.value || null;
 }
 
 export function updateTransactionRow(transaction) {
