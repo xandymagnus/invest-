@@ -8,11 +8,14 @@ Invest+ is a personal-finance project with a browser-based dashboard and an emer
 - Reject amounts outside the range `(0, 1,000,000,000]`.
 - Show transaction type, amount, date, and transaction actions in a table.
 - Edit or delete individual transactions.
+- Create, edit, and delete transaction categories.
+- Assign categories to transactions and change them while editing.
 - Persist transactions in browser `localStorage` and restore them on reload.
+- Persist categories in browser `localStorage`; categories in use cannot be deleted.
 - Calculate and update the balance from the current transaction list.
 - Use a responsive dark interface with shared CSS variables.
 
-Transactions are stored in the current browser's `localStorage`; the balance is recalculated from those transactions when the application loads.
+Transactions and categories are stored in the current browser's `localStorage`; the balance is recalculated from transactions when the application loads.
 
 ## Technology and Repository Status
 
