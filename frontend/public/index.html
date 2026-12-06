@@ -24,6 +24,10 @@
                     <span class="nav-marker" aria-hidden="true"></span>
                     Overview
                 </a>
+                <a class="nav-link" href="./pages/categories.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Categories
+                </a>
                 <a class="nav-link" href="./pages/expensesByCategory.html">
                     <span class="nav-marker" aria-hidden="true"></span>
                     Expenses by category
@@ -68,6 +72,12 @@
                 <form id="form" class="transaction-form" aria-label="Add transaction">
                     <div class="add-income transaction-entry hidden">
                         <label for="income-value">Income amount</label>
+                        <div class="transaction-category-field">
+                            <label for="income-category">Category</label>
+                            <select id="income-category" class="transaction-category-select">
+                                <option value="">Uncategorized</option>
+                            </select>
+                        </div>
                         <div class="entry-controls">
                             <span aria-hidden="true">R$</span>
                             <input id="income-value" type="number" class="input-income" inputmode="decimal" placeholder="0.00">
@@ -77,6 +87,12 @@
 
                     <div class="add-expense transaction-entry hidden">
                         <label for="expense-value">Expense amount</label>
+                        <div class="transaction-category-field">
+                            <label for="expense-category">Category</label>
+                            <select id="expense-category" class="transaction-category-select">
+                                <option value="">Uncategorized</option>
+                            </select>
+                        </div>
                         <div class="entry-controls">
                             <span aria-hidden="true">R$</span>
                             <input id="expense-value" type="number" class="input-expense" inputmode="decimal" placeholder="0.00">
@@ -90,7 +106,7 @@
                         <div class="balance-card-copy">
                             <p class="card-label">Current balance</p>
                             <p id="result" class="balance-value" aria-live="polite">Total: 0.00</p>
-                            <p class="balance-caption">Updated with transactions from this session</p>
+                            <p class="balance-caption">Updated with transactions saved in this browser</p>
                         </div>
                         <div class="balance-decoration" aria-hidden="true">
                             <span></span>
@@ -115,7 +131,7 @@
                             <p class="eyebrow">TRANSACTIONS</p>
                             <h2 id="transactions-title">Recent transactions</h2>
                         </div>
-                        <span class="session-label">Current session</span>
+                        <span class="session-label">Saved in this browser</span>
                     </div>
 
                     <div class="table-container">
@@ -164,6 +180,11 @@
                     <dd id="edit-transaction-date"></dd>
                 </div>
             </dl>
+
+            <label class="edit-amount-label" for="edit-transaction-category">Category</label>
+            <select id="edit-transaction-category" class="transaction-category-select edit-category-select">
+                <option value="">Uncategorized</option>
+            </select>
 
             <label class="edit-amount-label" for="edit-transaction-value">Amount</label>
             <div class="entry-controls edit-amount-controls">
