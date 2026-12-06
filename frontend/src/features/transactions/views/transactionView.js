@@ -6,12 +6,13 @@ export const closeEditButton = document.getElementById("close-edit-dialog");
 
 export const editValueInput = document.getElementById("edit-transaction-value");
 const editCategorySelect = document.getElementById("edit-transaction-category");
+const editAccountSelect = document.getElementById("edit-transaction-account");
 const editType = document.getElementById("edit-transaction-type");
 const editDate = document.getElementById("edit-transaction-date");
 const editError = document.getElementById("edit-amount-error");
 
 // Create a new transition card using a <table>
-export function displayTransaction(transaction) {
+export function displayTransaction(transaction, accounts = []) {
     const row = document.createElement("tr") // Create a row
     row.dataset.id = transaction.id;
     row.dataset.type = transaction.type;
@@ -34,6 +35,10 @@ export function displayTransaction(transaction) {
         "dateCell",
         transaction.type
     );
+
+    const accountCell = document.createElement("td");
+    const account = accounts.find(item => item.id === transaction.accountId);
+    accountCell.textContent = account ? account.name : "No account";
 
     const actionCell = document.createElement("td");
     actionCell.classList.add("transaction-actions");
@@ -65,16 +70,28 @@ export function displayTransaction(transaction) {
     actionCell.append(optionsButton, optionsMenu);
     
 
-    row.append(typeCell, valueCell, dateCell, actionCell); // Append <td> informations to <tr>
+    row.append(typeCell, valueCell, dateCell, accountCell, actionCell);
 
     transactionTable.appendChild(row); // Append the transition to <tbody>
 }
 
-export function showTransactionEditor(transaction) {
+export function showTransactionEditor(transaction, accounts) {
     editType.textContent = transaction.type === "income" ? "Income" : "Expense";
     editDate.textContent = transaction.date;
     editValueInput.value = String(transaction.value);
     editCategorySelect.value = transaction.categoryId || "";
+    editAccountSelect.replaceChildren();
+    const unassignedOption = document.createElement("option");
+    unassignedOption.value = "";
+    unassignedOption.textContent = "No account";
+    editAccountSelect.appendChild(unassignedOption);
+    accounts.forEach(account => {
+        const option = document.createElement("option");
+        option.value = account.id;
+        option.textContent = account.name;
+        editAccountSelect.appendChild(option);
+    });
+    editAccountSelect.value = transaction.accountId || "";
     clearTransactionEditError();
     editDialog.showModal();
 }
@@ -87,7 +104,11 @@ export function getTransactionEditCategoryId() {
     return editCategorySelect.value || null;
 }
 
-export function updateTransactionRow(transaction) {
+export function getTransactionEditAccountId() {
+    return editAccountSelect.value || null;
+}
+
+export function updateTransactionRow(transaction, accounts) {
     const row = Array.from(transactionTable.querySelectorAll("tr"))
         .find(item => item.dataset.id === transaction.id);
     if (!row) {
@@ -98,6 +119,9 @@ export function updateTransactionRow(transaction) {
     const valueCell = row.querySelector(".transaction-value");
     valueCell.textContent = `R$${transaction.value}`;
     row.dataset.value = transaction.value;
+    const accountCell = row.children[3];
+    const account = accounts.find(item => item.id === transaction.accountId);
+    accountCell.textContent = account ? account.name : "No account";
 }
 
 export function showTransactionEditError(message) {
