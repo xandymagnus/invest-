@@ -13,7 +13,12 @@ const editDate = document.getElementById("edit-transaction-date");
 const editError = document.getElementById("edit-amount-error");
 
 // Create a new transition card using a <table>
-export function displayTransaction(transaction, accounts = [], labels = []) {
+export function displayTransaction(
+    transaction,
+    accounts = [],
+    labels = [],
+    categories = []
+) {
     const row = document.createElement("tr") // Create a row
     row.dataset.id = transaction.id;
     row.dataset.type = transaction.type;
@@ -36,6 +41,10 @@ export function displayTransaction(transaction, accounts = [], labels = []) {
         "dateCell",
         transaction.type
     );
+
+    const categoryCell = document.createElement("td");
+    categoryCell.classList.add("transaction-category-cell");
+    renderTransactionCategory(categoryCell, transaction.categoryId, categories);
 
     const accountCell = document.createElement("td");
     const account = accounts.find(item => item.id === transaction.accountId);
@@ -89,7 +98,15 @@ export function displayTransaction(transaction, accounts = [], labels = []) {
     actionCell.append(optionsButton, optionsMenu);
     
 
-    row.append(typeCell, valueCell, dateCell, accountCell, labelsCell, actionCell);
+    row.append(
+        typeCell,
+        valueCell,
+        dateCell,
+        categoryCell,
+        accountCell,
+        labelsCell,
+        actionCell
+    );
 
     transactionTable.appendChild(row); // Append the transition to <tbody>
 }
@@ -165,7 +182,12 @@ export function getTransactionEditLabelIds() {
     );
 }
 
-export function updateTransactionRow(transaction, accounts, labels = []) {
+export function updateTransactionRow(
+    transaction,
+    accounts,
+    labels = [],
+    categories = []
+) {
     const row = Array.from(transactionTable.querySelectorAll("tr"))
         .find(item => item.dataset.id === transaction.id);
     if (!row) {
@@ -176,11 +198,16 @@ export function updateTransactionRow(transaction, accounts, labels = []) {
     const valueCell = row.querySelector(".transaction-value");
     valueCell.textContent = `R$${transaction.value}`;
     row.dataset.value = transaction.value;
-    const accountCell = row.children[3];
+    renderTransactionCategory(
+        row.children[3],
+        transaction.categoryId,
+        categories
+    );
+    const accountCell = row.children[4];
     const account = accounts.find(item => item.id === transaction.accountId);
     accountCell.textContent = account ? account.name : "No account";
 
-    const labelsCell = row.children[4];
+    const labelsCell = row.children[5];
     labelsCell.replaceChildren();
     transaction.labelIds.forEach(labelId => {
         const label = labels.find(item => item.id === labelId);
@@ -197,6 +224,22 @@ export function updateTransactionRow(transaction, accounts, labels = []) {
     if (labelsCell.childElementCount === 0) {
         labelsCell.textContent = "No labels";
     }
+}
+
+function renderTransactionCategory(cell, categoryId, categories) {
+    const category = categories.find(item => item.id === categoryId);
+    cell.replaceChildren();
+
+    if (!category) {
+        cell.textContent = "Uncategorized";
+        return;
+    }
+
+    const categoryChip = document.createElement("span");
+    categoryChip.classList.add("transaction-category-chip");
+    categoryChip.style.setProperty("--category-color", category.color);
+    categoryChip.textContent = category.name;
+    cell.appendChild(categoryChip);
 }
 
 export function showTransactionEditError(message) {
