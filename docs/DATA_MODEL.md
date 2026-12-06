@@ -2,14 +2,15 @@
 
 ## Implemented Frontend Data
 
-The only implemented domain object is a transaction created in `frontend/src/features/transactions/models/transactionModel.js`:
+The frontend transaction object is created in `frontend/src/features/transactions/models/transactionModel.js`:
 
 ```javascript
 {
     id: "unique-identifier",
     type: "income",
     date: "12/5/2026",
-    value: 150
+    value: 150,
+    categoryId: null
 }
 ```
 
@@ -19,8 +20,21 @@ The only implemented domain object is a transaction created in `frontend/src/fea
 | `type` | `"income"` or `"expense"` | Transaction classification. |
 | `date` | `string` | Local date, formatted as `M/D/YYYY`. |
 | `value` | `number` | Amount greater than zero and at most `1,000,000,000`. |
+| `categoryId` | `string` or `null` | ID of the associated category, or `null` when uncategorized. |
 
-No description, category, account, or label is currently attached to this object. The view copies the ID and transaction fields onto HTML table-row `dataset` fields for editing and deletion.
+Category names and colors are stored once in category objects and referenced by transaction ID:
+
+```javascript
+{
+    id: "unique-category-id",
+    name: "Food",
+    color: "#10b981"
+}
+```
+
+Category names must be non-empty and unique (case-insensitive). Colors use six-digit hex notation. A category cannot be deleted while a transaction references its ID; transactions can be reassigned or set to uncategorized through the edit dialog.
+
+No description, account, or label is currently attached to transactions. The view copies transaction IDs and fields onto HTML table-row `dataset` fields for editing and deletion.
 
 ## Balance
 
@@ -43,4 +57,4 @@ The backend has empty files named `account.py`, `category.py`, `label.py`, and `
 
 ## Runtime and Persistence
 
-The controller's in-memory transaction collection is the runtime source of truth. It is serialized to browser `localStorage` using the `investPlus.transactions.v1` key and restored on load. The balance is derived and is not stored. Invalid entries are ignored; malformed JSON is reported and loaded as an empty collection. No API payload or database schema is implemented.
+The controller's in-memory transaction collection and category collection are the runtime sources of truth. They are serialized to browser `localStorage` using the `investPlus.transactions.v1` and `investPlus.categories.v1` keys and restored on load. The balance is derived and is not stored. Invalid entries are ignored; malformed JSON is reported and loaded as an empty collection. No API payload or database schema is implemented.
