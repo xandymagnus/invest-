@@ -6,14 +6,14 @@ No database engine, schema, migration, or connection is currently configured. `b
 
 Backend files named `repositories/account_repository.py` and `transaction_repository.py` are also empty and do not access storage.
 
-On the frontend, transactions and categories are persisted in browser `localStorage` under `investPlus.transactions.v1` and `investPlus.categories.v1`. Transaction category associations store category IDs. The balance is derived from the loaded collection and is not stored. This is not a database integration.
+On the frontend, transactions, categories, and accounts are persisted in browser `localStorage` under `investPlus.transactions.v1`, `investPlus.categories.v1`, and `investPlus.accounts.v1`. Transactions store category and account IDs. Global and per-account balances are derived from the loaded collections and are not stored. This is not a database integration.
 
 ## Configuration Placeholders
 
 - Root `.env.example` is empty.
 - `backend/tests/.env.example` is empty.
 - `backend/app/core/config.py` is empty.
-- `frontend/src/services/storageService.js` reads and writes transaction data using browser `localStorage`; it does not connect to a database.
+- `frontend/src/services/storageService.js` reads and writes transaction, category, and account data using browser `localStorage`; it does not connect to a database.
 
 These files do not define database environment variables, secrets, schema, or connection settings.
 
