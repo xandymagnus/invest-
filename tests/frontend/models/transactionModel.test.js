@@ -14,12 +14,13 @@ test("creates a transaction with an ID and the expected fields", () => {
     assert.notEqual(transaction.id, "");
     assert.deepEqual(
         Object.keys(transaction),
-        ["id", "type", "date", "value", "categoryId"]
+        ["id", "type", "date", "value", "categoryId", "accountId"]
     );
     assert.equal(transaction.type, "income");
     assert.equal(transaction.date, "12/5/2026");
     assert.equal(transaction.value, 150);
     assert.equal(transaction.categoryId, null);
+    assert.equal(transaction.accountId, null);
 });
 
 test("generates a different ID for each transaction", () => {
@@ -45,14 +46,17 @@ test("updates only the transaction matching the ID", () => {
             type: "income",
             date: "12/5/2026",
             value: 100,
-            categoryId: "food"
+            categoryId: "food",
+            accountId: "checking"
         },
         {
             id: "expense-1",
             type: "expense",
             date: "12/5/2026",
             value: 25,
-            categoryId: null
+            categoryId: null,
+            accountId: null,
+            accountId: null
         }
     ];
 
@@ -65,14 +69,16 @@ test("updates only the transaction matching the ID", () => {
             type: "income",
             date: "12/5/2026",
             value: 125,
-            categoryId: "food"
+            categoryId: "food",
+            accountId: "checking"
         },
         {
             id: "expense-1",
             type: "expense",
             date: "12/5/2026",
             value: 25,
-            categoryId: null
+            categoryId: null,
+            accountId: null
         }
     ]);
 });
@@ -84,7 +90,8 @@ test("rejects invalid updates without changing the collection", () => {
             type: "income",
             date: "12/5/2026",
             value: 100,
-            categoryId: null
+            categoryId: null,
+            accountId: null
         }
     ];
 
@@ -100,7 +107,8 @@ test("updates a transaction category without changing its other fields", () => {
             type: "expense",
             date: "12/5/2026",
             value: 25,
-            categoryId: "old-category"
+            categoryId: "old-category",
+            accountId: null
         }
     ];
 
@@ -111,8 +119,29 @@ test("updates a transaction category without changing its other fields", () => {
         type: "expense",
         date: "12/5/2026",
         value: 30,
-        categoryId: "new-category"
+        categoryId: "new-category",
+        accountId: null
     });
+});
+
+test("updates an account association while preserving it when omitted", () => {
+    const transactions = [{
+        id: "expense-1",
+        type: "expense",
+        date: "12/5/2026",
+        value: 25,
+        categoryId: null,
+        accountId: "checking"
+    }];
+
+    updateTransaction(transactions, "expense-1", 30);
+    assert.equal(transactions[0].accountId, "checking");
+
+    updateTransaction(transactions, "expense-1", 30, null, "savings");
+    assert.equal(transactions[0].accountId, "savings");
+
+    updateTransaction(transactions, "expense-1", 30, null, null);
+    assert.equal(transactions[0].accountId, null);
 });
 
 test("removes only the transaction matching the ID", () => {
