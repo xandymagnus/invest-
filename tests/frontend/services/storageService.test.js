@@ -9,7 +9,9 @@ import {
     loadTransactions,
     saveTransactions,
     loadCategories,
-    saveCategories
+    saveCategories,
+    loadAccounts,
+    saveAccounts
 } from "../../../frontend/src/services/storageService.js";
 
 const storageKey = "investPlus.transactions.v1";
@@ -61,6 +63,20 @@ test("saves and restores transactions", () => {
     assert.deepEqual(loadTransactions(), transactions);
 });
 
+test("persists transaction account associations", () => {
+    const transaction = createTransaction(
+        "expense",
+        "12/5/2026",
+        25,
+        "food",
+        "checking"
+    );
+
+    saveTransactions([transaction]);
+
+    assert.deepEqual(loadTransactions(), [transaction]);
+});
+
 test("persists transaction edits and deletions", () => {
     const transactions = [
         createTransaction("income", "12/5/2026", 150),
@@ -101,7 +117,8 @@ test("loads legacy transactions without a category as uncategorized", () => {
             type: "income",
             date: "12/5/2026",
             value: 100,
-            categoryId: null
+            categoryId: null,
+            accountId: null
         }
     ]);
 });
@@ -112,7 +129,8 @@ test("ignores invalid and duplicate stored transactions", () => {
         type: "income",
         date: "12/5/2026",
         value: 100,
-        categoryId: null
+        categoryId: null,
+        accountId: null
     };
     storedValues.set(storageKey, JSON.stringify([
         valid,
@@ -172,4 +190,60 @@ test("ignores invalid and duplicate saved categories", () => {
     } finally {
         console.warn = originalWarn;
     }
+});
+
+test("saves and restores accounts", () => {
+    const accounts = [{
+        id: "checking",
+        name: "Checking",
+        type: "checking",
+        initialBalance: 500,
+        color: "#8a05be"
+    }];
+
+    assert.equal(saveAccounts(accounts), true);
+    assert.deepEqual(loadAccounts(), accounts);
+});
+
+test("loads an empty account collection when none are stored", () => {
+    assert.deepEqual(loadAccounts(), []);
+});
+
+test("ignores invalid and duplicate saved accounts", () => {
+    const valid = {
+        id: "checking",
+        name: "Checking",
+        type: "checking",
+        initialBalance: 500,
+        color: "#8a05be"
+    };
+    storedValues.set("investPlus.accounts.v1", JSON.stringify([
+        valid,
+        valid,
+        { ...valid, id: "bad-type", name: "Wallet", type: "bank" },
+        { ...valid, id: "duplicate-name", name: " checking " }
+    ]));
+    const originalWarn = console.warn;
+    console.warn = () => {};
+
+    try {
+        assert.deepEqual(loadAccounts(), [valid]);
+    } finally {
+        console.warn = originalWarn;
+    }
+});
+
+test("loads legacy transactions without an account as unassigned", () => {
+    storedValues.set(storageKey, JSON.stringify([
+        { id: "legacy", type: "income", date: "12/5/2026", value: 100 }
+    ]));
+
+    assert.deepEqual(loadTransactions(), [{
+        id: "legacy",
+        type: "income",
+        date: "12/5/2026",
+        value: 100,
+        categoryId: null,
+        accountId: null
+    }]);
 });
