@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b111a">
+    <title>Invest+ | Accounts</title>
+
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../../src/shared/styles/reset.css">
+    <link rel="stylesheet" href="../../src/shared/styles/variables.css">
+    <link rel="stylesheet" href="../../src/shared/styles/global.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Main navigation">
+            <a class="brand" href="../index.html" aria-label="Invest+ home">
+                Invest<span>+</span>
+            </a>
+
+            <nav class="sidebar-nav">
+                <p class="nav-heading">Menu</p>
+                <a class="nav-link" href="../index.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Overview
+                </a>
+                <a class="nav-link nav-link-active" href="./accounts.html" aria-current="page">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Accounts
+                </a>
+                <a class="nav-link" href="./categories.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Categories
+                </a>
+                <a class="nav-link" href="./expensesByCategory.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Expenses by category
+                </a>
+                <a class="nav-link" href="./management.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Management
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Your finance hub</span>
+            </div>
+        </aside>
+
+        <div class="app-content">
+            <header class="topbar">
+                <p class="topbar-label">Personal finance</p>
+                <span class="topbar-badge">Invest+</span>
+            </header>
+
+            <main class="dashboard">
+                <section class="page-heading" aria-labelledby="page-title">
+                    <div>
+                        <p class="eyebrow">ORGANIZE YOUR FINANCES</p>
+                        <h1 id="page-title">Accounts</h1>
+                        <p class="page-description">
+                            Track where your income and expenses are held.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="account-manager" aria-label="Account management">
+                    <form id="account-form" class="account-form">
+                        <div>
+                            <label for="account-name">Account name</label>
+                            <input id="account-name" name="name" type="text" maxlength="60" required>
+                        </div>
+                        <div>
+                            <label for="account-type">Account type</label>
+                            <select id="account-type" name="type" required>
+                                <option value="checking">Checking</option>
+                                <option value="savings">Savings</option>
+                                <option value="cash">Cash</option>
+                                <option value="wallet">Digital wallet</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="account-initial-balance">Initial balance (R$)</label>
+                            <input id="account-initial-balance" name="initialBalance" type="number" min="0" step="any" value="0" required>
+                        </div>
+                        <div>
+                            <label for="account-color">Color</label>
+                            <input id="account-color" name="color" type="color" value="#19c98b" required>
+                        </div>
+                        <div class="account-form-actions">
+                            <button id="account-submit" class="primary-button" type="submit">Create account</button>
+                            <button id="cancel-account-edit" class="secondary-button hidden" type="button">Cancel</button>
+                        </div>
+                        <p id="account-feedback" class="account-feedback hidden" role="status" aria-live="polite"></p>
+                    </form>
+
+                    <section class="account-list-section" aria-labelledby="account-list-title">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">YOUR SETUP</p>
+                                <h2 id="account-list-title">Saved accounts</h2>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table class="account-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Type</th>
+                                        <th scope="col">Initial balance</th>
+                                        <th scope="col">Current balance</th>
+                                        <th scope="col">Color</th>
+                                        <th scope="col"><span class="visually-hidden">Actions</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="account-list"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="../../src/features/accounts/controllers/accountController.js"></script>
+</body>
+</html>
