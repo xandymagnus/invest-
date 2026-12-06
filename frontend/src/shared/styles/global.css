@@ -336,7 +336,22 @@ input:focus-visible {
     color: var(--text-color);
 }
 
+.transaction-account-select {
+    display: block;
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: var(--border);
+    border-radius: var(--small-radius);
+    background: var(--background-color);
+    color: var(--text-color);
+}
+
 .transaction-entry .transaction-category-select {
+    margin-bottom: 14px;
+}
+
+.transaction-entry .transaction-account-select {
     margin-bottom: 14px;
 }
 
@@ -489,6 +504,124 @@ input:focus-visible {
 .category-manager {
     display: grid;
     gap: 30px;
+}
+
+.account-manager {
+    display: grid;
+    gap: 30px;
+}
+
+.account-form {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(150px, 0.8fr) minmax(170px, 0.8fr) 100px auto;
+    align-items: end;
+    gap: 16px;
+    padding: 22px;
+    border: var(--border);
+    border-radius: var(--medium-radius);
+    background: var(--surface-color);
+}
+
+.account-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-secondary-color);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.account-form input,
+.account-form select {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: var(--border);
+    border-radius: var(--small-radius);
+    background: var(--background-color);
+    color: var(--text-color);
+}
+
+.account-form input[type="color"] {
+    padding: 5px;
+    cursor: pointer;
+}
+
+.account-form-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.account-form-actions button {
+    white-space: nowrap;
+}
+
+.account-feedback {
+    grid-column: 1 / -1;
+    font-size: 0.82rem;
+}
+
+.account-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.account-table th,
+.account-table td {
+    padding: 14px 18px;
+    border-bottom: var(--border);
+}
+
+.account-table th {
+    background: rgba(23, 34, 49, 0.6);
+    color: var(--text-muted-color);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.account-table td {
+    color: var(--text-secondary-color);
+    font-size: 0.86rem;
+}
+
+.account-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.account-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-color);
+}
+
+.account-name::before {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--account-color);
+    content: "";
+}
+
+.account-color-cell,
+.account-balance {
+    white-space: nowrap;
+}
+
+.account-actions {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.account-actions button + button {
+    margin-left: 7px;
+}
+
+.account-empty-state {
+    color: var(--text-muted-color) !important;
+    text-align: center;
 }
 
 .category-form {
@@ -924,6 +1057,14 @@ input:focus-visible {
         grid-template-columns: minmax(0, 1fr) 130px;
     }
 
+    .account-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .account-form-actions {
+        grid-column: 1 / -1;
+    }
+
     .category-form-actions {
         grid-column: 1 / -1;
     }
@@ -1074,6 +1215,10 @@ input:focus-visible {
 
     .category-table {
         min-width: 460px;
+    }
+
+    .account-table {
+        min-width: 760px;
     }
 
     #transaction-table th,
