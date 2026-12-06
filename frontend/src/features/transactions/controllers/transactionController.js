@@ -22,7 +22,9 @@ import {
     clearIncomeInput,
     clearExpenseInput,
     getTransactionCategoryId,
-    updateTransactionCategoryOptions
+    updateTransactionCategoryOptions,
+    getTransactionAccountId,
+    updateTransactionAccountOptions
 } from "../views/formView.js";
 
 import {
@@ -36,6 +38,7 @@ import {
     showTransactionEditor,
     getTransactionEditValue,
     getTransactionEditCategoryId,
+    getTransactionEditAccountId,
     updateTransactionRow,
     showTransactionEditError,
     clearTransactionEditError,
@@ -52,6 +55,7 @@ import { getCurrentDate } from "../../../shared/utils/date.js";
 import {
     loadTransactions,
     loadCategories,
+    loadAccounts,
     saveTransactions
 } from "../../../services/storageService.js";
 
@@ -59,23 +63,32 @@ export function initializeTransactionController() {
 
     const categories = loadCategories();
     updateTransactionCategoryOptions(categories);
+    const accounts = loadAccounts();
+    updateTransactionAccountOptions(accounts);
     const transactions = loadTransactions();
-    let updatedCategoryAssociations = false;
+    let updatedAssociations = false;
     transactions.forEach(transaction => {
         if (
             transaction.categoryId
             && !categories.some(category => category.id === transaction.categoryId)
         ) {
             transaction.categoryId = null;
-            updatedCategoryAssociations = true;
+            updatedAssociations = true;
+        }
+        if (
+            transaction.accountId
+            && !accounts.some(account => account.id === transaction.accountId)
+        ) {
+            transaction.accountId = null;
+            updatedAssociations = true;
         }
     });
-    if (updatedCategoryAssociations) {
-        console.warn("Transactions linked to unavailable categories were uncategorized.");
+    if (updatedAssociations) {
+        console.warn("Transactions linked to unavailable categories or accounts were unassigned.");
         saveTransactions(transactions);
     }
 
-    transactions.forEach(displayTransaction);
+    transactions.forEach(transaction => displayTransaction(transaction, accounts));
     displayBalance(calculate(transactions));
     let activeTransactionId = null;
 
@@ -124,12 +137,13 @@ export function initializeTransactionController() {
                 transactionType,
                 getCurrentDate(),
                 value,
-                getTransactionCategoryId(button)
+                getTransactionCategoryId(button),
+                getTransactionAccountId(button)
             );
 
             transactions.push(transaction);
             saveTransactions(transactions);
-            displayTransaction(transaction);
+            displayTransaction(transaction, accounts);
 
             if (transactionType === "income") {
                 clearIncomeInput();
@@ -192,7 +206,7 @@ export function initializeTransactionController() {
         }
 
         activeTransactionId = transaction.id;
-        showTransactionEditor(transaction);
+        showTransactionEditor(transaction, accounts);
     });
 
     document.addEventListener("click", event => {
@@ -211,6 +225,7 @@ export function initializeTransactionController() {
 
         const newValue = getTransactionEditValue();
         const categoryId = getTransactionEditCategoryId();
+        const accountId = getTransactionEditAccountId();
         if (
             categoryId
             && !categories.some(category => category.id === categoryId)
@@ -218,12 +233,20 @@ export function initializeTransactionController() {
             showTransactionEditError("The selected category could not be found.");
             return;
         }
+        if (
+            accountId
+            && !accounts.some(account => account.id === accountId)
+        ) {
+            showTransactionEditError("The selected account could not be found.");
+            return;
+        }
 
         const transaction = updateTransaction(
             transactions,
             activeTransactionId,
             newValue,
-            categoryId
+            categoryId,
+            accountId
         );
         if (!transaction) {
             if (!isValidTransactionValue(newValue)) {
@@ -238,7 +261,7 @@ export function initializeTransactionController() {
             return;
         }
 
-        updateTransactionRow(transaction);
+        updateTransactionRow(transaction, accounts);
         saveTransactions(transactions);
         displayBalance(calculate(transactions));
         editDialog.close();
