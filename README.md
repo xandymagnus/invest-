@@ -24,10 +24,11 @@ The backend filenames outline planned areas such as configuration, security, dat
 ## Run the Current Frontend
 
 1. Clone the repository and open it in your editor.
-2. Serve `frontend/public/` with a local static HTTP server.
-3. Open `frontend/public/index.html` through that server.
+2. Serve the `frontend/` directory with a local static HTTP server.
+3. Open `/public/index.html` through that server.
 
-For example, use the VS Code Live Server extension on `frontend/public/index.html`. An HTTP server is needed for browser ES Module loading. No backend server command is currently available.
+For example, run `python -m http.server 4173 --directory frontend` from the repository root and open `http://localhost:4173/public/index.html`.
+An HTTP server is needed for browser ES Module loading. No backend server command is currently available.
 
 ## Tests
 
