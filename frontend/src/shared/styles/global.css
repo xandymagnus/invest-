@@ -347,12 +347,77 @@ input:focus-visible {
     color: var(--text-color);
 }
 
+.transaction-label-field {
+    margin: 0 0 14px;
+    padding: 12px;
+    border: var(--border);
+    border-radius: var(--small-radius);
+}
+
+.transaction-label-field legend {
+    padding: 0 5px;
+    color: var(--text-secondary-color);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.transaction-label-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.transaction-label-option {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 7px;
+    margin: 0 !important;
+    padding: 5px 9px;
+    border: var(--border);
+    border-radius: 999px;
+    color: var(--text-secondary-color);
+    cursor: pointer;
+    font-size: 0.78rem !important;
+}
+
+.transaction-label-option span {
+    color: var(--label-color, var(--text-secondary-color));
+}
+
+.transaction-label-option input {
+    accent-color: var(--primary-color);
+}
+
+.transaction-label-empty {
+    color: var(--text-muted-color);
+    font-size: 0.78rem;
+}
+
 .transaction-entry .transaction-category-select {
     margin-bottom: 14px;
 }
 
 .transaction-entry .transaction-account-select {
     margin-bottom: 14px;
+}
+
+.transaction-label-cell {
+    min-width: 130px;
+}
+
+.transaction-label-chip {
+    display: inline-flex;
+    margin: 2px 5px 2px 0;
+    padding: 3px 8px;
+    border: 1px solid var(--label-color);
+    border-radius: 999px;
+    color: var(--label-color);
+    font-size: 0.72rem;
+    white-space: nowrap;
+}
+
+.edit-label-field {
+    margin-bottom: 18px;
 }
 
 .entry-controls {
