@@ -7,7 +7,9 @@ import {
 } from "../../../frontend/src/features/transactions/models/transactionModel.js";
 import {
     loadTransactions,
-    saveTransactions
+    saveTransactions,
+    loadCategories,
+    saveCategories
 } from "../../../frontend/src/services/storageService.js";
 
 const storageKey = "investPlus.transactions.v1";
@@ -52,7 +54,7 @@ test("loads an empty collection when no transactions are stored", () => {
 test("saves and restores transactions", () => {
     const transactions = [
         createTransaction("income", "12/5/2026", 150),
-        createTransaction("expense", "12/5/2026", 25)
+        createTransaction("expense", "12/5/2026", 25, "food")
     ];
 
     assert.equal(saveTransactions(transactions), true);
@@ -88,12 +90,29 @@ test("handles malformed JSON without throwing", () => {
     }
 });
 
+test("loads legacy transactions without a category as uncategorized", () => {
+    storedValues.set(storageKey, JSON.stringify([
+        { id: "legacy", type: "income", date: "12/5/2026", value: 100 }
+    ]));
+
+    assert.deepEqual(loadTransactions(), [
+        {
+            id: "legacy",
+            type: "income",
+            date: "12/5/2026",
+            value: 100,
+            categoryId: null
+        }
+    ]);
+});
+
 test("ignores invalid and duplicate stored transactions", () => {
     const valid = {
         id: "income-1",
         type: "income",
         date: "12/5/2026",
-        value: 100
+        value: 100,
+        categoryId: null
     };
     storedValues.set(storageKey, JSON.stringify([
         valid,
@@ -107,6 +126,49 @@ test("ignores invalid and duplicate stored transactions", () => {
 
     try {
         assert.deepEqual(loadTransactions(), [valid]);
+    } finally {
+        console.warn = originalWarn;
+    }
+});
+
+test("saves and restores category data", () => {
+    const categories = [
+        { id: "food", name: "Food", color: "#10b981" }
+    ];
+
+    assert.equal(saveCategories(categories), true);
+    assert.deepEqual(loadCategories(), categories);
+});
+
+test("loads an empty category collection when none are stored", () => {
+    assert.deepEqual(loadCategories(), []);
+});
+
+test("handles malformed category JSON without throwing", () => {
+    storedValues.set("investPlus.categories.v1", "{invalid");
+    const originalWarn = console.warn;
+    console.warn = () => {};
+
+    try {
+        assert.deepEqual(loadCategories(), []);
+    } finally {
+        console.warn = originalWarn;
+    }
+});
+
+test("ignores invalid and duplicate saved categories", () => {
+    const valid = { id: "food", name: "Food", color: "#10b981" };
+    storedValues.set("investPlus.categories.v1", JSON.stringify([
+        valid,
+        valid,
+        { id: "invalid-color", name: "Travel", color: "blue" },
+        { id: "duplicate-name", name: "food", color: "#0000ff" }
+    ]));
+    const originalWarn = console.warn;
+    console.warn = () => {};
+
+    try {
+        assert.deepEqual(loadCategories(), [valid]);
     } finally {
         console.warn = originalWarn;
     }
