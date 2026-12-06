@@ -10,6 +10,8 @@ import {
     saveTransactions,
     loadCategories,
     saveCategories,
+    loadLabels,
+    saveLabels,
     loadAccounts,
     saveAccounts
 } from "../../../frontend/src/services/storageService.js";
@@ -118,7 +120,8 @@ test("loads legacy transactions without a category as uncategorized", () => {
             date: "12/5/2026",
             value: 100,
             categoryId: null,
-            accountId: null
+            accountId: null,
+            labelIds: []
         }
     ]);
 });
@@ -130,7 +133,8 @@ test("ignores invalid and duplicate stored transactions", () => {
         date: "12/5/2026",
         value: 100,
         categoryId: null,
-        accountId: null
+        accountId: null,
+        labelIds: []
     };
     storedValues.set(storageKey, JSON.stringify([
         valid,
@@ -244,6 +248,89 @@ test("loads legacy transactions without an account as unassigned", () => {
         date: "12/5/2026",
         value: 100,
         categoryId: null,
-        accountId: null
+        accountId: null,
+        labelIds: []
     }]);
+});
+
+test("persists label definitions and transaction label associations", () => {
+    const labels = [
+        { id: "monthly", name: "Monthly", color: "#3b82f6" },
+        { id: "family", name: "Family", color: "#10b981" }
+    ];
+    const transaction = createTransaction(
+        "expense",
+        "12/5/2026",
+        25,
+        null,
+        null,
+        ["monthly", "family"]
+    );
+
+    assert.equal(saveLabels(labels), true);
+    assert.equal(saveTransactions([transaction]), true);
+    assert.deepEqual(loadLabels(), labels);
+    assert.deepEqual(loadTransactions(), [transaction]);
+});
+
+test("loads legacy transactions without labels as having no label associations", () => {
+    storedValues.set(storageKey, JSON.stringify([
+        { id: "legacy", type: "income", date: "12/5/2026", value: 100 }
+    ]));
+
+    assert.deepEqual(loadTransactions(), [{
+        id: "legacy",
+        type: "income",
+        date: "12/5/2026",
+        value: 100,
+        categoryId: null,
+        accountId: null,
+        labelIds: []
+    }]);
+});
+
+test("preserves transactions while discarding malformed label associations", () => {
+    storedValues.set(storageKey, JSON.stringify([
+        {
+            id: "legacy",
+            type: "expense",
+            date: "12/5/2026",
+            value: 25,
+            labelIds: ["monthly", "monthly", null, ""]
+        }
+    ]));
+    const originalWarn = console.warn;
+    console.warn = () => {};
+
+    try {
+        assert.deepEqual(loadTransactions(), [{
+            id: "legacy",
+            type: "expense",
+            date: "12/5/2026",
+            value: 25,
+            categoryId: null,
+            accountId: null,
+            labelIds: ["monthly"]
+        }]);
+    } finally {
+        console.warn = originalWarn;
+    }
+});
+
+test("ignores invalid and duplicate saved labels", () => {
+    const valid = { id: "monthly", name: "Monthly", color: "#3b82f6" };
+    storedValues.set("investPlus.labels.v1", JSON.stringify([
+        valid,
+        valid,
+        { id: "invalid-color", name: "Family", color: "blue" },
+        { id: "duplicate-name", name: " monthly ", color: "#10b981" }
+    ]));
+    const originalWarn = console.warn;
+    console.warn = () => {};
+
+    try {
+        assert.deepEqual(loadLabels(), [valid]);
+    } finally {
+        console.warn = originalWarn;
+    }
 });
