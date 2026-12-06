@@ -405,6 +405,20 @@ input:focus-visible {
     min-width: 130px;
 }
 
+.transaction-category-cell {
+    min-width: 120px;
+}
+
+.transaction-category-chip {
+    display: inline-flex;
+    padding: 3px 8px;
+    border: 1px solid var(--category-color);
+    border-radius: 999px;
+    color: var(--category-color);
+    font-size: 0.72rem;
+    white-space: nowrap;
+}
+
 .transaction-label-chip {
     display: inline-flex;
     margin: 2px 5px 2px 0;
