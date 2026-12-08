@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b111a">
     <title>Invest+ | Overview</title>
+    
 
     <link rel="icon" href="./favicon.ico">
     <link rel="stylesheet" href="../src/shared/styles/reset.css">
@@ -99,7 +100,10 @@
                         <div class="entry-controls">
                             <span aria-hidden="true">R$</span>
                             <input id="income-value" type="number" class="input-income" inputmode="decimal" placeholder="0.00">
-                            <button class="send-value" type="submit">Add income</button>
+                            <div class="transaction-entry-actions">
+                                <button class="secondary-button transaction-back" type="button">Back</button>
+                                <button class="send-value" type="submit">Add income</button>
+                            </div>
                         </div>
                     </div>
 
@@ -124,7 +128,10 @@
                         <div class="entry-controls">
                             <span aria-hidden="true">R$</span>
                             <input id="expense-value" type="number" class="input-expense" inputmode="decimal" placeholder="0.00">
-                            <button class="send-value" type="submit">Add expense</button>
+                            <div class="transaction-entry-actions">
+                                <button class="secondary-button transaction-back" type="button">Back</button>
+                                <button class="send-value" type="submit">Add expense</button>
+                            </div>
                         </div>
                     </div>
                 </form>
