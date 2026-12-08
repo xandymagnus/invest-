@@ -2,6 +2,7 @@
 export const buttonAdd = document.getElementById("choose");
 export const buttonIncome = document.getElementById("income-btn");
 export const buttonExpense = document.getElementById("expense-btn");
+export const buttonBack = document.querySelectorAll(".transaction-back");
 export const buttonSend = document.querySelectorAll(".send-value");
 
 // Divs
@@ -41,11 +42,22 @@ export function showExpenseForm() {
     divExpense.classList.remove("hidden");
 }
 
+export function returnToAddOptions() {
+    divIncome.classList.add("hidden");
+    divExpense.classList.add("hidden");
+    buttonAdd.classList.remove("hidden");
+    buttonAdd.textContent = "Add ˄";
+    divAdd.classList.remove("hidden");
+    buttonIncome.focus();
+}
+
 // Return to add button
 export function returnToAddButton() {
     divIncome.classList.add("hidden");
     divExpense.classList.add("hidden");
+    divAdd.classList.add("hidden");
     buttonAdd.classList.remove("hidden");
+    buttonAdd.textContent = "Add ˅";
 }
 
 // Get input values
