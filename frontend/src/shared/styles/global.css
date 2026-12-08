@@ -1087,6 +1087,20 @@ input:focus-visible {
     margin-top: 24px;
 }
 
+.delete-transaction-message {
+    color: var(--text-secondary-color);
+    font-size: 0.9rem;
+}
+
+.delete-confirm-button {
+    background: var(--expense-color);
+    color: #2b0710;
+}
+
+.delete-confirm-button:hover {
+    background: #ff7890;
+}
+
 .secondary-button {
     min-height: 42px;
     padding: 0 15px;
