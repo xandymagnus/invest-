@@ -317,6 +317,11 @@ input:focus-visible {
     background: var(--surface-color);
 }
 
+.transaction-entry-actions {
+    display: flex;
+    gap: 10px;
+}
+
 .transaction-entry label {
     display: block;
     margin-bottom: 9px;
@@ -1286,6 +1291,15 @@ input:focus-visible {
 
     .entry-controls input {
         flex: 1 1 calc(100% - 45px);
+    }
+
+    .transaction-entry-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .transaction-entry-actions .send-value {
+        width: auto;
     }
 
     .send-value {
