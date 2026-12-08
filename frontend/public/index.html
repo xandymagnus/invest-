@@ -241,6 +241,22 @@
         </form>
     </dialog>
 
+    <dialog id="delete-transaction-dialog" class="edit-dialog" aria-labelledby="delete-dialog-title" aria-describedby="delete-transaction-message">
+        <form method="dialog" class="edit-dialog-form">
+            <div class="dialog-heading">
+                <div>
+                    <p class="eyebrow">CONFIRM DELETION</p>
+                    <h2 id="delete-dialog-title">Delete transaction?</h2>
+                </div>
+            </div>
+            <p id="delete-transaction-message" class="delete-transaction-message"></p>
+            <div class="dialog-actions">
+                <button class="secondary-button" type="submit" value="cancel" autofocus>Cancel</button>
+                <button class="primary-button delete-confirm-button" type="submit" value="delete">Delete</button>
+            </div>
+        </form>
+    </dialog>
+
     <script type="module" src="../src/app/main.js"></script>
 </body>
 </html>
