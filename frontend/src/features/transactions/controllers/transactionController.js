@@ -1,4 +1,6 @@
-// Models
+//=====================
+// MODELS IMPORTS
+//=====================
 import { calculate } from "../models/balanceModel.js";
 import {
     isValidTransactionValue,
@@ -7,7 +9,9 @@ import {
     removeTransaction
 } from "../models/transactionModel.js";
 
-// Views
+//=====================
+// VIEWS IMPORTS
+//=====================
 import {
     buttonAdd,
     buttonIncome,
@@ -56,8 +60,14 @@ import {
 } from "../views/transactionView.js";
 import { displayBalance } from "../views/summaryView.js";
 
-// Utils
+//=====================
+// UTILS IMPORT
+//=====================
 import { getCurrentDate } from "../../../shared/utils/date.js";
+
+//=====================
+// SERVICES IMPORTS
+//=====================
 import {
     loadTransactions,
     loadCategories,
