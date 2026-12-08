@@ -12,10 +12,12 @@ import {
     buttonAdd,
     buttonIncome,
     buttonExpense,
+    buttonBack,
     buttonSend,
     toggleAddOptions,
     showIncomeForm,
     showExpenseForm,
+    returnToAddOptions,
     returnToAddButton,
     getIncomeValue,
     getExpenseValue,
@@ -126,6 +128,12 @@ export function initializeTransactionController() {
         event.preventDefault();
         showExpenseForm();
     });
+
+    buttonBack.forEach(button =>
+        button.addEventListener("click", event => {
+            event.preventDefault();
+            returnToAddOptions();
+        }));
 
     // Send transaction
     buttonSend.forEach(button =>
