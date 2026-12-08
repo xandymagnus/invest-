@@ -6,7 +6,10 @@
     <meta name="theme-color" content="#0b111a">
     <title>Invest+ | Accounts</title>
 
+    <!-- General Links -->
     <link rel="icon" href="../favicon.ico">
+
+    <!-- Style links -->
     <link rel="stylesheet" href="../../src/shared/styles/reset.css">
     <link rel="stylesheet" href="../../src/shared/styles/variables.css">
     <link rel="stylesheet" href="../../src/shared/styles/global.css">
@@ -18,6 +21,7 @@
                 Invest<span>+</span>
             </a>
 
+            <!-- Navegation bar -->
             <nav class="sidebar-nav">
                 <p class="nav-heading">Menu</p>
                 <a class="nav-link" href="../index.html">
@@ -76,6 +80,7 @@
                             <input id="account-name" name="name" type="text" maxlength="60" required>
                         </div>
                         <div>
+                            <!-- Create a new account to be linked to a transaction -->
                             <label for="account-type">Account type</label>
                             <select id="account-type" name="type" required>
                                 <option value="checking">Checking</option>
@@ -86,6 +91,7 @@
                             </select>
                         </div>
                         <div>
+                            <!-- Set how much your account will starts -->
                             <label for="account-initial-balance">Initial balance (R$)</label>
                             <input id="account-initial-balance" name="initialBalance" type="number" min="0" step="any" value="0" required>
                         </div>
@@ -111,6 +117,7 @@
                             <table class="account-table">
                                 <thead>
                                     <tr>
+                                        <!-- Account settings -->
                                         <th scope="col">Name</th>
                                         <th scope="col">Type</th>
                                         <th scope="col">Initial balance</th>
