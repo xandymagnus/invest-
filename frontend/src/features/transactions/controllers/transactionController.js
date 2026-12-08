@@ -173,7 +173,7 @@ export function initializeTransactionController() {
             returnToAddButton();
         }));
 
-    transactionTable.addEventListener("click", (event) => {
+    transactionTable.addEventListener("click", async (event) => {
         const optionsButton = event.target.closest(".button-options");
         if (optionsButton) {
             toggleTransactionOptions(optionsButton);
@@ -204,7 +204,7 @@ export function initializeTransactionController() {
         closeTransactionOptions();
 
         if (deleteButton) {
-            if (!confirmTransactionDeletion(transaction)) {
+            if (!await confirmTransactionDeletion(transaction)) {
                 return;
             }
 
