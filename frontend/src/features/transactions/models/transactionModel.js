@@ -6,13 +6,14 @@ export function isValidTransactionValue(value) {
         && value <= 1e+9;
 }
 
+// Validate label ID
 export function isValidLabelIds(labelIds) {
     return Array.isArray(labelIds)
         && labelIds.every(id => typeof id === "string" && id.trim().length > 0)
         && new Set(labelIds).size === labelIds.length;
 }
 
-let fallbackTransactionId = 0;
+let fallbackTransactionId = 0; // Create a fallack for security when creating a transaction
 
 function createTransactionId() {
     if (
@@ -46,6 +47,7 @@ export function createTransaction(
     };
 }
 
+// Update transaction using same params and validate using "isValidTransactionValue()" function
 export function updateTransaction(
     transactions,
     id,
