@@ -1,5 +1,7 @@
 export const transactionTable = document.getElementById("transaction-body"); // Export transaction table for controller event delegation
 export const editDialog = document.getElementById("edit-transaction-dialog");
+const deleteTransactionDialog = document.getElementById("delete-transaction-dialog");
+const deleteTransactionMessage = document.getElementById("delete-transaction-message");
 export const editForm = document.getElementById("edit-transaction-form");
 export const cancelEditButton = document.getElementById("cancel-edit");
 export const closeEditButton = document.getElementById("close-edit-dialog");
@@ -282,7 +284,16 @@ export function closeTransactionOptions() {
 
 export function confirmTransactionDeletion(transaction) {
     const type = transaction.type === "income" ? "income" : "expense";
-    return window.confirm(`Delete this ${type} of R$${transaction.value}?`);
+    deleteTransactionMessage.textContent =
+        `Delete this ${type} of R$${transaction.value}?`;
+    deleteTransactionDialog.returnValue = "";
+
+    return new Promise(resolve => {
+        deleteTransactionDialog.addEventListener("close", () => {
+            resolve(deleteTransactionDialog.returnValue === "delete");
+        }, { once: true });
+        deleteTransactionDialog.showModal();
+    });
 }
 
 export function removeTransactionRow(id) {
