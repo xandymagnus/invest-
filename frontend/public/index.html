@@ -6,8 +6,10 @@
     <meta name="theme-color" content="#0b111a">
     <title>Invest+ | Overview</title>
     
+    <!-- General links -->
+    <link rel="icon" href="./favicon.png" type="image/x-icon">
 
-    <link rel="icon" href="./favicon.ico">
+    <!-- Styles links -->
     <link rel="stylesheet" href="../src/shared/styles/reset.css">
     <link rel="stylesheet" href="../src/shared/styles/variables.css">
     <link rel="stylesheet" href="../src/shared/styles/global.css">
@@ -19,6 +21,7 @@
                 Invest<span>+</span>
             </a>
 
+            <!-- Pages navegation -->
             <nav class="sidebar-nav">
                 <p class="nav-heading">Menu</p>
                 <a class="nav-link nav-link-active" href="#overview" aria-current="page">
@@ -69,6 +72,7 @@
                         </p>
                     </div>
 
+                    <!-- Transaction choose div  -->
                     <div class="choose-div">
                         <button id="choose" class="primary-button" type="button" aria-controls="add-div">Add ˅</button>
                         <div id="add-div" class="add-menu hidden">
@@ -78,6 +82,7 @@
                     </div>
                 </section>
 
+                <!-- Forms to create a transaction -->
                 <form id="form" class="transaction-form" aria-label="Add transaction">
                     <div class="add-income transaction-entry hidden">
                         <label for="income-value">Income amount</label>
@@ -136,6 +141,7 @@
                     </div>
                 </form>
 
+                <!-- Shows the current ballance -->
                 <section class="summary-grid" aria-label="Financial summary">
                     <article class="balance-card">
                         <div class="balance-card-copy">
@@ -150,11 +156,12 @@
                         </div>
                     </article>
 
+                    <!-- Welcome card, I'll delete it later -->
                     <article class="welcome-card">
                         <span class="welcome-icon" aria-hidden="true">+</span>
                         <div>
                             <p class="card-label">One step at a time</p>
-                            <h2>Organize your finances</h2>
+                            <h2>Organize your finances</h2> 
                             <p>Add income or an expense to start tracking your balance.</p>
                         </div>
                     </article>
@@ -169,10 +176,12 @@
                         <span class="session-label">Saved in this browser</span>
                     </div>
 
+
                     <div class="table-container">
                         <table id="transaction-table">
                             <thead>
                                 <tr>
+                                    <!-- Informations of a transaction -->
                                     <th scope="col">Type</th>
                                     <th scope="col">Amount</th>
                                     <th scope="col">Date</th>
@@ -252,12 +261,14 @@
         <form method="dialog" class="edit-dialog-form">
             <div class="dialog-heading">
                 <div>
+                    <!-- Pop-up to confirm a transaction delete -->
                     <p class="eyebrow">CONFIRM DELETION</p>
                     <h2 id="delete-dialog-title">Delete transaction?</h2>
                 </div>
             </div>
             <p id="delete-transaction-message" class="delete-transaction-message"></p>
             <div class="dialog-actions">
+                <!-- Choose between delete or not the transaction -->
                 <button class="secondary-button" type="submit" value="cancel" autofocus>Cancel</button>
                 <button class="primary-button delete-confirm-button" type="submit" value="delete">Delete</button>
             </div>
