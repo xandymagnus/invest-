@@ -1,3 +1,6 @@
+//====================================
+// Transaction table behavior imports
+//====================================
 export const transactionTable = document.getElementById("transaction-body"); // Export transaction table for controller event delegation
 export const editDialog = document.getElementById("edit-transaction-dialog");
 const deleteTransactionDialog = document.getElementById("delete-transaction-dialog");
@@ -43,15 +46,18 @@ export function displayTransaction(
         "dateCell",
         transaction.type
     );
-
-    const categoryCell = document.createElement("td");
+    
+    // Category column
+    const categoryCell = document.createElement("td"); 
     categoryCell.classList.add("transaction-category-cell");
     renderTransactionCategory(categoryCell, transaction.categoryId, categories);
 
+    // Account column
     const accountCell = document.createElement("td");
     const account = accounts.find(item => item.id === transaction.accountId);
     accountCell.textContent = account ? account.name : "No account";
 
+    // Label column
     const labelsCell = document.createElement("td");
     labelsCell.classList.add("transaction-label-cell");
     transaction.labelIds.forEach(labelId => {
@@ -99,7 +105,7 @@ export function displayTransaction(
     optionsMenu.append(editButton, deleteButton);
     actionCell.append(optionsButton, optionsMenu);
     
-
+    // Append all of cells to table
     row.append(
         typeCell,
         valueCell,
@@ -110,9 +116,10 @@ export function displayTransaction(
         actionCell
     );
 
-    transactionTable.appendChild(row); // Append the transition to <tbody>
+    transactionTable.appendChild(row); // Append the transition config to <tbody>
 }
 
+// Ope the transaction editor. Uses same logic and layout when you are adding a new transaction. The transaction identifier are got and used to update the current
 export function showTransactionEditor(transaction, accounts, labels = []) {
     editType.textContent = transaction.type === "income" ? "Income" : "Expense";
     editDate.textContent = transaction.date;
@@ -135,6 +142,7 @@ export function showTransactionEditor(transaction, accounts, labels = []) {
     editDialog.showModal();
 }
 
+// Uses same logic and layout when you are adding a new label. The label identifier are got and used to update the current.
 export function updateTransactionEditLabelOptions(labels, selectedLabelIds = []) {
     const selectedIds = new Set(selectedLabelIds);
     editLabelOptions.replaceChildren();
@@ -165,6 +173,9 @@ export function updateTransactionEditLabelOptions(labels, selectedLabelIds = [])
     });
 }
 
+//=======================
+// Got identifiers
+//=======================
 export function getTransactionEditValue() {
     return Number(editValueInput.value);
 }
@@ -184,6 +195,7 @@ export function getTransactionEditLabelIds() {
     );
 }
 
+// Get values and update using table behavior
 export function updateTransactionRow(
     transaction,
     accounts,
@@ -244,6 +256,7 @@ function renderTransactionCategory(cell, categoryId, categories) {
     cell.appendChild(categoryChip);
 }
 
+// Empty spaces or invalid values throw a error message (you can find which one on documentation)
 export function showTransactionEditError(message) {
     editError.textContent = message;
     editError.classList.remove("hidden");
@@ -258,6 +271,7 @@ export function focusTransactionEditValue() {
     editValueInput.focus();
 }
 
+// Visual part to show and hidden the transaction informations
 export function toggleTransactionOptions(button) {
     const menu = document.getElementById(button.getAttribute("aria-controls"));
     if (!menu) {
@@ -273,6 +287,7 @@ export function toggleTransactionOptions(button) {
     }
 }
 
+
 export function closeTransactionOptions() {
     transactionTable.querySelectorAll(".transaction-options-menu").forEach(menu => {
         menu.classList.add("hidden");
@@ -282,6 +297,7 @@ export function closeTransactionOptions() {
     });
 }
 
+// A pop-up to confirm the delete of transaction
 export function confirmTransactionDeletion(transaction) {
     const type = transaction.type === "income" ? "income" : "expense";
     deleteTransactionMessage.textContent =
@@ -296,6 +312,7 @@ export function confirmTransactionDeletion(transaction) {
     });
 }
 
+// Remove transaction from table using the id to identify it
 export function removeTransactionRow(id) {
     const row = Array.from(transactionTable.querySelectorAll("tr"))
         .find(item => item.dataset.id === id);
