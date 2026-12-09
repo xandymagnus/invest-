@@ -96,6 +96,7 @@ export function updateTransaction(
     return transaction;
 }
 
+// Remove the transaction using your id
 export function removeTransaction(transactions, id) {
     const transactionIndex = transactions.findIndex(item => item.id === id);
     if (transactionIndex === -1) {
