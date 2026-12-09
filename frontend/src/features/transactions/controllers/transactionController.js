@@ -78,6 +78,7 @@ import {
 
 export function initializeTransactionController() {
 
+    // Load features
     const categories = loadCategories();
     updateTransactionCategoryOptions(categories);
     const accounts = loadAccounts();
