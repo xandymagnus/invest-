@@ -1,6 +1,7 @@
 const DEFAULT_LABEL_COLOR = "#3b82f6";
 let fallbackLabelId = 0;
 
+// Crypto infos
 function createLabelId() {
     if (
         typeof globalThis.crypto !== "undefined"
@@ -13,6 +14,7 @@ function createLabelId() {
     return `label-${Date.now()}-${fallbackLabelId}`;
 }
 
+// Defensive Programming: Name validation, String treatment  
 export function isValidLabelName(name) {
     return typeof name === "string" && name.trim().length > 0;
 }
@@ -33,6 +35,7 @@ export function isLabelNameAvailable(labels, name, exceptId = null) {
     );
 }
 
+// Config the label
 export function createLabel(labels, name, color = DEFAULT_LABEL_COLOR) {
     if (
         !isValidLabelName(name)
@@ -49,6 +52,7 @@ export function createLabel(labels, name, color = DEFAULT_LABEL_COLOR) {
     };
 }
 
+// Use the identifier to update
 export function updateLabel(labels, id, name, color) {
     if (
         !isValidLabelName(name)
@@ -68,12 +72,14 @@ export function updateLabel(labels, id, name, color) {
     return label;
 }
 
+// In this apliccation logic, the label cannot be deleted if linked to any transaction. (more informations on docs)
 export function isLabelInUse(transactions, id) {
     return transactions.some(transaction =>
         Array.isArray(transaction.labelIds) && transaction.labelIds.includes(id)
     );
 }
 
+// Remove label
 export function removeLabel(labels, id) {
     const labelIndex = labels.findIndex(label => label.id === id);
     if (labelIndex === -1) {
