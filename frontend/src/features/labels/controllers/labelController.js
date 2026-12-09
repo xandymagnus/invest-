@@ -1,3 +1,6 @@
+//=====================
+// MODELS IMPORTS
+//=====================
 import {
     createLabel,
     isLabelInUse,
@@ -7,6 +10,10 @@ import {
     removeLabel,
     updateLabel
 } from "../models/labelModel.js";
+
+//=====================
+// VIEWS IMPORTS
+//=====================
 import {
     cancelLabelEditButton,
     clearLabelMessage,
@@ -19,12 +26,17 @@ import {
     setLabelFormValues,
     showLabelMessage
 } from "../views/labelView.js";
+
+//=====================
+// SERVICES IMPORTS
+//=====================
 import {
     loadLabels,
     loadTransactions,
     saveLabels,
     saveTransactions
 } from "../../../services/storageService.js";
+
 
 export function initializeLabelController() {
     const labels = loadLabels();
@@ -35,6 +47,7 @@ export function initializeLabelController() {
     labelForm.addEventListener("submit", event => {
         event.preventDefault();
 
+        // Settings to label
         const { name, color } = getLabelFormValues();
         if (!isValidLabelName(name)) {
             showLabelMessage("Enter a label name.");
@@ -60,6 +73,7 @@ export function initializeLabelController() {
             renderLabels(labels);
             activeLabelId = null;
             resetLabelForm();
+            // Generate a message if label are updated or not
             showLabelMessage(
                 saved
                     ? "Label updated."
@@ -79,6 +93,7 @@ export function initializeLabelController() {
         const saved = saveLabels(labels);
         renderLabels(labels);
         resetLabelForm();
+        // Generate a message if label are created or not
         showLabelMessage(
             saved
                 ? "Label created."
@@ -87,11 +102,13 @@ export function initializeLabelController() {
         );
     });
 
+    // Back to the labelView default screen
     cancelLabelEditButton.addEventListener("click", () => {
         activeLabelId = null;
         resetLabelForm();
     });
 
+    // Detect if you are trying to update or delete the label
     labelList.addEventListener("click", event => {
         const editButton = event.target.closest(".label-edit");
         const deleteButton = event.target.closest(".label-delete");
@@ -124,7 +141,8 @@ export function initializeLabelController() {
             clearLabelMessage();
             return;
         }
-
+    
+        // Use map to iterate through
         const updatedTransactions = transactions.map(transaction => ({
             ...transaction,
             labelIds: transaction.labelIds.filter(id => id !== label.id)
@@ -160,6 +178,7 @@ export function initializeLabelController() {
             return;
         }
 
+        // Used to render the labels rows
         renderLabels(labels);
         if (activeLabelId === deletedLabel.id) {
             activeLabelId = null;
