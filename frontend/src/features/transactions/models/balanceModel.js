@@ -1,3 +1,9 @@
+/**
+ * Calculate and update the balance
+ * @param {*} transactions 
+ * @returns
+ */
+
 export function calculate(transactions = []) {
     return transactions.reduce((balance, transaction) => {
         if (transaction.type === "income") {
