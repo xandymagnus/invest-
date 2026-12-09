@@ -1,7 +1,8 @@
 const ACCOUNT_TYPES = ["checking", "savings", "cash", "wallet", "other"];
 const DEFAULT_ACCOUNT_COLOR = "#19c98b";
-let fallbackAccountId = 0;
+let fallbackAccountId = 0; // Create a "safe point"
 
+// Create a identifier
 function createAccountId(accounts) {
     let id;
     if (
@@ -10,7 +11,7 @@ function createAccountId(accounts) {
     ) {
         id = globalThis.crypto.randomUUID();
     } else {
-        fallbackAccountId += 1;
+        fallbackAccountId += 1; // Plus one to fallback variable
         id = `account-${Date.now()}-${fallbackAccountId}`;
     }
 
@@ -23,6 +24,9 @@ function createAccountId(accounts) {
     return uniqueId;
 }
 
+//=====================
+// VALIDATIONS
+//=====================
 export function isValidAccountName(name) {
     return typeof name === "string" && name.trim().length > 0;
 }
@@ -79,6 +83,7 @@ export function createAccount(
     };
 }
 
+// Uses same logic when create an account, but now need a identfier
 export function updateAccount(accounts, id, name, type, initialBalance, color) {
     if (
         !isValidAccountName(name)
@@ -102,6 +107,7 @@ export function updateAccount(accounts, id, name, type, initialBalance, color) {
     return account;
 }
 
+// Uses account ballance linked to specific accounts
 export function calculateAccountBalance(account, transactions = []) {
     return transactions.reduce((balance, transaction) => {
         if (transaction.accountId !== account.id) {
@@ -117,6 +123,7 @@ export function calculateAccountBalance(account, transactions = []) {
     }, account.initialBalance);
 }
 
+// Iterate through transactions to identify if this specific account are linked to any transaction (see docs for more informations) 
 export function removeAccount(accounts, id, transactions = []) {
     const accountIndex = accounts.findIndex(account => account.id === id);
     if (accountIndex === -1) {
