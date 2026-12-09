@@ -1,3 +1,6 @@
+//=====================
+// MODELS IMPORTS
+//=====================
 import {
     createAccount,
     isAccountNameAvailable,
@@ -8,6 +11,10 @@ import {
     removeAccount,
     updateAccount
 } from "../models/accountModel.js";
+
+//=====================
+// VIEWS IMPORTS
+//=====================
 import {
     accountForm,
     accountList,
@@ -20,6 +27,10 @@ import {
     setAccountFormValues,
     showAccountMessage
 } from "../views/accountView.js";
+
+//=====================
+// SERVICES IMPORTS
+//=====================
 import {
     loadAccounts,
     loadTransactions,
