@@ -1,3 +1,6 @@
+//=====================
+// LABEL TAGS
+//=====================
 export const labelForm = document.getElementById("label-form");
 export const cancelLabelEditButton = document.getElementById("cancel-label-edit");
 export const labelList = document.getElementById("label-list");
@@ -7,6 +10,7 @@ const labelColorInput = document.getElementById("label-color");
 const labelSubmitButton = document.getElementById("label-submit");
 const labelFeedback = document.getElementById("label-feedback");
 
+// Get labels values
 export function getLabelFormValues() {
     return {
         name: labelNameInput.value,
@@ -14,6 +18,7 @@ export function getLabelFormValues() {
     };
 }
 
+// Display the label informations
 export function renderLabels(labels) {
     labelList.replaceChildren();
 
@@ -28,6 +33,7 @@ export function renderLabels(labels) {
         return;
     }
 
+    // Iterate through labels adding a row of them
     labels.forEach(label => {
         const row = document.createElement("tr");
         row.dataset.id = label.id;
@@ -67,6 +73,7 @@ export function renderLabels(labels) {
     });
 }
 
+// Get label values using a forms
 export function setLabelFormValues(label) {
     labelNameInput.value = label.name;
     labelColorInput.value = label.color;
@@ -76,6 +83,7 @@ export function setLabelFormValues(label) {
     labelNameInput.focus();
 }
 
+// When a label added, close to default view
 export function resetLabelForm() {
     labelForm.reset();
     labelSubmitButton.textContent = "Create label";
@@ -83,6 +91,7 @@ export function resetLabelForm() {
     clearLabelMessage();
 }
 
+// Generate a message if the label were created successful. If not, generate a message to why it not was created
 export function showLabelMessage(message, type = "error") {
     labelFeedback.textContent = message;
     labelFeedback.classList.remove(
@@ -95,12 +104,14 @@ export function showLabelMessage(message, type = "error") {
     );
 }
 
+// Clear the label message to display the default view
 export function clearLabelMessage() {
     labelFeedback.textContent = "";
     labelFeedback.classList.add("hidden");
     labelFeedback.classList.remove("category-message-error", "category-message-success");
 }
 
+// Use same logic (using different params) and layout and you are trying to delete any transaction. (more informations on docs)
 export function confirmLabelDeletion(label, linkedTransactionCount) {
     const usageMessage = linkedTransactionCount === 0
         ? "No transactions are linked to it."
