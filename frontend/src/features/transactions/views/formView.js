@@ -1,16 +1,22 @@
+//=====================
 // Buttons
+//=====================
 export const buttonAdd = document.getElementById("choose");
 export const buttonIncome = document.getElementById("income-btn");
 export const buttonExpense = document.getElementById("expense-btn");
 export const buttonBack = document.querySelectorAll(".transaction-back");
 export const buttonSend = document.querySelectorAll(".send-value");
 
+//=====================
 // Divs
+//=====================
 const divAdd = document.getElementById("add-div");
 const divIncome = document.querySelector(".add-income");
 const divExpense = document.querySelector(".add-expense");
 
+//=====================
 // Inputs
+//=====================
 const inputIncome = document.querySelector(".input-income");
 const inputExpense = document.querySelector(".input-expense");
 const categorySelects = document.querySelectorAll(".transaction-category-select");
@@ -42,6 +48,7 @@ export function showExpenseForm() {
     divExpense.classList.remove("hidden");
 }
 
+// Back to menu
 export function returnToAddOptions() {
     divIncome.classList.add("hidden");
     divExpense.classList.add("hidden");
@@ -69,6 +76,8 @@ export function getExpenseValue() {
     return Number(inputExpense.value) || 0;
 }
 
+
+// Get features id's
 export function getTransactionCategoryId(button) {
     const transactionEntry = button.closest(".transaction-entry");
     const categorySelect = transactionEntry.querySelector(".transaction-category-select");
@@ -89,7 +98,9 @@ export function getTransactionLabelIds(button) {
     );
 }
 
+// Function to update category value
 export function updateTransactionCategoryOptions(categories) {
+    // Iterate through categories
     categorySelects.forEach(select => {
         const selectedCategoryId = select.value;
         const uncategorizedOption = document.createElement("option");
@@ -110,7 +121,9 @@ export function updateTransactionCategoryOptions(categories) {
     });
 }
 
+// Function to update account value
 export function updateTransactionAccountOptions(accounts) {
+    // Iterate through accs
     accountSelects.forEach(select => {
         const selectedAccountId = select.value;
         const accountOptions = accounts.map(account => {
@@ -130,6 +143,7 @@ export function updateTransactionAccountOptions(accounts) {
     });
 }
 
+// Function to update a label value
 export function updateTransactionLabelOptions(labels) {
     labelOptionLists.forEach(optionList => {
         const selectedLabelIds = new Set(
@@ -148,6 +162,7 @@ export function updateTransactionLabelOptions(labels) {
             return;
         }
 
+        // Iterate through labels
         labels.forEach(label => {
             const option = document.createElement("label");
             option.classList.add("transaction-label-option");
