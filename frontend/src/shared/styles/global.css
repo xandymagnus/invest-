@@ -331,7 +331,8 @@ input:focus-visible {
 }
 
 .transaction-category-select,
-.transaction-payment-method-select {
+.transaction-payment-method-select,
+.transaction-filter-select {
     display: block;
     width: 100%;
     height: 42px;
@@ -811,6 +812,85 @@ input:focus-visible {
     letter-spacing: -0.03em;
 }
 
+.transaction-section-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.transaction-search-results {
+    margin-top: 5px;
+    color: var(--text-muted-color);
+    font-size: 0.75rem;
+}
+
+.transaction-search-panel {
+    margin-bottom: 16px;
+    padding: 18px;
+    border: var(--border);
+    border-radius: var(--medium-radius);
+    background: var(--surface-color);
+}
+
+.transaction-search-form {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.transaction-filter-field {
+    min-width: 0;
+}
+
+.transaction-filter-field > label,
+.transaction-filter-options legend {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--text-secondary-color);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.transaction-filter-options {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.transaction-filter-options legend {
+    padding: 0;
+}
+
+.transaction-filter-option-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+}
+
+.transaction-filter-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary-color);
+    font-size: 0.76rem;
+}
+
+.transaction-filter-option input {
+    accent-color: var(--primary-color);
+}
+
+.transaction-filter-empty {
+    color: var(--text-muted-color);
+    font-size: 0.76rem;
+}
+
+.transaction-search-actions {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    grid-column: 1 / -1;
+}
+
 .session-label {
     padding: 5px 10px;
     border: var(--border);
@@ -1174,6 +1254,10 @@ input:focus-visible {
 }
 
 @media (max-width: 1000px) {
+    .transaction-search-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .app-shell {
         grid-template-columns: 210px minmax(0, 1fr);
     }
@@ -1271,6 +1355,10 @@ input:focus-visible {
 }
 
 @media (max-width: 480px) {
+    .transaction-search-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .page-heading {
         align-items: flex-start;
         flex-direction: column;
@@ -1350,6 +1438,12 @@ input:focus-visible {
         align-items: flex-start;
         flex-direction: column;
         gap: 7px;
+    }
+
+    .transaction-section-actions {
+        width: 100%;
+        align-items: flex-start;
+        flex-direction: column;
     }
 
     #transaction-table {
