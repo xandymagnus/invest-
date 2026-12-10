@@ -4,6 +4,9 @@
 import { calculate } from "../models/balanceModel.js";
 import {
     isValidTransactionValue,
+    isValidPaymentMethod,
+    isValidTransactionDescription,
+    normalizeTransactionDate,
     createTransaction,
     updateTransaction,
     removeTransaction
@@ -25,8 +28,12 @@ import {
     returnToAddButton,
     getIncomeValue,
     getExpenseValue,
+    initializeTransactionForm,
     clearIncomeInput,
     clearExpenseInput,
+    getTransactionDescription,
+    getTransactionDate,
+    getTransactionPaymentMethod,
     getTransactionCategoryId,
     updateTransactionCategoryOptions,
     getTransactionAccountId,
@@ -45,6 +52,9 @@ import {
     transactionTable,
     showTransactionEditor,
     getTransactionEditValue,
+    getTransactionEditDescription,
+    getTransactionEditDate,
+    getTransactionEditPaymentMethod,
     getTransactionEditCategoryId,
     getTransactionEditAccountId,
     getTransactionEditLabelIds,
@@ -77,6 +87,7 @@ import {
 } from "../../../services/storageService.js";
 
 export function initializeTransactionController() {
+    initializeTransactionForm(getCurrentDate());
 
     // Load features
     const categories = loadCategories();
@@ -164,18 +175,28 @@ export function initializeTransactionController() {
             const value = transactionType === "income"
                 ? getIncomeValue()
                 : getExpenseValue();
+            const description = getTransactionDescription(button);
+            const date = getTransactionDate(button);
+            const paymentMethod = getTransactionPaymentMethod(button);
 
-            if (!isValidTransactionValue(value)) {
+            if (
+                !isValidTransactionValue(value)
+                || !normalizeTransactionDate(date)
+                || !isValidTransactionDescription(description)
+                || !isValidPaymentMethod(paymentMethod)
+            ) {
                 return;
             }
 
             const transaction = createTransaction(
                 transactionType,
-                getCurrentDate(),
+                date,
                 value,
                 getTransactionCategoryId(button),
                 getTransactionAccountId(button),
-                getTransactionLabelIds(button)
+                getTransactionLabelIds(button),
+                description,
+                paymentMethod
             );
 
             transactions.push(transaction);
@@ -261,6 +282,9 @@ export function initializeTransactionController() {
         }
 
         const newValue = getTransactionEditValue();
+        const description = getTransactionEditDescription();
+        const date = getTransactionEditDate();
+        const paymentMethod = getTransactionEditPaymentMethod();
         const categoryId = getTransactionEditCategoryId();
         const accountId = getTransactionEditAccountId();
         const labelIds = getTransactionEditLabelIds();
@@ -282,6 +306,18 @@ export function initializeTransactionController() {
             showTransactionEditError("One or more selected labels could not be found.");
             return;
         }
+        if (!normalizeTransactionDate(date)) {
+            showTransactionEditError("Select a valid transaction date.");
+            return;
+        }
+        if (!isValidTransactionDescription(description)) {
+            showTransactionEditError("Description must be 200 characters or fewer.");
+            return;
+        }
+        if (!isValidPaymentMethod(paymentMethod)) {
+            showTransactionEditError("Select a valid payment method.");
+            return;
+        }
 
         const transaction = updateTransaction(
             transactions,
@@ -289,7 +325,10 @@ export function initializeTransactionController() {
             newValue,
             categoryId,
             accountId,
-            labelIds
+            labelIds,
+            description,
+            date,
+            paymentMethod
         );
         if (!transaction) {
             if (!isValidTransactionValue(newValue)) {
