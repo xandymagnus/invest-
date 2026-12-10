@@ -210,9 +210,73 @@
                         <div>
                             <p class="eyebrow">TRANSACTIONS</p>
                             <h2 id="transactions-title">Recent transactions</h2>
+                            <p id="transaction-search-results" class="transaction-search-results" aria-live="polite"></p>
                         </div>
-                        <span class="session-label">Saved in this browser</span>
+                        <div class="transaction-section-actions">
+                            <button id="transaction-search-toggle" class="secondary-button" type="button" aria-controls="transaction-search-panel" aria-expanded="false">Search &amp; filter</button>
+                            <span class="session-label">Saved in this browser</span>
+                        </div>
                     </div>
+
+                    <section id="transaction-search-panel" class="transaction-search-panel hidden" aria-label="Search and filter transactions">
+                        <form id="transaction-search-form" class="transaction-search-form">
+                            <div class="transaction-filter-field">
+                                <label for="filter-description">Description</label>
+                                <input id="filter-description" name="description" class="transaction-text-input" type="search" placeholder="Search descriptions">
+                            </div>
+                            <div class="transaction-filter-field">
+                                <label for="filter-type">Transaction type</label>
+                                <select id="filter-type" name="type" class="transaction-filter-select">
+                                    <option value="">All types</option>
+                                    <option value="income">Income</option>
+                                    <option value="expense">Expense</option>
+                                </select>
+                            </div>
+                            <div class="transaction-filter-field">
+                                <label for="filter-date-start">From date</label>
+                                <input id="filter-date-start" name="startDate" class="transaction-text-input" type="date">
+                            </div>
+                            <div class="transaction-filter-field">
+                                <label for="filter-date-end">To date</label>
+                                <input id="filter-date-end" name="endDate" class="transaction-text-input" type="date">
+                            </div>
+                            <div class="transaction-filter-field">
+                                <label for="filter-payment-method">Payment method</label>
+                                <select id="filter-payment-method" name="paymentMethod" class="transaction-filter-select">
+                                    <option value="">All payment methods</option>
+                                    <option value="cash">Cash</option>
+                                    <option value="debit_card">Debit card</option>
+                                    <option value="credit_card">Credit card</option>
+                                    <option value="pix">Pix</option>
+                                    <option value="bank_transfer">Bank transfer</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="transaction-filter-field">
+                                <label for="filter-category">Category</label>
+                                <select id="filter-category" name="categoryId" class="transaction-filter-select"></select>
+                            </div>
+                            <fieldset class="transaction-filter-field transaction-filter-options">
+                                <legend>Accounts</legend>
+                                <div id="filter-account-options" class="transaction-filter-option-list"></div>
+                            </fieldset>
+                            <fieldset class="transaction-filter-field transaction-filter-options">
+                                <legend>Labels</legend>
+                                <div id="filter-label-options" class="transaction-filter-option-list"></div>
+                            </fieldset>
+                            <div class="transaction-filter-field">
+                                <label for="filter-minimum-value">Minimum amount</label>
+                                <input id="filter-minimum-value" name="minimumValue" class="transaction-text-input" type="number" min="0" step="any" inputmode="decimal" placeholder="No minimum">
+                            </div>
+                            <div class="transaction-filter-field">
+                                <label for="filter-maximum-value">Maximum amount</label>
+                                <input id="filter-maximum-value" name="maximumValue" class="transaction-text-input" type="number" min="0" step="any" inputmode="decimal" placeholder="No maximum">
+                            </div>
+                            <div class="transaction-search-actions">
+                                <button id="clear-transaction-filters" class="secondary-button" type="button">Clear filters</button>
+                            </div>
+                        </form>
+                    </section>
 
 
                     <div class="table-container">
@@ -235,7 +299,7 @@
                                 <tr>
                                     <td colspan="8">
                                         <span class="empty-state-icon" aria-hidden="true">↗</span>
-                                        <span>No transactions yet. Add income or an expense to get started.</span>
+                                        <span id="transaction-empty-message">No transactions yet. Add income or an expense to get started.</span>
                                     </td>
                                 </tr>
                             </tfoot>
