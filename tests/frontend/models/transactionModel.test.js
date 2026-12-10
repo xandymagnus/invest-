@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
     createTransaction,
+    isValidPaymentMethod,
+    normalizeTransactionDate,
     isValidTransactionValue,
     removeTransaction,
     updateTransaction
@@ -14,14 +16,67 @@ test("creates a transaction with an ID and the expected fields", () => {
     assert.notEqual(transaction.id, "");
     assert.deepEqual(
         Object.keys(transaction),
-        ["id", "type", "date", "value", "categoryId", "accountId", "labelIds"]
+        [
+            "id",
+            "type",
+            "date",
+            "value",
+            "description",
+            "paymentMethod",
+            "categoryId",
+            "accountId",
+            "labelIds"
+        ]
     );
     assert.equal(transaction.type, "income");
-    assert.equal(transaction.date, "12/5/2026");
+    assert.equal(transaction.date, "2026-12-05");
     assert.equal(transaction.value, 150);
+    assert.equal(transaction.description, "");
+    assert.equal(transaction.paymentMethod, "other");
     assert.equal(transaction.categoryId, null);
     assert.equal(transaction.accountId, null);
     assert.deepEqual(transaction.labelIds, []);
+});
+
+test("creates and updates transaction details without changing associations", () => {
+    const transaction = createTransaction(
+        "expense",
+        "12/5/2026",
+        150,
+        "food",
+        "checking",
+        ["monthly"],
+        "Supermarket purchase",
+        "credit_card"
+    );
+    const transactions = [transaction];
+
+    updateTransaction(
+        transactions,
+        transaction.id,
+        150,
+        "food",
+        "checking",
+        ["monthly"],
+        "Groceries",
+        "2026-12-06",
+        "pix"
+    );
+
+    assert.equal(transaction.date, "2026-12-06");
+    assert.equal(transaction.description, "Groceries");
+    assert.equal(transaction.paymentMethod, "pix");
+    assert.equal(transaction.categoryId, "food");
+    assert.equal(transaction.accountId, "checking");
+    assert.deepEqual(transaction.labelIds, ["monthly"]);
+});
+
+test("normalizes valid dates and rejects invalid dates and payment methods", () => {
+    assert.equal(normalizeTransactionDate("12/5/2026"), "2026-12-05");
+    assert.equal(normalizeTransactionDate("2026-02-29"), null);
+    assert.equal(normalizeTransactionDate("2024-02-29"), "2024-02-29");
+    assert.equal(isValidPaymentMethod("credit_card"), true);
+    assert.equal(isValidPaymentMethod("credit"), false);
 });
 
 test("generates a different ID for each transaction", () => {
