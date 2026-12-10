@@ -8,8 +8,10 @@ The frontend transaction object is created in `frontend/src/features/transaction
 {
     id: "unique-identifier",
     type: "income",
-    date: "12/5/2026",
+    date: "2026-12-05",
     value: 150,
+    description: "Supermarket purchase",
+    paymentMethod: "credit_card",
     categoryId: null,
     accountId: null,
     labelIds: []
@@ -20,8 +22,10 @@ The frontend transaction object is created in `frontend/src/features/transaction
 |---|---|---|
 | `id` | `string` | Unique transaction identifier. |
 | `type` | `"income"` or `"expense"` | Transaction classification. |
-| `date` | `string` | Local date, formatted as `M/D/YYYY`. |
+| `date` | `string` | Local calendar date formatted as `YYYY-MM-DD`; legacy `M/D/YYYY` values are normalized on load. |
 | `value` | `number` | Amount greater than zero and at most `1,000,000,000`. |
+| `description` | `string` | Optional description, up to 200 characters. |
+| `paymentMethod` | `string` or `null` | `cash`, `debit_card`, `credit_card`, `pix`, `bank_transfer`, or `other`. Legacy transactions without a payment method use `null`. |
 | `categoryId` | `string` or `null` | ID of the associated category, or `null` when uncategorized. |
 | `accountId` | `string` or `null` | ID of the associated account, or `null` when unassigned. |
 | `labelIds` | `string[]` | IDs of the associated labels; multiple labels are allowed. |
@@ -79,7 +83,7 @@ Income values are added and expense values subtracted. The balance is recalculat
 ## Validation and Date
 
 - `isValidTransactionValue(value)` accepts values satisfying `value > 0 && value <= 1e9`.
-- `getCurrentDate()` uses the browser's local date and returns `M/D/YYYY`.
+- `getCurrentDate()` uses the browser's local date and returns `YYYY-MM-DD`.
 
 ## Backend Domain Scaffold
 
@@ -87,4 +91,4 @@ The backend has empty files named `account.py`, `category.py`, `label.py`, and `
 
 ## Runtime and Persistence
 
-The browser application's transaction, category, account, and label collections are serialized to `localStorage` using the `investPlus.transactions.v1`, `investPlus.categories.v1`, `investPlus.accounts.v1`, and `investPlus.labels.v1` keys and restored on load. Balances are derived and are not stored. Legacy transactions without `accountId` or `labelIds` are loaded as unassigned and unlabeled; references to unavailable accounts and labels are cleared. Invalid entries are ignored; malformed JSON is reported and loaded as an empty collection. No API payload or database schema is implemented.
+The browser application's transaction, category, account, and label collections are serialized to `localStorage` using the `investPlus.transactions.v1`, `investPlus.categories.v1`, `investPlus.accounts.v1`, and `investPlus.labels.v1` keys and restored on load. Balances are derived and are not stored. Legacy transactions without `description`, `paymentMethod`, `accountId`, or `labelIds` are loaded safely; references to unavailable accounts and labels are cleared. Legacy `M/D/YYYY` transaction dates are normalized to `YYYY-MM-DD`. Invalid entries are ignored; malformed JSON is reported and loaded as an empty collection. No API payload or database schema is implemented.
