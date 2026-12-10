@@ -87,6 +87,25 @@
                     <div class="add-income transaction-entry hidden">
                         <label for="income-value">Income amount</label>
                         <div class="transaction-category-field">
+                            <label for="income-description">Description</label>
+                            <input id="income-description" class="transaction-description-input transaction-text-input" type="text" maxlength="200" placeholder="Optional description">
+                        </div>
+                        <div class="transaction-category-field">
+                            <label for="income-date">Date</label>
+                            <input id="income-date" class="transaction-date-input transaction-text-input" type="date" required>
+                        </div>
+                        <div class="transaction-category-field">
+                            <label for="income-payment-method">Payment method</label>
+                            <select id="income-payment-method" class="transaction-payment-method-select">
+                                <option value="cash">Cash</option>
+                                <option value="debit_card">Debit card</option>
+                                <option value="credit_card">Credit card</option>
+                                <option value="pix">Pix</option>
+                                <option value="bank_transfer">Bank transfer</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="transaction-category-field">
                             <label for="income-category">Category</label>
                             <select id="income-category" class="transaction-category-select">
                                 <option value="">Uncategorized</option>
@@ -114,6 +133,25 @@
 
                     <div class="add-expense transaction-entry hidden">
                         <label for="expense-value">Expense amount</label>
+                        <div class="transaction-category-field">
+                            <label for="expense-description">Description</label>
+                            <input id="expense-description" class="transaction-description-input transaction-text-input" type="text" maxlength="200" placeholder="Optional description">
+                        </div>
+                        <div class="transaction-category-field">
+                            <label for="expense-date">Date</label>
+                            <input id="expense-date" class="transaction-date-input transaction-text-input" type="date" required>
+                        </div>
+                        <div class="transaction-category-field">
+                            <label for="expense-payment-method">Payment method</label>
+                            <select id="expense-payment-method" class="transaction-payment-method-select">
+                                <option value="cash">Cash</option>
+                                <option value="debit_card">Debit card</option>
+                                <option value="credit_card">Credit card</option>
+                                <option value="pix">Pix</option>
+                                <option value="bank_transfer">Bank transfer</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
                         <div class="transaction-category-field">
                             <label for="expense-category">Category</label>
                             <select id="expense-category" class="transaction-category-select">
@@ -182,9 +220,10 @@
                             <thead>
                                 <tr>
                                     <!-- Informations of a transaction -->
-                                    <th scope="col">Type</th>
+                                    <th scope="col">Transaction</th>
                                     <th scope="col">Amount</th>
                                     <th scope="col">Date</th>
+                                    <th scope="col">Payment</th>
                                     <th scope="col">Category</th>
                                     <th scope="col">Account</th>
                                     <th scope="col">Labels</th>
@@ -194,7 +233,7 @@
                             <tbody id="transaction-body"></tbody>
                             <tfoot class="empty-state">
                                 <tr>
-                                    <td colspan="7">
+                                    <td colspan="8">
                                         <span class="empty-state-icon" aria-hidden="true">↗</span>
                                         <span>No transactions yet. Add income or an expense to get started.</span>
                                     </td>
@@ -222,11 +261,23 @@
                     <dt>Type</dt>
                     <dd id="edit-transaction-type"></dd>
                 </div>
-                <div>
-                    <dt>Date</dt>
-                    <dd id="edit-transaction-date"></dd>
-                </div>
             </dl>
+
+            <label class="edit-amount-label" for="edit-transaction-description">Description</label>
+            <input id="edit-transaction-description" class="transaction-text-input edit-field" type="text" maxlength="200" placeholder="Optional description" aria-describedby="edit-transaction-error">
+
+            <label class="edit-amount-label" for="edit-transaction-date">Date</label>
+            <input id="edit-transaction-date" class="transaction-text-input edit-field" type="date" required aria-describedby="edit-transaction-error">
+
+            <label class="edit-amount-label" for="edit-transaction-payment-method">Payment method</label>
+            <select id="edit-transaction-payment-method" class="transaction-category-select edit-category-select" aria-describedby="edit-transaction-error">
+                <option value="cash">Cash</option>
+                <option value="debit_card">Debit card</option>
+                <option value="credit_card">Credit card</option>
+                <option value="pix">Pix</option>
+                <option value="bank_transfer">Bank transfer</option>
+                <option value="other">Other</option>
+            </select>
 
             <label class="edit-amount-label" for="edit-transaction-category">Category</label>
             <select id="edit-transaction-category" class="transaction-category-select edit-category-select">
@@ -246,9 +297,9 @@
             <label class="edit-amount-label" for="edit-transaction-value">Amount</label>
             <div class="entry-controls edit-amount-controls">
                 <span aria-hidden="true">R$</span>
-                <input id="edit-transaction-value" type="number" step="any" inputmode="decimal" aria-describedby="edit-amount-error" autofocus>
+                <input id="edit-transaction-value" type="number" step="any" inputmode="decimal" aria-describedby="edit-transaction-error" autofocus>
             </div>
-            <p id="edit-amount-error" class="edit-error hidden" role="alert"></p>
+            <p id="edit-transaction-error" class="edit-error hidden" role="alert"></p>
 
             <div class="dialog-actions">
                 <button id="cancel-edit" class="secondary-button" type="button">Cancel</button>
