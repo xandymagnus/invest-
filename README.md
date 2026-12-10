@@ -8,6 +8,8 @@ Invest+ is a personal-finance project with a browser-based dashboard and an emer
 - Reject amounts outside the range `(0, 1,000,000,000]`.
 - Show transaction type, amount, date, and transaction actions in a table.
 - Edit or delete individual transactions.
+- Search transactions by description and combine date, type, account, category, label, payment method, and amount filters.
+- Keep the dashboard balance calculated from the complete transaction collection while viewing filtered results.
 - Create, edit, and delete transaction categories.
 - Assign categories to transactions and change them while editing.
 - Create, edit, and delete labels, and assign multiple labels to each transaction.
