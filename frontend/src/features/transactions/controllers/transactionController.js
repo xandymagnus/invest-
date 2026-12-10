@@ -48,7 +48,7 @@ import {
     editValueInput,
     cancelEditButton,
     closeEditButton,
-    displayTransaction,
+    renderTransactions,
     transactionTable,
     showTransactionEditor,
     getTransactionEditValue,
@@ -59,16 +59,16 @@ import {
     getTransactionEditAccountId,
     getTransactionEditLabelIds,
     updateTransactionEditLabelOptions,
-    updateTransactionRow,
     showTransactionEditError,
     clearTransactionEditError,
     focusTransactionEditValue,
     toggleTransactionOptions,
     closeTransactionOptions,
     confirmTransactionDeletion,
-    removeTransactionRow
 } from "../views/transactionView.js";
 import { displayBalance } from "../views/summaryView.js";
+import { filterTransactions } from "../../search/models/transactionFilterModel.js";
+import { initializeSearchController } from "../../search/controllers/searchController.js";
 
 //=====================
 // UTILS IMPORT
@@ -127,10 +127,32 @@ export function initializeTransactionController() {
         saveTransactions(transactions);
     }
 
-    transactions.forEach(transaction =>
-        displayTransaction(transaction, accounts, labels, categories)
-    );
     displayBalance(calculate(transactions));
+    let transactionFilters = {};
+    const renderTransactionList = (visibleTransactions = filterTransactions(
+        transactions,
+        transactionFilters
+    )) => {
+        renderTransactions(
+            visibleTransactions,
+            accounts,
+            labels,
+            categories,
+            transactions.length > 0 && visibleTransactions.length === 0
+                ? "No transactions match these filters."
+                : "No transactions yet. Add income or an expense to get started."
+        );
+    };
+    initializeSearchController({
+        transactions,
+        accounts,
+        categories,
+        labels,
+        onFiltersChange: (filters, filteredTransactions) => {
+            transactionFilters = filters;
+            renderTransactionList(filteredTransactions);
+        }
+    });
     let activeTransactionId = null;
 
     // Show income and expense options
@@ -201,7 +223,7 @@ export function initializeTransactionController() {
 
             transactions.push(transaction);
             saveTransactions(transactions);
-            displayTransaction(transaction, accounts, labels, categories);
+            renderTransactionList();
 
             if (transactionType === "income") {
                 clearIncomeInput();
@@ -257,7 +279,7 @@ export function initializeTransactionController() {
                 return;
             }
 
-            removeTransactionRow(deletedTransaction.id);
+            renderTransactionList();
             saveTransactions(transactions);
             displayBalance(calculate(transactions));
             return;
@@ -343,7 +365,7 @@ export function initializeTransactionController() {
             return;
         }
 
-        updateTransactionRow(transaction, accounts, labels, categories);
+        renderTransactionList();
         saveTransactions(transactions);
         displayBalance(calculate(transactions));
         editDialog.close();
