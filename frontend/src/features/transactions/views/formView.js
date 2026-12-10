@@ -19,6 +19,10 @@ const divExpense = document.querySelector(".add-expense");
 //=====================
 const inputIncome = document.querySelector(".input-income");
 const inputExpense = document.querySelector(".input-expense");
+const dateInputs = document.querySelectorAll(".transaction-date-input");
+const paymentMethodSelects = document.querySelectorAll(
+    ".transaction-payment-method-select"
+);
 const categorySelects = document.querySelectorAll(".transaction-category-select");
 const accountSelects = document.querySelectorAll(".transaction-account-select");
 const labelOptionLists = document.querySelectorAll(".transaction-label-options");
@@ -96,6 +100,35 @@ export function getTransactionLabelIds(button) {
         transactionEntry.querySelectorAll(".transaction-label-options input:checked"),
         input => input.value
     );
+}
+
+export function getTransactionDescription(button) {
+    const transactionEntry = button.closest(".transaction-entry");
+    return transactionEntry.querySelector(
+        ".transaction-description-input"
+    ).value.trim();
+}
+
+export function getTransactionDate(button) {
+    const transactionEntry = button.closest(".transaction-entry");
+    return transactionEntry.querySelector(".transaction-date-input").value;
+}
+
+export function getTransactionPaymentMethod(button) {
+    const transactionEntry = button.closest(".transaction-entry");
+    return transactionEntry.querySelector(
+        ".transaction-payment-method-select"
+    ).value;
+}
+
+export function initializeTransactionForm(currentDate) {
+    dateInputs.forEach(input => {
+        input.value = currentDate;
+        input.defaultValue = currentDate;
+    });
+    paymentMethodSelects.forEach(select => {
+        select.value = "other";
+    });
 }
 
 // Function to update category value
@@ -185,8 +218,18 @@ export function updateTransactionLabelOptions(labels) {
 // Clear inputs
 export function clearIncomeInput() {
     inputIncome.value = "";
+    clearTransactionEntry(".add-income");
 }
 
 export function clearExpenseInput() {
     inputExpense.value = "";
+    clearTransactionEntry(".add-expense");
+}
+
+function clearTransactionEntry(selector) {
+    const entry = document.querySelector(selector);
+    entry.querySelector(".transaction-description-input").value = "";
+    entry.querySelector(".transaction-date-input").value =
+        entry.querySelector(".transaction-date-input").defaultValue;
+    entry.querySelector(".transaction-payment-method-select").value = "other";
 }
