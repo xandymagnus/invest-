@@ -65,6 +65,22 @@ test("saves and restores transactions", () => {
     assert.deepEqual(loadTransactions(), transactions);
 });
 
+test("persists transaction descriptions and payment methods", () => {
+    const transaction = createTransaction(
+        "expense",
+        "2026-12-05",
+        150,
+        "food",
+        "checking",
+        ["monthly"],
+        "Supermarket purchase",
+        "credit_card"
+    );
+
+    assert.equal(saveTransactions([transaction]), true);
+    assert.deepEqual(loadTransactions(), [transaction]);
+});
+
 test("persists transaction account associations", () => {
     const transaction = createTransaction(
         "expense",
@@ -108,7 +124,7 @@ test("handles malformed JSON without throwing", () => {
     }
 });
 
-test("loads legacy transactions without a category as uncategorized", () => {
+test("normalizes legacy dates and supplies optional transaction defaults", () => {
     storedValues.set(storageKey, JSON.stringify([
         { id: "legacy", type: "income", date: "12/5/2026", value: 100 }
     ]));
@@ -117,21 +133,29 @@ test("loads legacy transactions without a category as uncategorized", () => {
         {
             id: "legacy",
             type: "income",
-            date: "12/5/2026",
+            date: "2026-12-05",
             value: 100,
+            description: "",
+            paymentMethod: null,
             categoryId: null,
             accountId: null,
             labelIds: []
         }
     ]);
+    assert.equal(
+        JSON.parse(storedValues.get(storageKey))[0].date,
+        "2026-12-05"
+    );
 });
 
 test("ignores invalid and duplicate stored transactions", () => {
     const valid = {
         id: "income-1",
         type: "income",
-        date: "12/5/2026",
+        date: "2026-12-05",
         value: 100,
+        description: "",
+        paymentMethod: null,
         categoryId: null,
         accountId: null,
         labelIds: []
@@ -245,8 +269,10 @@ test("loads legacy transactions without an account as unassigned", () => {
     assert.deepEqual(loadTransactions(), [{
         id: "legacy",
         type: "income",
-        date: "12/5/2026",
+        date: "2026-12-05",
         value: 100,
+        description: "",
+        paymentMethod: null,
         categoryId: null,
         accountId: null,
         labelIds: []
@@ -281,8 +307,10 @@ test("loads legacy transactions without labels as having no label associations",
     assert.deepEqual(loadTransactions(), [{
         id: "legacy",
         type: "income",
-        date: "12/5/2026",
+        date: "2026-12-05",
         value: 100,
+        description: "",
+        paymentMethod: null,
         categoryId: null,
         accountId: null,
         labelIds: []
@@ -306,8 +334,10 @@ test("preserves transactions while discarding malformed label associations", () 
         assert.deepEqual(loadTransactions(), [{
             id: "legacy",
             type: "expense",
-            date: "12/5/2026",
+            date: "2026-12-05",
             value: 25,
+            description: "",
+            paymentMethod: null,
             categoryId: null,
             accountId: null,
             labelIds: ["monthly"]
