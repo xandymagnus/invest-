@@ -30,7 +30,7 @@ invest-/
 │   │   │   ├── dashboard/{controllers,views}/
 │   │   │   ├── labels/{controllers,models,views}/
 │   │   │   ├── reports/{controllers,models,views}/
-│   │   │   ├── search/{controllers,views}/
+│   │   │   ├── search/{controllers,models,views}/
 │   │   │   └── transactions/{controllers,models,services,views}/
 │   │   ├── services/{apiService.js,storageService.js}
 │   │   └── shared/
@@ -67,7 +67,7 @@ The brace notation groups files or directories with the same parent. A listed pa
 - `frontend/src/app/main.js`: active entry module; it initializes the transaction controller.
 - `appInitializer.js` and `router.js`: empty placeholders.
 
-The transactions feature contains the implemented controller, models, and views. The accounts and categories features contain implemented controllers, models, and views. Dashboard, labels, reports, and search remain scaffolding.
+The transactions feature contains the implemented controller, models, and views. The search feature provides transaction filtering in its model, controller, and view. The accounts and categories features contain implemented controllers, models, and views. Dashboard, labels, and reports remain scaffolding.
 
 Shared CSS files are implemented under `frontend/src/shared/styles/`. `shared/utils/date.js` is implemented; `currency.js` and `validation.js` are empty. `apiService.js` is empty; `storageService.js` persists transactions, categories, and accounts in browser `localStorage`.
 
