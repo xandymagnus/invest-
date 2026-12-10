@@ -6,6 +6,73 @@ export function isValidTransactionValue(value) {
         && value <= 1e+9;
 }
 
+export const PAYMENT_METHODS = [
+    "cash",
+    "debit_card",
+    "credit_card",
+    "pix",
+    "bank_transfer",
+    "other"
+];
+
+export const PAYMENT_METHOD_LABELS = {
+    cash: "Cash",
+    debit_card: "Debit card",
+    credit_card: "Credit card",
+    pix: "Pix",
+    bank_transfer: "Bank transfer",
+    other: "Other"
+};
+
+export function isValidPaymentMethod(paymentMethod) {
+    return PAYMENT_METHODS.includes(paymentMethod);
+}
+
+export function normalizeTransactionDate(date) {
+    if (typeof date !== "string") {
+        return null;
+    }
+
+    const isoDate = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+    const legacyDate = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(date);
+    const normalizedDate = isoDate
+        ? date
+        : legacyDate
+            ? `${legacyDate[3]}-${legacyDate[1].padStart(2, "0")}-${legacyDate[2].padStart(2, "0")}`
+            : null;
+    if (!normalizedDate) {
+        return null;
+    }
+
+    const [year, month, day] = normalizedDate.split("-").map(Number);
+    const parsedDate = new Date(0);
+    parsedDate.setUTCHours(0, 0, 0, 0);
+    parsedDate.setUTCFullYear(year, month - 1, day);
+    if (
+        parsedDate.getUTCFullYear() !== year
+        || parsedDate.getUTCMonth() !== month - 1
+        || parsedDate.getUTCDate() !== day
+    ) {
+        return null;
+    }
+
+    return normalizedDate;
+}
+
+export function isValidTransactionDescription(description) {
+    return typeof description === "string" && description.length <= 200;
+}
+
+export function formatTransactionDate(date) {
+    const normalizedDate = normalizeTransactionDate(date);
+    if (!normalizedDate) {
+        return date;
+    }
+
+    const [year, month, day] = normalizedDate.split("-");
+    return `${month}/${day}/${year}`;
+}
+
 // Validate label ID
 export function isValidLabelIds(labelIds) {
     return Array.isArray(labelIds)
@@ -34,13 +101,17 @@ export function createTransaction(
     value,
     categoryId = null,
     accountId = null,
-    labelIds = []
+    labelIds = [],
+    description = "",
+    paymentMethod = "other"
 ) {
     return {
         id: createTransactionId(),
         type,
-        date,
+        date: normalizeTransactionDate(date) || date,
         value,
+        description,
+        paymentMethod,
         categoryId,
         accountId,
         labelIds: [...labelIds]
@@ -54,7 +125,10 @@ export function updateTransaction(
     value,
     categoryId,
     accountId,
-    labelIds
+    labelIds,
+    description,
+    date,
+    paymentMethod
 ) {
     if (!isValidTransactionValue(value)) {
         return null;
@@ -77,6 +151,21 @@ export function updateTransaction(
     if (labelIds !== undefined && !isValidLabelIds(labelIds)) {
         return null;
     }
+    if (
+        description !== undefined
+        && !isValidTransactionDescription(description)
+    ) {
+        return null;
+    }
+    if (date !== undefined && !normalizeTransactionDate(date)) {
+        return null;
+    }
+    if (
+        paymentMethod !== undefined
+        && !isValidPaymentMethod(paymentMethod)
+    ) {
+        return null;
+    }
 
     const transaction = transactions.find(item => item.id === id);
     if (!transaction) {
@@ -92,6 +181,15 @@ export function updateTransaction(
     }
     if (labelIds !== undefined) {
         transaction.labelIds = [...labelIds];
+    }
+    if (description !== undefined) {
+        transaction.description = description;
+    }
+    if (date !== undefined) {
+        transaction.date = normalizeTransactionDate(date);
+    }
+    if (paymentMethod !== undefined) {
+        transaction.paymentMethod = paymentMethod;
     }
     return transaction;
 }
