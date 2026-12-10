@@ -1,3 +1,9 @@
+import {
+    formatTransactionDate,
+    normalizeTransactionDate,
+    PAYMENT_METHOD_LABELS
+} from "../models/transactionModel.js";
+
 //====================================
 // Transaction table behavior imports
 //====================================
@@ -10,12 +16,14 @@ export const cancelEditButton = document.getElementById("cancel-edit");
 export const closeEditButton = document.getElementById("close-edit-dialog");
 
 export const editValueInput = document.getElementById("edit-transaction-value");
+const editDescriptionInput = document.getElementById("edit-transaction-description");
+const editPaymentMethod = document.getElementById("edit-transaction-payment-method");
 const editCategorySelect = document.getElementById("edit-transaction-category");
 const editAccountSelect = document.getElementById("edit-transaction-account");
 const editLabelOptions = document.getElementById("edit-transaction-labels");
 const editType = document.getElementById("edit-transaction-type");
 const editDate = document.getElementById("edit-transaction-date");
-const editError = document.getElementById("edit-amount-error");
+const editError = document.getElementById("edit-transaction-error");
 
 // Create a new transition card using a <table>
 export function displayTransaction(
@@ -29,23 +37,38 @@ export function displayTransaction(
     row.dataset.type = transaction.type;
     row.dataset.date = transaction.date;
     row.dataset.value = transaction.value;
+    row.dataset.description = transaction.description || "";
+    row.dataset.paymentMethod = transaction.paymentMethod || "";
 
     const typeCell  = document.createElement("td"); // Create a transaction type
     typeCell.classList.add(transaction.type);
 
-    typeCell.textContent =
-        `${transaction.type === "income" ? "Income" : "Expense"}`; // Implement the type of transiction
+    const typeLabel = document.createElement("span");
+    typeLabel.classList.add("transaction-type-label");
+    typeLabel.textContent = transaction.type === "income" ? "Income" : "Expense";
+    typeCell.appendChild(typeLabel);
+    if (transaction.description) {
+        const description = document.createElement("span");
+        description.classList.add("transaction-description");
+        description.textContent = transaction.description;
+        typeCell.appendChild(description);
+    }
 
     const valueCell = document.createElement("td"); // Value of transaction
     valueCell.classList.add(transaction.type, "transaction-value")
     valueCell.textContent = `R$${transaction.value}`
 
     const dateCell = document.createElement("td"); // Date of transaction
-    dateCell.textContent = transaction.date;
+    dateCell.textContent = formatTransactionDate(transaction.date);
     dateCell.classList.add(
-        "dateCell",
+        "transaction-date-cell",
         transaction.type
     );
+
+    const paymentCell = document.createElement("td");
+    paymentCell.classList.add("transaction-payment-cell");
+    paymentCell.textContent = PAYMENT_METHOD_LABELS[transaction.paymentMethod]
+        || "Not specified";
     
     // Category column
     const categoryCell = document.createElement("td"); 
@@ -54,6 +77,7 @@ export function displayTransaction(
 
     // Account column
     const accountCell = document.createElement("td");
+    accountCell.classList.add("transaction-account-cell");
     const account = accounts.find(item => item.id === transaction.accountId);
     accountCell.textContent = account ? account.name : "No account";
 
@@ -110,6 +134,7 @@ export function displayTransaction(
         typeCell,
         valueCell,
         dateCell,
+        paymentCell,
         categoryCell,
         accountCell,
         labelsCell,
@@ -122,7 +147,9 @@ export function displayTransaction(
 // Ope the transaction editor. Uses same logic and layout when you are adding a new transaction. The transaction identifier are got and used to update the current
 export function showTransactionEditor(transaction, accounts, labels = []) {
     editType.textContent = transaction.type === "income" ? "Income" : "Expense";
-    editDate.textContent = transaction.date;
+    editDescriptionInput.value = transaction.description || "";
+    editDate.value = normalizeTransactionDate(transaction.date) || "";
+    editPaymentMethod.value = transaction.paymentMethod || "other";
     editValueInput.value = String(transaction.value);
     editCategorySelect.value = transaction.categoryId || "";
     editAccountSelect.replaceChildren();
@@ -180,6 +207,18 @@ export function getTransactionEditValue() {
     return Number(editValueInput.value);
 }
 
+export function getTransactionEditDescription() {
+    return editDescriptionInput.value.trim();
+}
+
+export function getTransactionEditDate() {
+    return editDate.value;
+}
+
+export function getTransactionEditPaymentMethod() {
+    return editPaymentMethod.value;
+}
+
 export function getTransactionEditCategoryId() {
     return editCategorySelect.value || null;
 }
@@ -212,16 +251,36 @@ export function updateTransactionRow(
     const valueCell = row.querySelector(".transaction-value");
     valueCell.textContent = `R$${transaction.value}`;
     row.dataset.value = transaction.value;
+    row.dataset.date = transaction.date;
+    row.dataset.description = transaction.description || "";
+    row.dataset.paymentMethod = transaction.paymentMethod || "";
+
+    const typeCell = row.children[0];
+    const existingDescription = typeCell.querySelector(".transaction-description");
+    if (transaction.description) {
+        const description = existingDescription || document.createElement("span");
+        description.classList.add("transaction-description");
+        description.textContent = transaction.description;
+        if (!existingDescription) {
+            typeCell.appendChild(description);
+        }
+    } else if (existingDescription) {
+        existingDescription.remove();
+    }
+    row.querySelector(".transaction-date-cell").textContent =
+        formatTransactionDate(transaction.date);
+    row.querySelector(".transaction-payment-cell").textContent =
+        PAYMENT_METHOD_LABELS[transaction.paymentMethod] || "Not specified";
     renderTransactionCategory(
-        row.children[3],
+        row.querySelector(".transaction-category-cell"),
         transaction.categoryId,
         categories
     );
-    const accountCell = row.children[4];
+    const accountCell = row.querySelector(".transaction-account-cell");
     const account = accounts.find(item => item.id === transaction.accountId);
     accountCell.textContent = account ? account.name : "No account";
 
-    const labelsCell = row.children[5];
+    const labelsCell = row.querySelector(".transaction-label-cell");
     labelsCell.replaceChildren();
     transaction.labelIds.forEach(labelId => {
         const label = labels.find(item => item.id === labelId);
