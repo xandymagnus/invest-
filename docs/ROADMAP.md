@@ -29,7 +29,7 @@ This roadmap distinguishes working functionality from folders and empty files th
 ## Planned Product Features
 
 - [ ] Implement account, category, and label management.
-- [ ] Implement search and transaction filtering.
+- [x] Implement search and transaction filtering.
 - [ ] Implement expense-by-category reports.
 - [ ] Implement monthly management and summaries.
 - [ ] Wire up the existing frontend feature placeholders and public pages.
