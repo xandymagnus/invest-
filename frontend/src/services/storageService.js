@@ -1,6 +1,9 @@
 import {
     isValidLabelIds,
-    isValidTransactionValue
+    isValidTransactionValue,
+    isValidTransactionDescription,
+    isValidPaymentMethod,
+    normalizeTransactionDate
 } from "../features/transactions/models/transactionModel.js";
 import {
     isValidCategoryColor,
@@ -54,8 +57,10 @@ export function loadTransactions() {
     const transactionIds = new Set();
     let invalidTransactionCount = 0;
     let invalidLabelAssociationCount = 0;
+    let needsDateMigration = false;
 
     storedTransactions.forEach(transaction => {
+        const date = transaction && normalizeTransactionDate(transaction.date);
         const categoryId = transaction && transaction.categoryId !== undefined
             ? transaction.categoryId
             : null;
@@ -77,8 +82,7 @@ export function loadTransactions() {
             || typeof transaction.id !== "string"
             || !transaction.id.trim()
             || (transaction.type !== "income" && transaction.type !== "expense")
-            || typeof transaction.date !== "string"
-            || !transaction.date.trim()
+            || !date
             || typeof transaction.value !== "number"
             || !Number.isFinite(transaction.value)
             || !isValidTransactionValue(transaction.value)
@@ -97,6 +101,7 @@ export function loadTransactions() {
         }
 
         transactionIds.add(transaction.id);
+        needsDateMigration = needsDateMigration || transaction.date !== date;
         if (
             transaction.labelIds !== undefined
             && !isValidLabelIds(storedLabelIds)
@@ -106,8 +111,14 @@ export function loadTransactions() {
         transactions.push({
             id: transaction.id,
             type: transaction.type,
-            date: transaction.date,
+            date,
             value: transaction.value,
+            description: isValidTransactionDescription(transaction.description)
+                ? transaction.description
+                : "",
+            paymentMethod: isValidPaymentMethod(transaction.paymentMethod)
+                ? transaction.paymentMethod
+                : null,
             categoryId,
             accountId,
             labelIds: [...labelIds]
@@ -123,6 +134,9 @@ export function loadTransactions() {
         console.warn(
             `Ignored invalid label associations in ${invalidLabelAssociationCount} saved transaction(s).`
         );
+    }
+    if (needsDateMigration) {
+        saveTransactions(transactions);
     }
 
     return transactions;
