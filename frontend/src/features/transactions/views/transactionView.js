@@ -144,6 +144,21 @@ export function displayTransaction(
     transactionTable.appendChild(row); // Append the transition config to <tbody>
 }
 
+export function renderTransactions(
+    transactions,
+    accounts = [],
+    labels = [],
+    categories = [],
+    emptyMessage = "No transactions yet. Add income or an expense to get started."
+) {
+    transactionTable.replaceChildren();
+    transactions.forEach(transaction =>
+        displayTransaction(transaction, accounts, labels, categories)
+    );
+    document.getElementById("transaction-empty-message").textContent =
+        emptyMessage;
+}
+
 // Ope the transaction editor. Uses same logic and layout when you are adding a new transaction. The transaction identifier are got and used to update the current
 export function showTransactionEditor(transaction, accounts, labels = []) {
     editType.textContent = transaction.type === "income" ? "Income" : "Expense";
