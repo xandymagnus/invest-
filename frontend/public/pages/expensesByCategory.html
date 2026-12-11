@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b111a">
+    <title>Invest+ | Expenses by Category</title>
+
+    <link rel="icon" href="../favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../../src/shared/styles/reset.css">
+    <link rel="stylesheet" href="../../src/shared/styles/variables.css">
+    <link rel="stylesheet" href="../../src/shared/styles/global.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Main navigation">
+            <a class="brand" href="../index.html" aria-label="Invest+ home">
+                Invest<span>+</span>
+            </a>
+
+            <nav class="sidebar-nav">
+                <p class="nav-heading">Menu</p>
+                <a class="nav-link" href="../index.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Overview
+                </a>
+                <a class="nav-link" href="./accounts.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Accounts
+                </a>
+                <a class="nav-link" href="./categories.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Categories
+                </a>
+                <a class="nav-link" href="./labels.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Labels
+                </a>
+                <a class="nav-link nav-link-active" href="./expensesByCategory.html" aria-current="page">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Expenses by category
+                </a>
+                <a class="nav-link" href="./management.html">
+                    <span class="nav-marker" aria-hidden="true"></span>
+                    Management
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Your finance hub</span>
+            </div>
+        </aside>
+
+        <div class="app-content">
+            <header class="topbar">
+                <p class="topbar-label">Personal finance</p>
+                <span class="topbar-badge">Invest+</span>
+            </header>
+
+            <main class="dashboard">
+                <section class="page-heading" aria-labelledby="page-title">
+                    <div>
+                        <p class="eyebrow">FINANCIAL REPORT</p>
+                        <h1 id="page-title">Expenses by category</h1>
+                        <p class="page-description">
+                            Understand where your money went during a selected month.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="expense-report" aria-labelledby="expense-report-title">
+                    <div class="expense-report-heading">
+                        <div>
+                            <p class="eyebrow">MONTHLY DISTRIBUTION</p>
+                            <h2 id="expense-report-title">Expense breakdown</h2>
+                            <p id="expense-report-period" class="expense-report-period" aria-live="polite"></p>
+                        </div>
+                        <div class="month-navigation" aria-label="Select report month">
+                            <button id="previous-expense-report-month" class="month-navigation-button" type="button" aria-label="Previous month">&larr;</button>
+                            <label class="visually-hidden" for="expense-report-month">Report month</label>
+                            <input id="expense-report-month" class="month-picker" type="month">
+                            <button id="next-expense-report-month" class="month-navigation-button" type="button" aria-label="Next month">&rarr;</button>
+                        </div>
+                    </div>
+
+                    <article class="expense-report-total" aria-live="polite">
+                        <p class="card-label">Total expenses</p>
+                        <p id="expense-report-total" class="expense-report-total-value">R$ 0.00</p>
+                    </article>
+
+                    <div class="expense-report-content">
+                        <section class="expense-chart-panel" aria-labelledby="expense-chart-title">
+                            <h3 id="expense-chart-title">Expense distribution</h3>
+                            <div class="expense-chart-container">
+                                <canvas id="expense-category-chart" width="320" height="320" role="img" aria-label="Expense distribution"></canvas>
+                                <p id="expense-category-chart-message" class="expense-chart-message" aria-live="polite"></p>
+                            </div>
+                        </section>
+
+                        <section class="expense-category-table-panel" aria-labelledby="expense-category-table-title">
+                            <h3 id="expense-category-table-title">Category details</h3>
+                            <div class="table-container">
+                                <table class="expense-category-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Category</th>
+                                            <th scope="col">Amount</th>
+                                            <th scope="col">Percentage</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="expense-category-table-body"></tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="../../src/features/reports/controllers/reportController.js"></script>
+</body>
+</html>
