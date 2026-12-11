@@ -30,9 +30,12 @@ This roadmap distinguishes working functionality from folders and empty files th
 ## Planned Product Features
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 - [ ] Implement account, category, and label management.
 - [x] Implement search and transaction filtering.
 =======
+=======
+>>>>>>> docs/comments
 - [x] Implement account, category, and label management.
 - [ ] Implement search and transaction filtering.
 >>>>>>> docs/comments

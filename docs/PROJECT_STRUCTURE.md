@@ -72,7 +72,11 @@ The brace notation groups files or directories with the same parent. A listed pa
 - `appInitializer.js` and `router.js`: empty placeholders.
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 The transactions feature contains the implemented controller, models, and views. The search feature provides transaction filtering in its model, controller, and view. The accounts and categories features contain implemented controllers, models, and views. Dashboard, labels, and reports remain scaffolding.
+=======
+The transactions feature contains implemented controllers, models, views, and browser persistence integration. Accounts, categories, and labels contain implemented controllers, models, and views. The management controller initializes those three managers on the combined page. Dashboard, reports, and search remain scaffolding.
+>>>>>>> docs/comments
 =======
 The transactions feature contains implemented controllers, models, views, and browser persistence integration. Accounts, categories, and labels contain implemented controllers, models, and views. The management controller initializes those three managers on the combined page. Dashboard, reports, and search remain scaffolding.
 >>>>>>> docs/comments

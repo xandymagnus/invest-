@@ -1532,15 +1532,21 @@ input:focus-visible {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     .expense-report-content {
         grid-template-columns: minmax(0, 1fr);
 =======
+=======
+>>>>>>> docs/comments
     .management-navigation {
         flex-direction: column;
     }
 
     .management-section {
         padding: 18px;
+<<<<<<< HEAD
+>>>>>>> docs/comments
+=======
 >>>>>>> docs/comments
     }
 
