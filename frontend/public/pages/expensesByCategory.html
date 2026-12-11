@@ -65,7 +65,7 @@
                         <p class="eyebrow">FINANCIAL REPORT</p>
                         <h1 id="page-title">Expenses by category</h1>
                         <p class="page-description">
-                            Understand where your money went during a selected month.
+                            Understand where your money went during a selected period.
                         </p>
                     </div>
                 </section>
@@ -73,22 +73,83 @@
                 <section class="expense-report" aria-labelledby="expense-report-title">
                     <div class="expense-report-heading">
                         <div>
-                            <p class="eyebrow">MONTHLY DISTRIBUTION</p>
+                            <p class="eyebrow">EXPENSE DISTRIBUTION</p>
                             <h2 id="expense-report-title">Expense breakdown</h2>
                             <p id="expense-report-period" class="expense-report-period" aria-live="polite"></p>
                         </div>
-                        <div class="month-navigation" aria-label="Select report month">
-                            <button id="previous-expense-report-month" class="month-navigation-button" type="button" aria-label="Previous month">&larr;</button>
-                            <label class="visually-hidden" for="expense-report-month">Report month</label>
-                            <input id="expense-report-month" class="month-picker" type="month">
-                            <button id="next-expense-report-month" class="month-navigation-button" type="button" aria-label="Next month">&rarr;</button>
+                        <div class="expense-period-controls">
+                            <label for="expense-report-period-mode">Period</label>
+                            <select id="expense-report-period-mode" class="expense-period-select">
+                                <option value="month">Month</option>
+                                <option value="custom">Custom range</option>
+                            </select>
+                            <div id="expense-report-month-controls" class="month-navigation" aria-label="Select report month">
+                                <button id="previous-expense-report-month" class="month-navigation-button" type="button" aria-label="Previous month">&larr;</button>
+                                <label class="visually-hidden" for="expense-report-month">Report month</label>
+                                <input id="expense-report-month" class="month-picker" type="month">
+                                <button id="next-expense-report-month" class="month-navigation-button" type="button" aria-label="Next month">&rarr;</button>
+                            </div>
+                            <div id="expense-report-custom-controls" class="expense-custom-period hidden">
+                                <label for="expense-report-start-date">From</label>
+                                <input id="expense-report-start-date" type="date">
+                                <label for="expense-report-end-date">To</label>
+                                <input id="expense-report-end-date" type="date">
+                                <button id="apply-expense-report-range" class="secondary-button" type="button">Apply</button>
+                            </div>
                         </div>
                     </div>
 
-                    <article class="expense-report-total" aria-live="polite">
-                        <p class="card-label">Total expenses</p>
-                        <p id="expense-report-total" class="expense-report-total-value">R$ 0.00</p>
-                    </article>
+                    <p id="expense-report-period-error" class="expense-period-error" role="alert"></p>
+
+                    <div class="expense-summary-metrics" aria-live="polite">
+                        <article class="expense-summary-metric">
+                            <p class="card-label">Total income</p>
+                            <p id="expense-report-income" class="expense-summary-value income">R$ 0.00</p>
+                        </article>
+                        <article class="expense-summary-metric">
+                            <p class="card-label">Total expenses</p>
+                            <p id="expense-report-total" class="expense-summary-value expense">R$ 0.00</p>
+                        </article>
+                        <article class="expense-summary-metric">
+                            <p class="card-label">Financial balance</p>
+                            <p id="expense-report-balance" class="expense-summary-value">R$ 0.00</p>
+                        </article>
+                        <article class="expense-summary-metric">
+                            <p class="card-label">Transactions</p>
+                            <p id="expense-report-transaction-count" class="expense-summary-value">0</p>
+                        </article>
+                        <article class="expense-summary-metric">
+                            <p class="card-label">Income transactions</p>
+                            <p id="expense-report-income-count" class="expense-summary-value">0</p>
+                        </article>
+                        <article class="expense-summary-metric">
+                            <p class="card-label">Expense transactions</p>
+                            <p id="expense-report-expense-count" class="expense-summary-value">0</p>
+                        </article>
+                        <article class="expense-summary-metric">
+                            <p class="card-label">Average expense</p>
+                            <p id="expense-report-average-expense" class="expense-summary-value">R$ 0.00</p>
+                        </article>
+                        <article class="expense-summary-metric">
+                            <p class="card-label">Highest expense</p>
+                            <p id="expense-report-highest-expense" class="expense-summary-value">R$ 0.00</p>
+                        </article>
+                    </div>
+
+                    <div class="expense-highlights" aria-live="polite">
+                        <article>
+                            <p class="card-label">Highest expense category</p>
+                            <p id="expense-report-highest-category" class="expense-highlight-value">No expenses</p>
+                        </article>
+                        <article>
+                            <p class="card-label">Lowest expense category</p>
+                            <p id="expense-report-lowest-category" class="expense-highlight-value">No expenses</p>
+                        </article>
+                        <article>
+                            <p class="card-label">Expenses without category</p>
+                            <p id="expense-report-uncategorized" class="expense-highlight-value">R$ 0.00</p>
+                        </article>
+                    </div>
 
                     <div class="expense-report-content">
                         <section class="expense-chart-panel" aria-labelledby="expense-chart-title">
@@ -108,6 +169,7 @@
                                             <th scope="col">Category</th>
                                             <th scope="col">Amount</th>
                                             <th scope="col">Percentage</th>
+                                            <th scope="col">Transactions</th>
                                         </tr>
                                     </thead>
                                     <tbody id="expense-category-table-body"></tbody>
