@@ -66,7 +66,7 @@ The brace notation groups files or directories with the same parent. A listed pa
 - `frontend/public/index.html`: dashboard page and JavaScript entry reference.
 - `frontend/public/pages/accounts.html`, `categories.html`, and `labels.html`: dedicated management pages.
 - `frontend/public/pages/management.html`: combined category, account, and label manager.
-- `frontend/public/pages/expensesByCategory.html`: report page placeholder.
+- `frontend/public/pages/expensesByCategory.html`: period-based category, account, label, and payment-method analytics page.
 - `frontend/public/assets/`: favicon and image assets.
 - `frontend/src/app/main.js`: active dashboard entry module; it initializes the transaction controller.
 - `appInitializer.js` and `router.js`: empty placeholders.
@@ -75,7 +75,7 @@ The brace notation groups files or directories with the same parent. A listed pa
 <<<<<<< HEAD
 The transactions feature contains the implemented controller, models, and views. The search feature provides transaction filtering in its model, controller, and view. The accounts and categories features contain implemented controllers, models, and views. Dashboard, labels, and reports remain scaffolding.
 =======
-The transactions feature contains implemented controllers, models, views, and browser persistence integration. Accounts, categories, and labels contain implemented controllers, models, and views. The management controller initializes those three managers on the combined page. Dashboard, reports, and search remain scaffolding.
+The transactions feature contains implemented controllers, models, views, and browser persistence integration. Accounts, categories, and labels contain implemented controllers, models, and views. The management controller initializes those three managers on the combined page. Reports aggregate category, account, label, and payment-method data for the shared reporting period. Dashboard and search remain scaffolding.
 >>>>>>> docs/comments
 =======
 The transactions feature contains implemented controllers, models, views, and browser persistence integration. Accounts, categories, and labels contain implemented controllers, models, and views. The management controller initializes those three managers on the combined page. Dashboard, reports, and search remain scaffolding.
@@ -89,4 +89,4 @@ The `backend/app/` package paths correspond to planned application startup, core
 
 ## Tests and Package Manifests
 
-The root `package.json` configures `npm test` with Node's built-in test runner and no third-party test dependency. `frontend/package.json` declares ES Module mode. Account, transaction, category, label, balance, and storage tests are under `tests/frontend/models/` and `tests/frontend/services/`. The view and utility test files currently contain no tests.
+The root `package.json` configures `npm test` with Node's built-in test runner and no third-party test dependency. `frontend/package.json` declares ES Module mode. Account, transaction, category, label, balance, expense-report, and storage tests are under `tests/frontend/models/` and `tests/frontend/services/`. The view and utility test files currently contain no tests.
