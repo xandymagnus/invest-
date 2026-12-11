@@ -2,7 +2,7 @@
 
 ## Development Setup
 
-The currently runnable application is the static frontend. Serve `frontend/public/` with a local HTTP server and open `frontend/public/index.html`; do not open it using `file://`, because its JavaScript entry uses browser ES Modules.
+The currently runnable application is the static frontend. Serve `frontend/` with a local HTTP server and open `/public/index.html`; do not open it using `file://`, because its JavaScript entry uses browser ES Modules.
 
 The backend tree is scaffolding only. No backend dependencies, application startup command, API, or database setup are currently available.
 
@@ -18,7 +18,7 @@ See [Code Style](CODE_STYLE.md) for current conventions.
 
 ## Tests and Dependencies
 
-Test files exist under `tests/frontend/`, but they are empty. `frontend/package.json` is also empty, so no test runner or test command is configured. Backend test requirements and environment template files are empty as well.
+The root `package.json` configures Node's built-in test runner for model and storage-service tests under `tests/frontend/models/` and `tests/frontend/services/`. View and utility test files currently contain no tests. Backend test requirements and environment template files are empty.
 
 When adding a test framework or runtime dependency, include the required manifest and executable command, then document and run the relevant checks.
 
