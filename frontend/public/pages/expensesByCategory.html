@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b111a">
-    <title>Invest+ | Expenses by Category</title>
+    <title>Invest+ | Expense Analytics</title>
 
     <link rel="icon" href="../favicon.png" type="image/x-icon">
 
@@ -39,7 +39,7 @@
                 </a>
                 <a class="nav-link nav-link-active" href="./expensesByCategory.html" aria-current="page">
                     <span class="nav-marker" aria-hidden="true"></span>
-                    Expenses by category
+                    Expense analytics
                 </a>
                 <a class="nav-link" href="./management.html">
                     <span class="nav-marker" aria-hidden="true"></span>
@@ -63,9 +63,10 @@
                 <section class="page-heading" aria-labelledby="page-title">
                     <div>
                         <p class="eyebrow">FINANCIAL REPORT</p>
-                        <h1 id="page-title">Expenses by category</h1>
+                        <h1 id="page-title">Expense analytics</h1>
                         <p class="page-description">
-                            Understand where your money went during a selected period.
+                                Understand where your money went, which accounts you used, and how
+                                labels and payment methods contributed during a selected period.
                         </p>
                     </div>
                 </section>
@@ -151,6 +152,29 @@
                         </article>
                     </div>
 
+                    <div class="expense-insights" aria-live="polite">
+                        <article>
+                            <p class="card-label">Highest expense account</p>
+                            <p id="expense-report-highest-account" class="expense-highlight-value">No data</p>
+                        </article>
+                        <article>
+                            <p class="card-label">Most used payment method</p>
+                            <p id="expense-report-most-used-payment" class="expense-highlight-value">No data</p>
+                        </article>
+                        <article>
+                            <p class="card-label">Most used label</p>
+                            <p id="expense-report-most-used-label" class="expense-highlight-value">No data</p>
+                        </article>
+                        <article>
+                            <p class="card-label">Highest transaction volume account</p>
+                            <p id="expense-report-highest-volume-account" class="expense-highlight-value">No data</p>
+                        </article>
+                        <article>
+                            <p class="card-label">Average spending per account</p>
+                            <p id="expense-report-average-account-spending" class="expense-highlight-value">No data</p>
+                        </article>
+                    </div>
+
                     <div class="expense-report-content">
                         <section class="expense-chart-panel" aria-labelledby="expense-chart-title">
                             <h3 id="expense-chart-title">Expense distribution</h3>
@@ -177,6 +201,139 @@
                             </div>
                         </section>
                     </div>
+
+                    <section class="expense-analytics-section" aria-labelledby="account-analytics-title">
+                        <div class="expense-analytics-heading">
+                            <div>
+                                <p class="eyebrow">ACCOUNT ANALYTICS</p>
+                                <h2 id="account-analytics-title">Income and expenses by account</h2>
+                                <p>
+                                    Account balances include the initial balance plus activity in the
+                                    selected period.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="expense-analytics-grid">
+                            <section class="expense-chart-panel" aria-labelledby="account-chart-title">
+                                <h3 id="account-chart-title">Expense distribution by account</h3>
+                                <div class="expense-chart-container">
+                                    <canvas id="expense-account-chart" width="320" height="320" role="img" aria-label="Expense distribution by account"></canvas>
+                                    <p id="expense-account-chart-message" class="expense-chart-message" aria-live="polite"></p>
+                                </div>
+                            </section>
+
+                            <section class="expense-table-panel" aria-labelledby="account-table-title">
+                                <h3 id="account-table-title">Account details</h3>
+                                <div class="table-container">
+                                    <table class="expense-data-table">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Account</th>
+                                                <th scope="col">Income</th>
+                                                <th scope="col">Expenses</th>
+                                                <th scope="col">Balance</th>
+                                                <th scope="col">Transactions</th>
+                                                <th scope="col">Expense %</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="expense-account-table-body"></tbody>
+                                    </table>
+                                </div>
+                            </section>
+                        </div>
+
+                        <section class="expense-comparison-panel" aria-labelledby="account-comparison-title">
+                            <h3 id="account-comparison-title">Income versus expenses by account</h3>
+                            <div class="expense-comparison-container">
+                                <canvas id="expense-account-comparison-chart" width="640" height="320" role="img" aria-label="Income versus expenses by account"></canvas>
+                                <p id="expense-account-comparison-chart-message" class="expense-chart-message" aria-live="polite"></p>
+                            </div>
+                        </section>
+                    </section>
+
+                    <section class="expense-analytics-section" aria-labelledby="label-analytics-title">
+                        <div class="expense-analytics-heading">
+                            <div>
+                                <p class="eyebrow">LABEL ANALYTICS</p>
+                                <h2 id="label-analytics-title">Expenses by label</h2>
+                                <p>
+                                    A transaction with multiple labels contributes to every selected
+                                    label. Label totals are therefore non-exclusive and can add up to
+                                    more than the actual total expense.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="expense-analytics-grid">
+                            <section class="expense-chart-panel" aria-labelledby="label-chart-title">
+                                <h3 id="label-chart-title">Expense associations by label</h3>
+                                <div class="expense-chart-container">
+                                    <canvas id="expense-label-chart" width="320" height="320" role="img" aria-label="Expense associations by label"></canvas>
+                                    <p id="expense-label-chart-message" class="expense-chart-message" aria-live="polite"></p>
+                                </div>
+                            </section>
+
+                            <section class="expense-table-panel" aria-labelledby="label-table-title">
+                                <h3 id="label-table-title">Label details</h3>
+                                <div class="table-container">
+                                    <table class="expense-data-table">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Label</th>
+                                                <th scope="col">Expenses</th>
+                                                <th scope="col">Transactions</th>
+                                                <th scope="col">Average expense</th>
+                                                <th scope="col">Expense %</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="expense-label-table-body"></tbody>
+                                    </table>
+                                </div>
+                            </section>
+                        </div>
+                    </section>
+
+                    <section class="expense-analytics-section" aria-labelledby="payment-method-analytics-title">
+                        <div class="expense-analytics-heading">
+                            <div>
+                                <p class="eyebrow">PAYMENT METHOD ANALYTICS</p>
+                                <h2 id="payment-method-analytics-title">Transactions by payment method</h2>
+                                <p>
+                                    Review income, expenses, transaction volume, and average value
+                                    for each payment method.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="expense-analytics-grid">
+                            <section class="expense-chart-panel" aria-labelledby="payment-method-chart-title">
+                                <h3 id="payment-method-chart-title">Expense distribution by payment method</h3>
+                                <div class="expense-chart-container">
+                                    <canvas id="expense-payment-method-chart" width="320" height="320" role="img" aria-label="Expense distribution by payment method"></canvas>
+                                    <p id="expense-payment-method-chart-message" class="expense-chart-message" aria-live="polite"></p>
+                                </div>
+                            </section>
+
+                            <section class="expense-table-panel" aria-labelledby="payment-method-table-title">
+                                <h3 id="payment-method-table-title">Payment method details</h3>
+                                <div class="table-container">
+                                    <table class="expense-data-table">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Payment method</th>
+                                                <th scope="col">Expenses</th>
+                                                <th scope="col">Income</th>
+                                                <th scope="col">Transactions</th>
+                                                <th scope="col">Average value</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="expense-payment-method-table-body"></tbody>
+                                    </table>
+                                </div>
+                            </section>
+                        </div>
+                    </section>
                 </section>
             </main>
         </div>
