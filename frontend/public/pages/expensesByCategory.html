@@ -175,6 +175,143 @@
                         </article>
                     </div>
 
+                    <section class="expense-historical-section" aria-labelledby="expense-historical-title">
+                        <div class="expense-analytics-heading expense-historical-heading">
+                            <div>
+                                <p class="eyebrow">HISTORICAL TRENDS</p>
+                                <h2 id="expense-historical-title">Monthly performance and comparisons</h2>
+                                <p>
+                                    Review monthly income and expenses, compare periods, and identify
+                                    category spending changes.
+                                </p>
+                            </div>
+                            <div class="expense-period-controls">
+                                <label for="expense-comparison-mode">Compare with</label>
+                                <select id="expense-comparison-mode" class="expense-period-select">
+                                    <option value="previous">Previous period</option>
+                                    <option value="year">Same period last year</option>
+                                    <option value="custom">Custom period</option>
+                                </select>
+                                <div id="expense-comparison-custom-controls" class="expense-custom-period hidden">
+                                    <label for="expense-comparison-start-date">From</label>
+                                    <input id="expense-comparison-start-date" type="date">
+                                    <label for="expense-comparison-end-date">To</label>
+                                    <input id="expense-comparison-end-date" type="date">
+                                    <button id="apply-expense-comparison-range" class="secondary-button" type="button">Apply</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p id="expense-comparison-period-error" class="expense-period-error" role="alert"></p>
+
+                        <div class="expense-comparison-summary">
+                            <article>
+                                <p class="card-label">Comparison period</p>
+                                <p id="expense-comparison-period" class="expense-highlight-value">No comparison period</p>
+                            </article>
+                            <article>
+                                <p class="card-label">Expense difference</p>
+                                <p id="expense-comparison-expense-difference" class="expense-highlight-value">Unavailable</p>
+                            </article>
+                            <article>
+                                <p class="card-label">Expense change</p>
+                                <p id="expense-comparison-expense-percentage" class="expense-highlight-value">Unavailable</p>
+                            </article>
+                            <article>
+                                <p class="card-label">Income difference</p>
+                                <p id="expense-comparison-income-difference" class="expense-highlight-value">Unavailable</p>
+                            </article>
+                            <article>
+                                <p class="card-label">Income change</p>
+                                <p id="expense-comparison-income-percentage" class="expense-highlight-value">Unavailable</p>
+                            </article>
+                            <article>
+                                <p class="card-label">Balance difference</p>
+                                <p id="expense-comparison-balance-difference" class="expense-highlight-value">Unavailable</p>
+                            </article>
+                        </div>
+
+                        <section class="expense-chart-panel" aria-labelledby="expense-historical-chart-title">
+                            <h3 id="expense-historical-chart-title">Monthly income and expenses</h3>
+                            <div class="expense-historical-chart-container">
+                                <canvas id="expense-historical-chart" width="760" height="320" role="img" aria-label="Monthly income and expenses"></canvas>
+                                <p id="expense-historical-chart-message" class="expense-chart-message" aria-live="polite"></p>
+                            </div>
+                        </section>
+
+                        <div class="expense-historical-grid">
+                            <section class="expense-table-panel" aria-labelledby="expense-monthly-trend-title">
+                                <h3 id="expense-monthly-trend-title">Monthly details</h3>
+                                <div class="table-container">
+                                    <table class="expense-data-table">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Month</th>
+                                                <th scope="col">Income</th>
+                                                <th scope="col">Expenses</th>
+                                                <th scope="col">Balance</th>
+                                                <th scope="col">Transactions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="expense-monthly-trend-table-body"></tbody>
+                                    </table>
+                                </div>
+                            </section>
+
+                            <section class="expense-table-panel" aria-labelledby="expense-category-trend-title">
+                                <h3 id="expense-category-trend-title">Category changes</h3>
+                                <div class="table-container">
+                                    <table class="expense-data-table">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Category</th>
+                                                <th scope="col">Current</th>
+                                                <th scope="col">Previous</th>
+                                                <th scope="col">Change</th>
+                                                <th scope="col">Monthly average</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="expense-category-trend-table-body"></tbody>
+                                    </table>
+                                </div>
+                            </section>
+                        </div>
+
+                        <div class="expense-highlights" aria-live="polite">
+                            <article>
+                                <p class="card-label">Largest spending increase</p>
+                                <p id="expense-largest-category-increase" class="expense-highlight-value">No increases</p>
+                            </article>
+                            <article>
+                                <p class="card-label">Largest spending reduction</p>
+                                <p id="expense-largest-category-reduction" class="expense-highlight-value">No reductions</p>
+                            </article>
+                        </div>
+
+                        <div class="expense-insights" aria-live="polite">
+                            <article>
+                                <p class="card-label">Highest spending month</p>
+                                <p id="expense-highest-spending-month" class="expense-highlight-value">Not enough history</p>
+                            </article>
+                            <article>
+                                <p class="card-label">Lowest spending month</p>
+                                <p id="expense-lowest-spending-month" class="expense-highlight-value">Not enough history</p>
+                            </article>
+                            <article>
+                                <p class="card-label">Average monthly expenses</p>
+                                <p id="expense-average-monthly-expenses" class="expense-highlight-value">Not enough history</p>
+                            </article>
+                            <article>
+                                <p class="card-label">Average monthly income</p>
+                                <p id="expense-average-monthly-income" class="expense-highlight-value">Not enough history</p>
+                            </article>
+                            <article>
+                                <p class="card-label">Highest transaction month</p>
+                                <p id="expense-highest-transaction-month" class="expense-highlight-value">Not enough history</p>
+                            </article>
+                        </div>
+                    </section>
+
                     <div class="expense-report-content">
                         <section class="expense-chart-panel" aria-labelledby="expense-chart-title">
                             <h3 id="expense-chart-title">Expense distribution</h3>
