@@ -167,3 +167,102 @@ export function drawAccountComparisonChart(
     context.fillStyle = "#ef4444";
     context.fillRect(margin.left + 146, 5, 10, 10);
 }
+
+export function drawHistoricalTrendChart(
+    canvas,
+    message,
+    monthly,
+    ariaLabel
+) {
+    const context = canvas.getContext("2d");
+    context.clearRect(0, 0, canvas.width, canvas.height);
+
+    const visibleMonths = monthly.filter(item => item.transactionCount > 0);
+    canvas.hidden = visibleMonths.length === 0;
+    message.textContent = visibleMonths.length === 0
+        ? "No historical transactions for this period."
+        : "";
+    canvas.setAttribute(
+        "aria-label",
+        visibleMonths.length === 0
+            ? "No historical transaction data"
+            : ariaLabel
+    );
+
+    if (visibleMonths.length === 0) {
+        return;
+    }
+
+    const chartWidth = canvas.width;
+    const chartHeight = canvas.height;
+    const margin = { top: 34, right: 18, bottom: 48, left: 62 };
+    const plotWidth = chartWidth - margin.left - margin.right;
+    const plotHeight = chartHeight - margin.top - margin.bottom;
+    const maximumValue = Math.max(
+        ...monthly.flatMap(item => [item.income, item.expenses]),
+        1
+    );
+    const xStep = monthly.length === 1
+        ? 0
+        : plotWidth / (monthly.length - 1);
+
+    context.strokeStyle = "#2b3747";
+    context.lineWidth = 1;
+    context.beginPath();
+    context.moveTo(margin.left, margin.top + plotHeight);
+    context.lineTo(margin.left + plotWidth, margin.top + plotHeight);
+    context.stroke();
+
+    const drawSeries = (key, color) => {
+        context.strokeStyle = color;
+        context.fillStyle = color;
+        context.lineWidth = 2;
+        context.beginPath();
+        monthly.forEach((item, index) => {
+            const x = margin.left + index * xStep;
+            const y = margin.top + plotHeight
+                - (item[key] / maximumValue) * plotHeight;
+            if (index === 0) {
+                context.moveTo(x, y);
+            } else {
+                context.lineTo(x, y);
+            }
+        });
+        context.stroke();
+
+        monthly.forEach((item, index) => {
+            const x = margin.left + index * xStep;
+            const y = margin.top + plotHeight
+                - (item[key] / maximumValue) * plotHeight;
+            context.beginPath();
+            context.arc(x, y, 3, 0, Math.PI * 2);
+            context.fill();
+        });
+    };
+
+    drawSeries("income", "#19c98b");
+    drawSeries("expenses", "#ef4444");
+
+    context.fillStyle = "#94a3b8";
+    context.font = "11px Inter, sans-serif";
+    context.textAlign = "center";
+    context.textBaseline = "top";
+    monthly.forEach((item, index) => {
+        const [year, month] = item.month.split("-");
+        context.fillText(
+            `${month}/${year.slice(2)}`,
+            margin.left + index * xStep,
+            margin.top + plotHeight + 12
+        );
+    });
+
+    context.textAlign = "left";
+    context.textBaseline = "top";
+    context.fillText("Income", margin.left, 7);
+    context.fillStyle = "#19c98b";
+    context.fillRect(margin.left + 52, 8, 10, 10);
+    context.fillStyle = "#94a3b8";
+    context.fillText("Expenses", margin.left + 76, 7);
+    context.fillStyle = "#ef4444";
+    context.fillRect(margin.left + 146, 8, 10, 10);
+}
