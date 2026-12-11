@@ -702,6 +702,20 @@ input:focus-visible {
     margin-bottom: 20px;
 }
 
+.expense-insights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.expense-insights article {
+    padding: 16px;
+    border: var(--border);
+    border-radius: var(--small-radius);
+    background: rgba(255, 255, 255, 0.018);
+}
+
 .expense-highlights article {
     padding: 16px;
     border: var(--border);
@@ -722,13 +736,47 @@ input:focus-visible {
     gap: 20px;
 }
 
+.expense-analytics-section {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: var(--border);
+}
+
+.expense-analytics-heading {
+    margin-bottom: 18px;
+}
+
+.expense-analytics-heading h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+}
+
+.expense-analytics-heading p:last-child {
+    max-width: 760px;
+    margin-top: 6px;
+    color: var(--text-secondary-color);
+    font-size: 0.84rem;
+    line-height: 1.55;
+}
+
+.expense-analytics-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.75fr) minmax(0, 1.25fr);
+    gap: 20px;
+}
+
 .expense-chart-panel,
-.expense-category-table-panel {
+.expense-category-table-panel,
+.expense-table-panel {
     min-width: 0;
 }
 
 .expense-chart-panel h3,
-.expense-category-table-panel h3 {
+.expense-category-table-panel h3,
+.expense-table-panel h3,
+.expense-comparison-panel h3 {
     margin-bottom: 14px;
     font-size: 1rem;
     font-weight: 650;
@@ -743,7 +791,7 @@ input:focus-visible {
     background: rgba(255, 255, 255, 0.018);
 }
 
-#expense-category-chart {
+.expense-chart-panel canvas {
     display: block;
     width: min(100%, 320px);
     height: auto;
@@ -754,19 +802,23 @@ input:focus-visible {
     font-size: 0.82rem;
 }
 
-.expense-category-table {
+.expense-category-table,
+.expense-data-table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
 }
 
 .expense-category-table th,
-.expense-category-table td {
+.expense-category-table td,
+.expense-data-table th,
+.expense-data-table td {
     padding: 14px 18px;
     border-bottom: var(--border);
 }
 
-.expense-category-table th {
+.expense-category-table th,
+.expense-data-table th {
     background: rgba(23, 34, 49, 0.6);
     color: var(--text-muted-color);
     font-size: 0.68rem;
@@ -775,12 +827,14 @@ input:focus-visible {
     text-transform: uppercase;
 }
 
-.expense-category-table td {
+.expense-category-table td,
+.expense-data-table td {
     color: var(--text-secondary-color);
     font-size: 0.86rem;
 }
 
-.expense-category-table tr:last-child td {
+.expense-category-table tr:last-child td,
+.expense-data-table tr:last-child td {
     border-bottom: 0;
 }
 
@@ -796,6 +850,26 @@ input:focus-visible {
 .expense-category-empty {
     color: var(--text-muted-color) !important;
     text-align: center;
+}
+
+.expense-comparison-panel {
+    margin-top: 20px;
+}
+
+.expense-comparison-container {
+    display: grid;
+    min-height: 320px;
+    overflow-x: auto;
+    place-items: center;
+    border: var(--border);
+    border-radius: var(--small-radius);
+    background: rgba(255, 255, 255, 0.018);
+}
+
+.expense-comparison-container canvas {
+    display: block;
+    width: min(100%, 640px);
+    height: auto;
 }
 
 .balance-card,
@@ -1614,8 +1688,10 @@ input:focus-visible {
     }
 
 
-    .expense-report-content {
+    .expense-report-content,
+    .expense-analytics-grid {
         grid-template-columns: minmax(0, 1fr);
+    }
 
     .management-navigation {
         flex-direction: column;
@@ -1623,7 +1699,6 @@ input:focus-visible {
 
     .management-section {
         padding: 18px;
-
     }
 
     .category-form {
@@ -1768,12 +1843,14 @@ input:focus-visible {
         flex: 1;
     }
 
-    .expense-category-table {
+    .expense-category-table,
+    .expense-data-table {
         min-width: 440px;
     }
 
     .expense-summary-metrics,
-    .expense-highlights {
+    .expense-highlights,
+    .expense-insights {
         grid-template-columns: minmax(0, 1fr);
     }
 
@@ -1893,4 +1970,4 @@ input:focus-visible {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
     }
-}}
+}
