@@ -1613,23 +1613,17 @@ input:focus-visible {
         grid-template-columns: minmax(0, 1fr);
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
+
     .expense-report-content {
         grid-template-columns: minmax(0, 1fr);
-=======
-=======
->>>>>>> docs/comments
+
     .management-navigation {
         flex-direction: column;
     }
 
     .management-section {
         padding: 18px;
-<<<<<<< HEAD
->>>>>>> docs/comments
-=======
->>>>>>> docs/comments
+
     }
 
     .category-form {
@@ -1899,4 +1893,4 @@ input:focus-visible {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
     }
-}
+}}
