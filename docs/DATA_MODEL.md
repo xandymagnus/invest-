@@ -70,6 +70,15 @@ Label names must be non-empty and unique (case-insensitive); colors use six-digi
 
 The view copies transaction IDs and fields onto HTML table-row `dataset` fields for editing and deletion.
 
+## Report Aggregation
+
+Reports are derived from the stored transaction, category, account, and label collections; no report-specific persistence is added. All report sections use the same selected month or inclusive custom date range.
+
+- Account income, expenses, transaction counts, and expense percentages are calculated for the selected period. Report account balance is `initialBalance + period income - period expenses`.
+- Label expenses are attributed to every associated label. A transaction with multiple labels contributes to each label, so label totals may exceed the actual total expense.
+- Payment-method statistics include income, expenses, transaction counts, and average transaction value.
+- Missing or deleted account, label, and payment-method associations are grouped as `Unassigned`, `Unlabeled`, and `Unspecified`.
+
 ## Balance
 
 The `calculate(transactions)` function calculates the current balance from the transaction collection:
