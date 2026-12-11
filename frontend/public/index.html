@@ -82,6 +82,41 @@
                     </div>
                 </section>
 
+                <section class="monthly-overview" aria-labelledby="monthly-overview-title">
+                    <div class="monthly-overview-heading">
+                        <div>
+                            <p class="eyebrow">MONTHLY OVERVIEW</p>
+                            <h2 id="monthly-overview-title">Financial activity</h2>
+                            <p id="monthly-overview-period" class="monthly-overview-period" aria-live="polite"></p>
+                        </div>
+                        <div class="month-navigation" aria-label="Select overview month">
+                            <button id="previous-month" class="month-navigation-button" type="button" aria-label="Previous month">&larr;</button>
+                            <label class="visually-hidden" for="monthly-overview-month">Overview month</label>
+                            <input id="monthly-overview-month" class="month-picker" type="month">
+                            <button id="next-month" class="month-navigation-button" type="button" aria-label="Next month">&rarr;</button>
+                        </div>
+                    </div>
+
+                    <div class="monthly-metrics" aria-live="polite">
+                        <article class="monthly-metric">
+                            <p class="card-label">Income</p>
+                            <p id="monthly-income" class="monthly-metric-value income">R$ 0.00</p>
+                        </article>
+                        <article class="monthly-metric">
+                            <p class="card-label">Expenses</p>
+                            <p id="monthly-expenses" class="monthly-metric-value expense">R$ 0.00</p>
+                        </article>
+                        <article class="monthly-metric">
+                            <p class="card-label">Monthly balance</p>
+                            <p id="monthly-balance" class="monthly-metric-value">R$ 0.00</p>
+                        </article>
+                        <article class="monthly-metric">
+                            <p class="card-label">Transactions</p>
+                            <p id="monthly-transaction-count" class="monthly-metric-value">0</p>
+                        </article>
+                    </div>
+                </section>
+
                 <!-- Forms to create a transaction -->
                 <form id="form" class="transaction-form" aria-label="Add transaction">
                     <div class="add-income transaction-entry hidden">
