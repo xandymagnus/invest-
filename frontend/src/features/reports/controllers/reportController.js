@@ -13,10 +13,10 @@ export function initializeReportController() {
     const transactions = loadTransactions();
     const categories = loadCategories();
 
-    initializeExpenseCategoryReport(getCurrentMonth(), month => {
+    initializeExpenseCategoryReport(getCurrentMonth(), period => {
         displayExpenseCategoryReport(
-            calculateExpensesByCategory(transactions, categories, month),
-            month
+            calculateExpensesByCategory(transactions, categories, period),
+            period
         );
     });
 }
