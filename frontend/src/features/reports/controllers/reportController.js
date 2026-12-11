@@ -1,21 +1,31 @@
-import { calculateExpensesByCategory } from "../models/expenseCategoryReportModel.js";
+import { calculateExpenseReport } from "../models/expenseCategoryReportModel.js";
 import {
     displayExpenseCategoryReport,
     initializeExpenseCategoryReport
 } from "../views/expenseCategoryReportView.js";
 import { getCurrentMonth } from "../../transactions/models/monthlyOverviewModel.js";
 import {
+    loadAccounts,
     loadCategories,
+    loadLabels,
     loadTransactions
 } from "../../../services/storageService.js";
 
 export function initializeReportController() {
     const transactions = loadTransactions();
     const categories = loadCategories();
+    const accounts = loadAccounts();
+    const labels = loadLabels();
 
     initializeExpenseCategoryReport(getCurrentMonth(), period => {
         displayExpenseCategoryReport(
-            calculateExpensesByCategory(transactions, categories, period),
+            calculateExpenseReport(
+                transactions,
+                categories,
+                accounts,
+                labels,
+                period
+            ),
             period
         );
     });
