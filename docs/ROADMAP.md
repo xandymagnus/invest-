@@ -39,7 +39,7 @@ This roadmap distinguishes working functionality from folders and empty files th
 - [x] Implement account, category, and label management.
 - [ ] Implement search and transaction filtering.
 >>>>>>> docs/comments
-- [ ] Implement expense-by-category reports.
+- [x] Implement expense analytics by category, account, label, and payment method.
 - [ ] Implement monthly management and summaries.
 - [ ] Wire up the existing dashboard, report, and search placeholders.
 
@@ -55,4 +55,4 @@ This roadmap distinguishes working functionality from folders and empty files th
 
 ## Current Status
 
-The dashboard, transaction management, category management, account management, label management, and combined management page are implemented using browser storage. Reports, search, dashboard feature modules, backend services, API integration, database persistence, and authentication remain unimplemented.
+The dashboard, transaction management, category management, account management, label management, combined management page, and period-based expense analytics are implemented using browser storage. Search, dashboard feature modules, backend services, API integration, database persistence, and authentication remain unimplemented.
