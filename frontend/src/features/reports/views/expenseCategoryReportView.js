@@ -3,6 +3,10 @@ import {
     shiftMonth
 } from "../../transactions/models/monthlyOverviewModel.js";
 import { normalizeTransactionDate } from "../../transactions/models/transactionModel.js";
+import {
+    drawAccountComparisonChart,
+    drawDistributionChart
+} from "./expenseChartView.js";
 
 const monthInput = document.getElementById("expense-report-month");
 const previousMonthButton = document.getElementById("previous-expense-report-month");
@@ -29,6 +33,40 @@ const uncategorizedExpenses = document.getElementById("expense-report-uncategori
 const categoryTableBody = document.getElementById("expense-category-table-body");
 const chart = document.getElementById("expense-category-chart");
 const chartMessage = document.getElementById("expense-category-chart-message");
+const accountTableBody = document.getElementById("expense-account-table-body");
+const accountChart = document.getElementById("expense-account-chart");
+const accountChartMessage = document.getElementById("expense-account-chart-message");
+const accountComparisonChart = document.getElementById(
+    "expense-account-comparison-chart"
+);
+const accountComparisonChartMessage = document.getElementById(
+    "expense-account-comparison-chart-message"
+);
+const labelTableBody = document.getElementById("expense-label-table-body");
+const labelChart = document.getElementById("expense-label-chart");
+const labelChartMessage = document.getElementById("expense-label-chart-message");
+const paymentMethodTableBody = document.getElementById(
+    "expense-payment-method-table-body"
+);
+const paymentMethodChart = document.getElementById("expense-payment-method-chart");
+const paymentMethodChartMessage = document.getElementById(
+    "expense-payment-method-chart-message"
+);
+const highestExpenseAccount = document.getElementById(
+    "expense-report-highest-account"
+);
+const mostFrequentPaymentMethod = document.getElementById(
+    "expense-report-most-used-payment"
+);
+const mostFrequentLabel = document.getElementById(
+    "expense-report-most-used-label"
+);
+const highestTransactionVolumeAccount = document.getElementById(
+    "expense-report-highest-volume-account"
+);
+const averageSpendingPerAccount = document.getElementById(
+    "expense-report-average-account-spending"
+);
 
 function formatMonth(month) {
     const date = new Date(`${month}-01T00:00:00Z`);
@@ -72,57 +110,6 @@ function getMonthRange(month) {
         startDate: `${month}-01`,
         endDate: `${month}-${String(lastDay).padStart(2, "0")}`
     };
-}
-
-function drawChart(categories, totalExpensesValue, periodLabelValue) {
-    const context = chart.getContext("2d");
-    context.clearRect(0, 0, chart.width, chart.height);
-
-    const visibleCategories = categories.filter(category => category.amount > 0);
-    chart.hidden = visibleCategories.length === 0;
-    chartMessage.textContent = visibleCategories.length === 0
-        ? "No expenses for this period."
-        : "";
-    chart.setAttribute(
-        "aria-label",
-        visibleCategories.length === 0
-            ? "No expense data for the selected period"
-            : `Expense distribution for ${periodLabelValue}`
-    );
-
-    if (visibleCategories.length === 0) {
-        return;
-    }
-
-    const centerX = chart.width / 2;
-    const centerY = chart.height / 2;
-    const radius = 112;
-    const innerRadius = 68;
-    let startAngle = -Math.PI / 2;
-
-    visibleCategories.forEach(category => {
-        const sliceAngle = (category.amount / totalExpensesValue) * Math.PI * 2;
-        context.beginPath();
-        context.arc(centerX, centerY, radius, startAngle, startAngle + sliceAngle);
-        context.arc(
-            centerX,
-            centerY,
-            innerRadius,
-            startAngle + sliceAngle,
-            startAngle,
-            true
-        );
-        context.closePath();
-        context.fillStyle = category.color;
-        context.fill();
-        startAngle += sliceAngle;
-    });
-
-    context.fillStyle = "#f1f5f9";
-    context.font = "600 18px Inter, sans-serif";
-    context.textAlign = "center";
-    context.textBaseline = "middle";
-    context.fillText(formatCurrency(totalExpensesValue), centerX, centerY);
 }
 
 export function initializeExpenseCategoryReport(initialMonth, onMonthChange) {
@@ -197,6 +184,50 @@ function formatCategoryHighlight(category) {
     return `${category.name} - ${formatCurrency(category.amount)}`;
 }
 
+function formatTransactionCount(count) {
+    return `${count} transaction${count === 1 ? "" : "s"}`;
+}
+
+function formatNamedInsight(item, valueFormatter) {
+    if (!item) {
+        return "No data";
+    }
+
+    return `${item.name} - ${valueFormatter(item)}`;
+}
+
+function appendTableRow(tableBody, values, options = {}) {
+    const row = document.createElement("tr");
+    values.forEach((value, index) => {
+        const cell = document.createElement("td");
+        if (index === 0 && options.color) {
+            const swatch = document.createElement("span");
+            swatch.className = "expense-category-swatch";
+            swatch.style.backgroundColor = options.color;
+            swatch.setAttribute("aria-hidden", "true");
+            cell.append(swatch, value);
+        } else {
+            cell.textContent = value;
+        }
+        row.appendChild(cell);
+    });
+    tableBody.appendChild(row);
+}
+
+function renderNamedTable(tableBody, items, columns, emptyMessage) {
+    tableBody.replaceChildren();
+
+    if (items.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = columns;
+        cell.className = "expense-category-empty";
+        cell.textContent = emptyMessage;
+        row.appendChild(cell);
+        tableBody.appendChild(row);
+    }
+}
+
 export function displayExpenseCategoryReport(report, period) {
     const periodLabelValue = typeof period === "string"
         ? formatMonth(period)
@@ -220,6 +251,29 @@ export function displayExpenseCategoryReport(report, period) {
     uncategorizedExpenses.textContent = formatCurrency(
         report.uncategorizedExpenses
     );
+    highestExpenseAccount.textContent = formatNamedInsight(
+        report.insights.highestExpenseAccount,
+        account => formatCurrency(account.expenses)
+    );
+    mostFrequentPaymentMethod.textContent = formatNamedInsight(
+        report.insights.mostFrequentPaymentMethod,
+        paymentMethod => formatTransactionCount(
+            paymentMethod.transactionCount
+        )
+    );
+    mostFrequentLabel.textContent = formatNamedInsight(
+        report.insights.mostFrequentLabel,
+        label => formatTransactionCount(label.transactionCount)
+    );
+    highestTransactionVolumeAccount.textContent = formatNamedInsight(
+        report.insights.highestTransactionVolumeAccount,
+        account => formatTransactionCount(account.transactionCount)
+    );
+    averageSpendingPerAccount.textContent =
+        report.insights.averageSpendingPerAccount === null
+            ? "No data"
+            : formatCurrency(report.insights.averageSpendingPerAccount);
+
     categoryTableBody.replaceChildren();
 
     const categoriesWithExpenses = report.categories.filter(
@@ -263,5 +317,110 @@ export function displayExpenseCategoryReport(report, period) {
         categoryTableBody.appendChild(row);
     });
 
-    drawChart(report.categories, report.totalExpenses, periodLabelValue);
+    drawDistributionChart(
+        chart,
+        chartMessage,
+        report.categories,
+        "amount",
+        report.totalExpenses,
+        `Expense distribution by category for ${periodLabelValue}`,
+        formatCurrency
+    );
+
+    accountTableBody.replaceChildren();
+    renderNamedTable(
+        accountTableBody,
+        report.accounts,
+        6,
+        "No accounts for this period."
+    );
+    report.accounts.forEach(account => {
+        appendTableRow(
+            accountTableBody,
+            [
+                account.name,
+                formatCurrency(account.income),
+                formatCurrency(account.expenses),
+                formatCurrency(account.balance),
+                account.transactionCount,
+                formatPercentage(account.expensePercentage)
+            ],
+            { color: account.color }
+        );
+    });
+    drawDistributionChart(
+        accountChart,
+        accountChartMessage,
+        report.accounts,
+        "expenses",
+        report.totalExpenses,
+        `Expense distribution by account for ${periodLabelValue}`,
+        formatCurrency
+    );
+    drawAccountComparisonChart(
+        accountComparisonChart,
+        accountComparisonChartMessage,
+        report.accounts,
+        `Income and expenses by account for ${periodLabelValue}`
+    );
+
+    labelTableBody.replaceChildren();
+    renderNamedTable(
+        labelTableBody,
+        report.labels,
+        5,
+        "No labels for this period."
+    );
+    report.labels.forEach(label => {
+        appendTableRow(
+            labelTableBody,
+            [
+                label.name,
+                formatCurrency(label.expenses),
+                label.transactionCount,
+                formatCurrency(label.averageExpense),
+                formatPercentage(label.expensePercentage)
+            ],
+            { color: label.color }
+        );
+    });
+    const labelAssociationTotal = report.labels.reduce(
+        (total, label) => total + label.expenses,
+        0
+    );
+    drawDistributionChart(
+        labelChart,
+        labelChartMessage,
+        report.labels,
+        "expenses",
+        labelAssociationTotal,
+        `Expense associations by label for ${periodLabelValue}`,
+        formatCurrency
+    );
+
+    paymentMethodTableBody.replaceChildren();
+    renderNamedTable(
+        paymentMethodTableBody,
+        report.paymentMethods,
+        5,
+        "No payment methods for this period."
+    );
+    report.paymentMethods.forEach(paymentMethod => {
+        appendTableRow(paymentMethodTableBody, [
+            paymentMethod.name,
+            formatCurrency(paymentMethod.expenses),
+            formatCurrency(paymentMethod.income),
+            paymentMethod.transactionCount,
+            formatCurrency(paymentMethod.averageTransactionValue)
+        ]);
+    });
+    drawDistributionChart(
+        paymentMethodChart,
+        paymentMethodChartMessage,
+        report.paymentMethods,
+        "expenses",
+        report.totalExpenses,
+        `Expense distribution by payment method for ${periodLabelValue}`,
+        formatCurrency
+    );
 }
