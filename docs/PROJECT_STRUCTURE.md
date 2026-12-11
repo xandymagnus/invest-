@@ -39,7 +39,7 @@ invest-/
 │   │       └── utils/{currency.js,date.js,validation.js}
 │   └── package.json
 ├── tests/frontend/
-│   ├── models/{accountModel.test.js,balanceModel.test.js,categoryModel.test.js,labelModel.test.js,transactionModel.test.js}
+│   ├── models/{accountModel.test.js,balanceModel.test.js,categoryModel.test.js,historicalReportModel.test.js,labelModel.test.js,transactionModel.test.js}
 │   ├── services/storageService.test.js
 │   ├── utils/date.test.js
 │   └── views/{formView.test.js,summaryView.test.js,transactionView.test.js}
@@ -66,7 +66,7 @@ The brace notation groups files or directories with the same parent. A listed pa
 - `frontend/public/index.html`: dashboard page and JavaScript entry reference.
 - `frontend/public/pages/accounts.html`, `categories.html`, and `labels.html`: dedicated management pages.
 - `frontend/public/pages/management.html`: combined category, account, and label manager.
-- `frontend/public/pages/expensesByCategory.html`: period-based category, account, label, and payment-method analytics page.
+- `frontend/public/pages/expensesByCategory.html`: period-based category, account, label, payment-method, historical trend, and period-comparison analytics page.
 - `frontend/public/assets/`: favicon and image assets.
 - `frontend/src/app/main.js`: active dashboard entry module; it initializes the transaction controller.
 - `appInitializer.js` and `router.js`: empty placeholders.
@@ -78,7 +78,7 @@ The transactions feature contains the implemented controller, models, and views.
 The transactions feature contains implemented controllers, models, views, and browser persistence integration. Accounts, categories, and labels contain implemented controllers, models, and views. The management controller initializes those three managers on the combined page. Reports aggregate category, account, label, and payment-method data for the shared reporting period. Dashboard and search remain scaffolding.
 >>>>>>> docs/comments
 =======
-The transactions feature contains implemented controllers, models, views, and browser persistence integration. Accounts, categories, and labels contain implemented controllers, models, and views. The management controller initializes those three managers on the combined page. Dashboard, reports, and search remain scaffolding.
+The transactions feature contains implemented controllers, models, views, and browser persistence integration. Accounts, categories, and labels contain implemented controllers, models, and views. The management controller initializes those three managers on the combined page. Reports calculate period summaries, historical monthly trends, comparisons, and category changes. Dashboard and search remain scaffolding.
 >>>>>>> docs/comments
 
 Shared CSS files are implemented under `frontend/src/shared/styles/`. `shared/utils/date.js` is implemented; `currency.js` and `validation.js` are empty. `apiService.js` and the transaction feature service are empty; `storageService.js` persists transactions, categories, accounts, and labels in browser `localStorage`.
