@@ -21,6 +21,9 @@ Invest+ is a personal-finance project with a browser-based dashboard and an emer
 - Persist labels and transaction label associations in browser `localStorage`.
 - Calculate the global balance from transactions and each account balance from its initial balance and linked transactions.
 - View expense statistics by category for a selected month or custom date range, including income, balance, transaction counts, category percentages, highlights, and an uncategorized total.
+- View period-based analytics by category, account, label, and payment method, including totals, transaction counts, averages, percentages, charts, and reliable highlights.
+- Use account initial balances plus selected-period activity when calculating report account balances; show unassigned accounts, unlabeled expenses, and unspecified payment methods explicitly.
+- Interpret label totals as non-exclusive because a transaction with multiple labels contributes to each associated label.
 - Use a responsive dark interface with shared CSS variables.
 
 Transactions, categories, accounts, and labels are stored in the current browser's `localStorage`; balances are recalculated when the application loads. The global balance does not include account initial balances.
