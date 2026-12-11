@@ -67,6 +67,14 @@ import {
     confirmTransactionDeletion,
 } from "../views/transactionView.js";
 import { displayBalance } from "../views/summaryView.js";
+import {
+    initializeMonthlyOverview,
+    displayMonthlyOverview
+} from "../views/monthlyOverviewView.js";
+import {
+    calculateMonthlyOverview,
+    getCurrentMonth
+} from "../models/monthlyOverviewModel.js";
 import { filterTransactions } from "../../search/models/transactionFilterModel.js";
 import { initializeSearchController } from "../../search/controllers/searchController.js";
 
@@ -128,6 +136,20 @@ export function initializeTransactionController() {
     }
 
     displayBalance(calculate(transactions));
+    let selectedMonth = getCurrentMonth();
+    initializeMonthlyOverview(selectedMonth, month => {
+        selectedMonth = month;
+        displayMonthlyOverview(
+            calculateMonthlyOverview(transactions, month),
+            month
+        );
+    });
+    const renderMonthlyOverview = () => {
+        displayMonthlyOverview(
+            calculateMonthlyOverview(transactions, selectedMonth),
+            selectedMonth
+        );
+    };
     let transactionFilters = {};
     const renderTransactionList = (visibleTransactions = filterTransactions(
         transactions,
@@ -232,6 +254,7 @@ export function initializeTransactionController() {
             }
 
             displayBalance(calculate(transactions));
+            renderMonthlyOverview();
             returnToAddButton();
         }));
 
@@ -282,6 +305,7 @@ export function initializeTransactionController() {
             renderTransactionList();
             saveTransactions(transactions);
             displayBalance(calculate(transactions));
+            renderMonthlyOverview();
             return;
         }
 
@@ -368,6 +392,7 @@ export function initializeTransactionController() {
         renderTransactionList();
         saveTransactions(transactions);
         displayBalance(calculate(transactions));
+        renderMonthlyOverview();
         editDialog.close();
     });
 
