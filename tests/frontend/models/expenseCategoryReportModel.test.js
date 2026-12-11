@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { calculateExpensesByCategory } from "../../../frontend/src/features/reports/models/expenseCategoryReportModel.js";
+import {
+    calculateExpenseReport,
+    calculateExpensesByCategory
+} from "../../../frontend/src/features/reports/models/expenseCategoryReportModel.js";
 
 const categories = [
     { id: "food", name: "Food", color: "#10b981" },
@@ -123,4 +126,231 @@ test("calculates a custom inclusive date range without changing source data", ()
     assert.equal(report.highestExpenseCategory.name, "Food");
     assert.equal(report.lowestExpenseCategory.name, "Uncategorized");
     assert.deepEqual(transactions, originalTransactions);
+});
+
+test("groups period transactions by account, label, and payment method", () => {
+    const accounts = [
+        { id: "checking", name: "Checking", initialBalance: 1000, color: "#19c98b" },
+        { id: "savings", name: "Savings", initialBalance: 200, color: "#3b82f6" }
+    ];
+    const labels = [
+        { id: "essential", name: "Essential", color: "#ef4444" },
+        { id: "flexible", name: "Flexible", color: "#f59e0b" }
+    ];
+    const transactions = [
+        {
+            type: "income",
+            date: "2026-12-01",
+            value: 300,
+            accountId: "checking",
+            paymentMethod: "pix"
+        },
+        {
+            type: "expense",
+            date: "2026-12-02",
+            value: 100,
+            accountId: "checking",
+            labelIds: ["essential", "flexible"],
+            paymentMethod: "credit_card"
+        },
+        {
+            type: "expense",
+            date: "2026-12-03",
+            value: 50,
+            accountId: "savings",
+            labelIds: ["essential"],
+            paymentMethod: "debit_card"
+        },
+        {
+            type: "expense",
+            date: "2026-12-04",
+            value: 25,
+            accountId: null,
+            labelIds: ["deleted-label"],
+            paymentMethod: null
+        },
+        {
+            type: "income",
+            date: "2026-12-05",
+            value: 50,
+            accountId: null,
+            paymentMethod: "pix"
+        },
+        {
+            type: "expense",
+            date: "2026-11-30",
+            value: 999,
+            accountId: "checking",
+            labelIds: ["essential"],
+            paymentMethod: "cash"
+        }
+    ];
+
+    const report = calculateExpenseReport(
+        transactions,
+        [],
+        accounts,
+        labels,
+        "2026-12"
+    );
+
+    assert.equal(report.totalExpenses, 175);
+    assert.equal(report.income, 350);
+    assert.equal(report.transactionCount, 5);
+    assert.deepEqual(
+        report.accounts.map(account => ({
+            name: account.name,
+            income: account.income,
+            expenses: account.expenses,
+            balance: account.balance,
+            transactionCount: account.transactionCount,
+            expensePercentage: account.expensePercentage
+        })),
+        [
+            {
+                name: "Checking",
+                income: 300,
+                expenses: 100,
+                balance: 1200,
+                transactionCount: 2,
+                expensePercentage: 100 / 175 * 100
+            },
+            {
+                name: "Savings",
+                income: 0,
+                expenses: 50,
+                balance: 150,
+                transactionCount: 1,
+                expensePercentage: 50 / 175 * 100
+            },
+            {
+                name: "Unassigned",
+                income: 50,
+                expenses: 25,
+                balance: 25,
+                transactionCount: 2,
+                expensePercentage: 25 / 175 * 100
+            }
+        ]
+    );
+    assert.deepEqual(
+        report.labels.map(label => ({
+            name: label.name,
+            expenses: label.expenses,
+            transactionCount: label.transactionCount,
+            averageExpense: label.averageExpense,
+            expensePercentage: label.expensePercentage
+        })),
+        [
+            {
+                name: "Essential",
+                expenses: 150,
+                transactionCount: 2,
+                averageExpense: 75,
+                expensePercentage: 150 / 175 * 100
+            },
+            {
+                name: "Flexible",
+                expenses: 100,
+                transactionCount: 1,
+                averageExpense: 100,
+                expensePercentage: 100 / 175 * 100
+            },
+            {
+                name: "Unlabeled",
+                expenses: 25,
+                transactionCount: 1,
+                averageExpense: 25,
+                expensePercentage: 25 / 175 * 100
+            }
+        ]
+    );
+    assert.equal(
+        report.labels.reduce((total, label) => total + label.expenses, 0),
+        275
+    );
+    assert.deepEqual(
+        report.paymentMethods
+            .filter(paymentMethod => paymentMethod.transactionCount > 0)
+            .map(paymentMethod => ({
+                name: paymentMethod.name,
+                income: paymentMethod.income,
+                expenses: paymentMethod.expenses,
+                transactionCount: paymentMethod.transactionCount,
+                averageTransactionValue:
+                    paymentMethod.averageTransactionValue,
+                expensePercentage: paymentMethod.expensePercentage
+            })),
+        [
+            {
+                name: "Debit card",
+                income: 0,
+                expenses: 50,
+                transactionCount: 1,
+                averageTransactionValue: 50,
+                expensePercentage: 50 / 175 * 100
+            },
+            {
+                name: "Credit card",
+                income: 0,
+                expenses: 100,
+                transactionCount: 1,
+                averageTransactionValue: 100,
+                expensePercentage: 100 / 175 * 100
+            },
+            {
+                name: "Pix",
+                income: 350,
+                expenses: 0,
+                transactionCount: 2,
+                averageTransactionValue: 175,
+                expensePercentage: 0
+            },
+            {
+                name: "Unspecified",
+                income: 0,
+                expenses: 25,
+                transactionCount: 1,
+                averageTransactionValue: 25,
+                expensePercentage: 25 / 175 * 100
+            }
+        ]
+    );
+    assert.equal(report.insights.highestExpenseAccount.name, "Checking");
+    assert.equal(
+        report.insights.highestTransactionVolumeAccount.name,
+        "Checking"
+    );
+    assert.equal(report.insights.mostFrequentLabel.name, "Essential");
+    assert.equal(
+        report.insights.mostFrequentPaymentMethod.name,
+        "Pix"
+    );
+    assert.equal(report.insights.averageSpendingPerAccount, 75);
+});
+
+test("handles empty analytics and avoids duplicate label attribution", () => {
+    const report = calculateExpenseReport(
+        [{
+            type: "expense",
+            date: "2026-12-01",
+            value: 40,
+            accountId: "deleted",
+            labelIds: ["essential", "essential"],
+            paymentMethod: "unknown"
+        }],
+        [],
+        [],
+        [{ id: "essential", name: "Essential", color: "#ef4444" }],
+        "2026-12"
+    );
+
+    assert.equal(report.accounts.at(-1).name, "Unassigned");
+    assert.equal(report.accounts.at(-1).transactionCount, 1);
+    assert.equal(report.labels[0].expenses, 40);
+    assert.equal(report.labels[0].transactionCount, 1);
+    assert.equal(report.paymentMethods.at(-1).name, "Unspecified");
+    assert.equal(report.insights.highestExpenseAccount, null);
+    assert.equal(report.insights.highestTransactionVolumeAccount, null);
+    assert.equal(report.insights.averageSpendingPerAccount, null);
 });
