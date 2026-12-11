@@ -5,7 +5,8 @@ import {
 import { normalizeTransactionDate } from "../../transactions/models/transactionModel.js";
 import {
     drawAccountComparisonChart,
-    drawDistributionChart
+    drawDistributionChart,
+    drawHistoricalTrendChart
 } from "./expenseChartView.js";
 
 const monthInput = document.getElementById("expense-report-month");
@@ -67,6 +68,73 @@ const highestTransactionVolumeAccount = document.getElementById(
 const averageSpendingPerAccount = document.getElementById(
     "expense-report-average-account-spending"
 );
+const comparisonModeSelect = document.getElementById(
+    "expense-comparison-mode"
+);
+const comparisonCustomControls = document.getElementById(
+    "expense-comparison-custom-controls"
+);
+const comparisonStartDateInput = document.getElementById(
+    "expense-comparison-start-date"
+);
+const comparisonEndDateInput = document.getElementById(
+    "expense-comparison-end-date"
+);
+const applyComparisonRangeButton = document.getElementById(
+    "apply-expense-comparison-range"
+);
+const comparisonError = document.getElementById(
+    "expense-comparison-period-error"
+);
+const comparisonPeriodLabel = document.getElementById(
+    "expense-comparison-period"
+);
+const expenseDifference = document.getElementById(
+    "expense-comparison-expense-difference"
+);
+const expensePercentageChange = document.getElementById(
+    "expense-comparison-expense-percentage"
+);
+const incomeDifference = document.getElementById(
+    "expense-comparison-income-difference"
+);
+const incomePercentageChange = document.getElementById(
+    "expense-comparison-income-percentage"
+);
+const balanceDifference = document.getElementById(
+    "expense-comparison-balance-difference"
+);
+const historicalChart = document.getElementById("expense-historical-chart");
+const historicalChartMessage = document.getElementById(
+    "expense-historical-chart-message"
+);
+const monthlyTrendTableBody = document.getElementById(
+    "expense-monthly-trend-table-body"
+);
+const categoryTrendTableBody = document.getElementById(
+    "expense-category-trend-table-body"
+);
+const largestIncrease = document.getElementById(
+    "expense-largest-category-increase"
+);
+const largestReduction = document.getElementById(
+    "expense-largest-category-reduction"
+);
+const highestSpendingMonth = document.getElementById(
+    "expense-highest-spending-month"
+);
+const lowestSpendingMonth = document.getElementById(
+    "expense-lowest-spending-month"
+);
+const averageMonthlyExpenses = document.getElementById(
+    "expense-average-monthly-expenses"
+);
+const averageMonthlyIncome = document.getElementById(
+    "expense-average-monthly-income"
+);
+const highestTransactionMonth = document.getElementById(
+    "expense-highest-transaction-month"
+);
 
 function formatMonth(month) {
     const date = new Date(`${month}-01T00:00:00Z`);
@@ -83,6 +151,19 @@ function formatCurrency(value) {
 
 function formatPercentage(value) {
     return `${value.toFixed(1)}%`;
+}
+
+function formatOptionalPercentage(value) {
+    return value === null ? "Unavailable" : `${value >= 0 ? "+" : ""}${value.toFixed(1)}%`;
+}
+
+function formatDifference(value) {
+    if (value === 0) {
+        return "No change";
+    }
+
+    const direction = value > 0 ? "Increase" : "Decrease";
+    return `${direction} of ${formatCurrency(Math.abs(value))}`;
 }
 
 function formatDateRange(period) {
@@ -103,6 +184,30 @@ function formatDateRange(period) {
         : `${dateFormatter.format(start)} - ${dateFormatter.format(end)}`;
 }
 
+function formatPeriod(period) {
+    return typeof period === "string"
+        ? formatMonth(period)
+        : formatDateRange(period);
+}
+
+function formatMonthInsight(month) {
+    if (!month) {
+        return "Not enough history";
+    }
+
+    return `${formatMonth(month.month)} - ${formatCurrency(month.expenses)}`;
+}
+
+function formatTransactionMonthInsight(month) {
+    if (!month) {
+        return "Not enough history";
+    }
+
+    return `${formatMonth(month.month)} - ${formatTransactionCount(
+        month.transactionCount
+    )}`;
+}
+
 function getMonthRange(month) {
     const [year, monthNumber] = month.split("-").map(Number);
     const lastDay = new Date(Date.UTC(year, monthNumber, 0)).getUTCDate();
@@ -112,8 +217,115 @@ function getMonthRange(month) {
     };
 }
 
+function shiftDateByDays(date, offset) {
+    const normalizedDate = normalizeTransactionDate(date);
+    if (!normalizedDate) {
+        return null;
+    }
+
+    const [year, month, day] = normalizedDate.split("-").map(Number);
+    const shiftedDate = new Date(Date.UTC(year, month - 1, day + offset));
+    return `${shiftedDate.getUTCFullYear()}-${String(
+        shiftedDate.getUTCMonth() + 1
+    ).padStart(2, "0")}-${String(
+        shiftedDate.getUTCDate()
+    ).padStart(2, "0")}`;
+}
+
+function shiftPeriodByYears(period, offset) {
+    const shiftDate = date => {
+        const [year, month, day] = date.split("-").map(Number);
+        const shiftedDate = new Date(0);
+        shiftedDate.setUTCHours(0, 0, 0, 0);
+        shiftedDate.setUTCFullYear(year + offset, month - 1, 1);
+        const lastDay = new Date(
+            Date.UTC(
+                shiftedDate.getUTCFullYear(),
+                shiftedDate.getUTCMonth() + 1,
+                0
+            )
+        ).getUTCDate();
+        return `${shiftedDate.getUTCFullYear()}-${String(
+            shiftedDate.getUTCMonth() + 1
+        ).padStart(2, "0")}-${String(Math.min(day, lastDay)).padStart(2, "0")}`;
+    };
+
+    return {
+        startDate: shiftDate(period.startDate),
+        endDate: shiftDate(period.endDate)
+    };
+}
+
+function normalizePeriod(period) {
+    if (typeof period === "string") {
+        const month = normalizeMonth(period);
+        return month ? getMonthRange(month) : null;
+    }
+
+    if (!period || typeof period !== "object") {
+        return null;
+    }
+
+    const startDate = normalizeTransactionDate(period.startDate);
+    const endDate = normalizeTransactionDate(period.endDate);
+    return startDate && endDate && startDate <= endDate
+        ? { startDate, endDate }
+        : null;
+}
+
+function getPreviousPeriod(period) {
+    const normalizedPeriod = normalizePeriod(period);
+    if (!normalizedPeriod) {
+        return null;
+    }
+
+    if (typeof period === "string") {
+        const previousMonth = shiftMonth(period, -1);
+        return previousMonth ? getMonthRange(previousMonth) : null;
+    }
+
+    const start = new Date(`${normalizedPeriod.startDate}T00:00:00Z`);
+    const end = new Date(`${normalizedPeriod.endDate}T00:00:00Z`);
+    const durationDays = Math.round((end - start) / 86400000);
+    const previousEnd = shiftDateByDays(normalizedPeriod.startDate, -1);
+    const previousStart = shiftDateByDays(previousEnd, -durationDays);
+    return {
+        startDate: previousStart,
+        endDate: previousEnd
+    };
+}
+
+function getComparisonPeriod(period, mode, customPeriod) {
+    if (mode === "custom") {
+        return normalizePeriod(customPeriod);
+    }
+
+    if (mode === "year") {
+        const normalizedPeriod = normalizePeriod(period);
+        return normalizedPeriod
+            ? shiftPeriodByYears(normalizedPeriod, -1)
+            : null;
+    }
+
+    return getPreviousPeriod(period);
+}
+
 export function initializeExpenseCategoryReport(initialMonth, onMonthChange) {
     let selectedMonth = normalizeMonth(initialMonth);
+    let selectedPeriod = selectedMonth;
+    let comparisonMode = "previous";
+    let customComparisonPeriod = getPreviousPeriod(selectedMonth);
+
+    const emitPeriodChange = () => {
+        onMonthChange(
+            selectedPeriod,
+            getComparisonPeriod(
+                selectedPeriod,
+                comparisonMode,
+                customComparisonPeriod
+            )
+        );
+    };
 
     const selectMonth = month => {
         const normalizedMonth = normalizeMonth(month);
@@ -123,8 +335,9 @@ export function initializeExpenseCategoryReport(initialMonth, onMonthChange) {
         }
 
         selectedMonth = normalizedMonth;
+        selectedPeriod = normalizedMonth;
         monthInput.value = selectedMonth;
-        onMonthChange(selectedMonth);
+        emitPeriodChange();
     };
 
     const selectMode = mode => {
@@ -141,7 +354,8 @@ export function initializeExpenseCategoryReport(initialMonth, onMonthChange) {
         const customPeriod = getMonthRange(selectedMonth);
         startDateInput.value = customPeriod.startDate;
         endDateInput.value = customPeriod.endDate;
-        onMonthChange(customPeriod);
+        selectedPeriod = customPeriod;
+        emitPeriodChange();
     };
 
     const applyCustomRange = () => {
@@ -153,12 +367,50 @@ export function initializeExpenseCategoryReport(initialMonth, onMonthChange) {
         }
 
         periodError.textContent = "";
-        onMonthChange({ startDate, endDate });
+        selectedPeriod = { startDate, endDate };
+        emitPeriodChange();
+    };
+
+    const selectComparisonMode = mode => {
+        comparisonMode = mode;
+        comparisonCustomControls.classList.toggle(
+            "hidden",
+            mode !== "custom"
+        );
+        comparisonError.textContent = "";
+
+        if (mode === "custom") {
+            const period = normalizePeriod(customComparisonPeriod);
+            comparisonStartDateInput.value = period.startDate;
+            comparisonEndDateInput.value = period.endDate;
+        }
+
+        emitPeriodChange();
+    };
+
+    const applyComparisonRange = () => {
+        const startDate = normalizeTransactionDate(
+            comparisonStartDateInput.value
+        );
+        const endDate = normalizeTransactionDate(
+            comparisonEndDateInput.value
+        );
+        if (!startDate || !endDate || startDate > endDate) {
+            comparisonError.textContent =
+                "Choose a valid comparison start and end date.";
+            return;
+        }
+
+        customComparisonPeriod = { startDate, endDate };
+        comparisonError.textContent = "";
+        emitPeriodChange();
     };
 
     monthInput.value = selectedMonth;
     startDateInput.value = getMonthRange(selectedMonth).startDate;
     endDateInput.value = getMonthRange(selectedMonth).endDate;
+    comparisonStartDateInput.value = customComparisonPeriod.startDate;
+    comparisonEndDateInput.value = customComparisonPeriod.endDate;
     monthInput.addEventListener("change", () => {
         selectMonth(monthInput.value);
     });
@@ -172,8 +424,15 @@ export function initializeExpenseCategoryReport(initialMonth, onMonthChange) {
         selectMode(periodModeSelect.value);
     });
     applyRangeButton.addEventListener("click", applyCustomRange);
+    comparisonModeSelect.addEventListener("change", () => {
+        selectComparisonMode(comparisonModeSelect.value);
+    });
+    applyComparisonRangeButton.addEventListener(
+        "click",
+        applyComparisonRange
+    );
 
-    onMonthChange(selectedMonth);
+    emitPeriodChange();
 }
 
 function formatCategoryHighlight(category) {
@@ -228,10 +487,12 @@ function renderNamedTable(tableBody, items, columns, emptyMessage) {
     }
 }
 
-export function displayExpenseCategoryReport(report, period) {
-    const periodLabelValue = typeof period === "string"
-        ? formatMonth(period)
-        : formatDateRange(period);
+export function displayExpenseCategoryReport(
+    report,
+    period,
+    historicalReport
+) {
+    const periodLabelValue = formatPeriod(period);
 
     periodLabel.textContent = periodLabelValue;
     income.textContent = formatCurrency(report.income);
@@ -422,5 +683,103 @@ export function displayExpenseCategoryReport(report, period) {
         report.totalExpenses,
         `Expense distribution by payment method for ${periodLabelValue}`,
         formatCurrency
+    );
+
+    const comparison = historicalReport.comparison;
+    comparisonPeriodLabel.textContent = comparison
+        ? `${formatPeriod(period)} vs ${formatPeriod(comparison.period)}`
+        : "No comparison period";
+    expenseDifference.textContent = comparison
+        ? formatDifference(comparison.expenseDifference)
+        : "Unavailable";
+    expensePercentageChange.textContent = comparison
+        ? formatOptionalPercentage(comparison.expensePercentageChange)
+        : "Unavailable";
+    incomeDifference.textContent = comparison
+        ? formatDifference(comparison.incomeDifference)
+        : "Unavailable";
+    incomePercentageChange.textContent = comparison
+        ? formatOptionalPercentage(comparison.incomePercentageChange)
+        : "Unavailable";
+    balanceDifference.textContent = comparison
+        ? formatDifference(comparison.balanceDifference)
+        : "Unavailable";
+
+    drawHistoricalTrendChart(
+        historicalChart,
+        historicalChartMessage,
+        historicalReport.monthly,
+        `Monthly income and expenses for ${formatPeriod(period)} and preceding history`
+    );
+
+    monthlyTrendTableBody.replaceChildren();
+    historicalReport.monthly.forEach(item => {
+        appendTableRow(monthlyTrendTableBody, [
+            formatMonth(item.month),
+            formatCurrency(item.income),
+            formatCurrency(item.expenses),
+            formatCurrency(item.balance),
+            item.transactionCount
+        ]);
+    });
+
+    const visibleCategoryTrends = historicalReport.categoryTrends
+        .filter(category =>
+            category.expenses > 0 || category.previousExpenses > 0
+        )
+        .sort((first, second) => second.change - first.change);
+    categoryTrendTableBody.replaceChildren();
+    if (visibleCategoryTrends.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 5;
+        cell.className = "expense-category-empty";
+        cell.textContent = "No category spending for these periods.";
+        row.appendChild(cell);
+        categoryTrendTableBody.appendChild(row);
+    }
+    visibleCategoryTrends.forEach(category => {
+        appendTableRow(
+            categoryTrendTableBody,
+            [
+                category.name,
+                formatCurrency(category.expenses),
+                formatCurrency(category.previousExpenses),
+                formatDifference(category.change),
+                formatCurrency(category.averageMonthlyExpenses)
+            ],
+            { color: category.color }
+        );
+    });
+
+    largestIncrease.textContent = historicalReport.largestIncreases.length === 0
+        ? "No increases"
+        : `${historicalReport.largestIncreases[0].name} - ${formatDifference(
+            historicalReport.largestIncreases[0].change
+        )}`;
+    largestReduction.textContent =
+        historicalReport.largestReductions.length === 0
+            ? "No reductions"
+            : `${historicalReport.largestReductions[0].name} - ${formatDifference(
+                historicalReport.largestReductions[0].change
+            )}`;
+    highestSpendingMonth.textContent = formatMonthInsight(
+        historicalReport.insights.highestSpendingMonth
+    );
+    lowestSpendingMonth.textContent = formatMonthInsight(
+        historicalReport.insights.lowestSpendingMonth
+    );
+    averageMonthlyExpenses.textContent =
+        historicalReport.insights.averageMonthlyExpenses === null
+            ? "Not enough history"
+            : formatCurrency(
+                historicalReport.insights.averageMonthlyExpenses
+            );
+    averageMonthlyIncome.textContent =
+        historicalReport.insights.averageMonthlyIncome === null
+            ? "Not enough history"
+            : formatCurrency(historicalReport.insights.averageMonthlyIncome);
+    highestTransactionMonth.textContent = formatTransactionMonthInsight(
+        historicalReport.insights.highestTransactionMonth
     );
 }
