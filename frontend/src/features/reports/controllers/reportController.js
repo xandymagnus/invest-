@@ -1,4 +1,5 @@
 import { calculateExpenseReport } from "../models/expenseCategoryReportModel.js";
+import { calculateHistoricalReport } from "../models/historicalReportModel.js";
 import {
     displayExpenseCategoryReport,
     initializeExpenseCategoryReport
@@ -17,7 +18,7 @@ export function initializeReportController() {
     const accounts = loadAccounts();
     const labels = loadLabels();
 
-    initializeExpenseCategoryReport(getCurrentMonth(), period => {
+    initializeExpenseCategoryReport(getCurrentMonth(), (period, comparisonPeriod) => {
         displayExpenseCategoryReport(
             calculateExpenseReport(
                 transactions,
@@ -26,7 +27,13 @@ export function initializeReportController() {
                 labels,
                 period
             ),
-            period
+            period,
+            calculateHistoricalReport(
+                transactions,
+                categories,
+                period,
+                comparisonPeriod
+            )
         );
     });
 }
