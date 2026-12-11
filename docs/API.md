@@ -25,9 +25,15 @@ The active transaction flow uses local JavaScript modules directly; it does not 
 
 ```javascript
 {
+    id: "unique-identifier",
     type: "income",
-    date: "12/5/2026",
-    value: 150
+    date: "2026-12-05",
+    value: 150,
+    description: "Supermarket purchase",
+    paymentMethod: "credit_card",
+    categoryId: "category-id",
+    accountId: "account-id",
+    labelIds: ["label-id"]
 }
 ```
 
