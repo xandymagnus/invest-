@@ -15,6 +15,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 - Added a combined management page for categories, accounts, and labels.
 - Added a local-storage service and frontend API, routing, initializer, and shared utility placeholders.
 - Added a transaction editing dialog with amount validation and balance recalculation.
+- Added historical monthly income, expense, balance, and transaction trends with period comparisons and category spending changes.
 
 ### Changed
 - Replaced the transaction list with a table-based layout.
