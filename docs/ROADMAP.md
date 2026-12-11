@@ -9,11 +9,12 @@ This roadmap distinguishes working functionality from folders and empty files th
 - [x] Add income and expense transactions.
 - [x] Validate transaction amounts.
 - [x] Calculate the in-session balance.
-- [x] Render transaction rows and edit an amount.
-- [ ] Add transaction deletion and identifiers.
-- [ ] Improve transaction data validation and error handling.
-- [ ] Add transaction descriptions.
-- [ ] Persist transactions across page reloads.
+- [x] Render transaction rows and edit or delete transactions.
+- [x] Add transaction identifiers and validation.
+- [x] Add transaction descriptions and payment methods.
+- [x] Persist transactions across page reloads.
+- [x] Add category, account, and label associations.
+- [x] Add account, category, and label management pages.
 
 ## Backend Foundation
 
@@ -28,20 +29,22 @@ This roadmap distinguishes working functionality from folders and empty files th
 
 ## Planned Product Features
 
-- [ ] Implement account, category, and label management.
+- [x] Implement account, category, and label management.
 - [ ] Implement search and transaction filtering.
 - [ ] Implement expense-by-category reports.
 - [ ] Implement monthly management and summaries.
-- [ ] Wire up the existing frontend feature placeholders and public pages.
+- [ ] Wire up the existing dashboard, report, and search placeholders.
 
 ## Quality and Delivery
 
-- [ ] Configure frontend and backend test runners.
-- [ ] Write and run automated tests.
+- [x] Configure the frontend test runner.
+- [x] Write and run model and storage-service tests.
+- [ ] Configure a backend test runner.
+- [ ] Add frontend view and utility tests.
 - [ ] Add linting/formatting configuration.
 - [ ] Document environment variables and deployment.
 - [ ] Review accessibility, security, and error handling.
 
 ## Current Status
 
-The transaction dashboard is the only implemented product functionality. Recent backend additions establish empty filenames and folders only; they do not yet make the backend, API, database, or related features runnable.
+The dashboard, transaction management, category management, account management, label management, and combined management page are implemented using browser storage. Reports, search, dashboard feature modules, backend services, API integration, database persistence, and authentication remain unimplemented.
