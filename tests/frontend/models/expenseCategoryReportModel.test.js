@@ -25,17 +25,28 @@ test("groups monthly expenses by category and calculates percentages", () => {
     );
 
     assert.equal(report.totalExpenses, 1000);
+    assert.equal(report.income, 5000);
+    assert.equal(report.balance, 4000);
+    assert.equal(report.transactionCount, 5);
+    assert.equal(report.incomeTransactionCount, 1);
+    assert.equal(report.expenseTransactionCount, 4);
+    assert.equal(report.averageExpense, 250);
+    assert.equal(report.highestExpense, 500);
+    assert.equal(report.highestExpenseCategory.name, "Food");
+    assert.equal(report.lowestExpenseCategory.name, "Entertainment");
+    assert.equal(report.uncategorizedExpenses, 150);
     assert.deepEqual(
         report.categories.map(category => ({
             name: category.name,
             amount: category.amount,
-            percentage: category.percentage
+            percentage: category.percentage,
+            transactionCount: category.transactionCount
         })),
         [
-            { name: "Food", amount: 500, percentage: 50 },
-            { name: "Transport", amount: 200, percentage: 20 },
-            { name: "Entertainment", amount: 150, percentage: 15 },
-            { name: "Uncategorized", amount: 150, percentage: 15 }
+            { name: "Food", amount: 500, percentage: 50, transactionCount: 1 },
+            { name: "Transport", amount: 200, percentage: 20, transactionCount: 1 },
+            { name: "Entertainment", amount: 150, percentage: 15, transactionCount: 1 },
+            { name: "Uncategorized", amount: 150, percentage: 15, transactionCount: 1 }
         ]
     );
 });
@@ -48,6 +59,10 @@ test("includes categories with no transactions and handles empty periods", () =>
     );
 
     assert.equal(report.totalExpenses, 0);
+    assert.equal(report.averageExpense, 0);
+    assert.equal(report.highestExpense, 0);
+    assert.equal(report.highestExpenseCategory, null);
+    assert.equal(report.lowestExpenseCategory, null);
     assert.deepEqual(
         report.categories.map(category => [
             category.name,
@@ -81,4 +96,31 @@ test("groups unknown category references as uncategorized without mutating input
     assert.equal(report.categories.at(-1).percentage, 100);
     assert.deepEqual(transactions, originalTransactions);
     assert.deepEqual(categories, originalCategories);
+});
+
+test("calculates a custom inclusive date range without changing source data", () => {
+    const transactions = [
+        { type: "income", date: "2026-12-01", value: 1000 },
+        { type: "expense", date: "2026-12-01", value: 100, categoryId: "food" },
+        { type: "expense", date: "2026-12-15", value: 50, categoryId: "transport" },
+        { type: "expense", date: "2026-12-16", value: 25, categoryId: null },
+        { type: "expense", date: "2026-12-17", value: 999, categoryId: "food" }
+    ];
+    const originalTransactions = structuredClone(transactions);
+
+    const report = calculateExpensesByCategory(
+        transactions,
+        categories,
+        { startDate: "2026-12-01", endDate: "2026-12-16" }
+    );
+
+    assert.equal(report.totalExpenses, 175);
+    assert.equal(report.income, 1000);
+    assert.equal(report.balance, 825);
+    assert.equal(report.transactionCount, 4);
+    assert.equal(report.averageExpense, 175 / 3);
+    assert.equal(report.highestExpense, 100);
+    assert.equal(report.highestExpenseCategory.name, "Food");
+    assert.equal(report.lowestExpenseCategory.name, "Uncategorized");
+    assert.deepEqual(transactions, originalTransactions);
 });
