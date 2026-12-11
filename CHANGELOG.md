@@ -9,8 +9,11 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 ### Added
 - Added empty Python backend scaffolding for application startup, configuration, security, database access, domain models, repositories, routers, and services.
 - Added backend test/dependency and environment-example placeholders.
-- Added frontend feature scaffolding for accounts, categories, dashboard, labels, reports, search, and transactions.
-- Added empty frontend API, storage, routing, initializer, and shared utility placeholders.
+- Added implemented account, category, and label management.
+- Added transaction category, account, and label associations.
+- Added transaction descriptions and payment methods.
+- Added a combined management page for categories, accounts, and labels.
+- Added a local-storage service and frontend API, routing, initializer, and shared utility placeholders.
 - Added a transaction editing dialog with amount validation and balance recalculation.
 
 ### Changed
@@ -22,10 +25,10 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 - Centralized reusable CSS properties in `variables.css`.
 - Updated stylesheet paths to point to `frontend/src/shared/styles/`.
 - Moved the current date utility to `frontend/src/shared/utils/date.js`.
-- Updated project documentation to describe the added backend structure as scaffolding, not functioning features.
+- Updated project documentation to distinguish implemented frontend features from backend and report/search scaffolding.
 
 ### Documentation
-- Updated README and technical documentation to match the current frontend structure.
+- Updated README and technical documentation to match the current frontend structure and test runner.
 - Documented the current in-memory-only data model and absence of an active backend.
 
 ## [0.1.0] - Unreleased
