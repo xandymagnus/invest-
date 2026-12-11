@@ -20,14 +20,14 @@ Invest+ is a personal-finance project with a browser-based dashboard and an emer
 - Calculate the global balance from transactions and each account balance from its initial balance and linked transactions.
 - Use a responsive dark interface with shared CSS variables.
 
-Transactions, categories, and accounts are stored in the current browser's `localStorage`; balances are recalculated when the application loads. The global balance does not include account initial balances.
+Transactions, categories, accounts, and labels are stored in the current browser's `localStorage`; balances are recalculated when the application loads. The global balance does not include account initial balances.
 
 ## Technology and Repository Status
 
 - Frontend: HTML, CSS, browser JavaScript ES Modules.
 - Backend: Python directory and module scaffolding only; the tracked backend source files are currently empty.
 - Persistence: browser `localStorage` only; no database is configured or connected.
-- Testing: Node's built-in test runner is configured through the root `package.json`; no third-party test dependency is required. `frontend/package.json` marks frontend modules as ES Modules.
+- Testing: Node's built-in test runner is configured through the root `package.json`; no third-party test dependency is required. The configured suite covers models and storage services. `frontend/package.json` marks frontend modules as ES Modules.
 
 The backend filenames outline planned areas such as configuration, security, database access, models, repositories, routers, and services. They do not yet provide working backend functionality or a defined API contract.
 
