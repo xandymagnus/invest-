@@ -614,6 +614,43 @@ input:focus-visible {
     margin-bottom: 20px;
 }
 
+.expense-period-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.expense-period-controls > label {
+    color: var(--text-secondary-color);
+    font-size: 0.78rem;
+    font-weight: 650;
+}
+
+.expense-period-select,
+.expense-custom-period input {
+    min-height: 38px;
+    padding: 0 10px;
+    border: var(--border);
+    border-radius: var(--small-radius);
+    background: var(--surface-raised-color);
+    color: var(--text-color);
+}
+
+.expense-custom-period {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.expense-period-error {
+    min-height: 20px;
+    margin: -10px 0 12px;
+    color: var(--expense-color);
+    font-size: 0.82rem;
+}
+
 .expense-report-heading h2 {
     margin: 0;
     font-size: 1.25rem;
@@ -627,20 +664,56 @@ input:focus-visible {
     font-size: 0.82rem;
 }
 
-.expense-report-total {
+.expense-summary-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
     margin-bottom: 20px;
+}
+
+.expense-summary-metric {
+    min-width: 0;
     padding: 18px;
     border: var(--border);
     border-radius: var(--small-radius);
     background: rgba(255, 255, 255, 0.018);
 }
 
-.expense-report-total-value {
+.expense-summary-value {
     margin-top: 8px;
-    color: var(--expense-color);
-    font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+    overflow-wrap: anywhere;
+    font-size: clamp(1.15rem, 2vw, 1.55rem);
     font-weight: 680;
     letter-spacing: -0.04em;
+}
+
+.expense-summary-value.income {
+    color: var(--income-color);
+}
+
+.expense-summary-value.expense {
+    color: var(--expense-color);
+}
+
+.expense-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.expense-highlights article {
+    padding: 16px;
+    border: var(--border);
+    border-radius: var(--small-radius);
+    background: rgba(255, 255, 255, 0.018);
+}
+
+.expense-highlight-value {
+    margin-top: 8px;
+    color: var(--text-secondary-color);
+    font-size: 0.9rem;
+    font-weight: 620;
 }
 
 .expense-report-content {
@@ -718,6 +791,11 @@ input:focus-visible {
     margin-right: 8px;
     border-radius: 50%;
     vertical-align: -1px;
+}
+
+.expense-category-empty {
+    color: var(--text-muted-color) !important;
+    text-align: center;
 }
 
 .balance-card,
@@ -1514,6 +1592,10 @@ input:focus-visible {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .expense-summary-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .transaction-search-form {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1666,6 +1748,22 @@ input:focus-visible {
         flex-direction: column;
     }
 
+    .expense-period-controls,
+    .expense-custom-period {
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .expense-custom-period {
+        flex-wrap: wrap;
+    }
+
+    .expense-custom-period input,
+    .expense-custom-period .secondary-button {
+        flex: 1;
+        min-width: 130px;
+    }
+
     .expense-report .month-navigation,
     .expense-report .month-picker {
         width: 100%;
@@ -1678,6 +1776,11 @@ input:focus-visible {
 
     .expense-category-table {
         min-width: 440px;
+    }
+
+    .expense-summary-metrics,
+    .expense-highlights {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .transaction-search-form {
