@@ -34,9 +34,11 @@ The controller is coupled to DOM elements in the dashboard page. The in-memory t
 - **Labels:** label controllers, models, and views support create, edit, and delete operations. Deleting a label removes its association from linked transactions.
 - **Management page:** `management.html` combines category, account, and label management.
 
-### Frontend Scaffolding
+### Implemented Reports
 
-Feature directories exist for dashboard, reports, and search, but their modules are empty. The transaction service, API service, currency utility, and validation utility are also empty. The expense-by-category page is a placeholder.
+The report controller loads transactions, categories, accounts, and labels and sends them through one period-filtered report model. The model aggregates category, account, label, and payment-method statistics without changing stored transaction data. The report view shares the selected month/custom-range controls across every section and renders tables plus canvas charts. Label totals remain non-exclusive because one expense can contribute to multiple labels.
+
+Feature directories exist for dashboard and search, but their modules are empty. The transaction service, API service, currency utility, and validation utility are also empty.
 
 ### Styles
 
